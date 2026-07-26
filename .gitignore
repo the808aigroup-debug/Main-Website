@@ -1,0 +1,11 @@
+node_modules
+dist
+dist/public
+.manus-logs
+*.local
+.env
+.env.*
+.DS_Store
+.vite
+*.log
+.project-config.json
