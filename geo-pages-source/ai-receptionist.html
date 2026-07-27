@@ -976,7 +976,19 @@
             .process-grid { grid-template-columns: 1fr; }
             .credential-grid { grid-template-columns: 1fr; }
         }
-    </style>
+    
+        .hero-video-section { padding: 80px 0; background: var(--dark-primary); }
+        .video-heading { font-family: var(--font-serif); color: var(--white); text-align:center; font-size: 34px; margin-bottom: 32px; }
+        .video-frame { max-width: 900px; margin: 0 auto; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+        .hero-video-section { padding: 80px 0; background: var(--dark-primary); }
+        .video-heading { font-family: var(--font-serif); color: var(--white); text-align:center; font-size: 34px; margin-bottom: 32px; }
+        .video-frame { max-width: 900px; margin: 0 auto; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border-radius:16px; overflow:hidden; }
+        .video-placeholder { aspect-ratio: 16/9; background: linear-gradient(135deg, #14241b, #0d0d0d); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color: var(--white); }
+        .vp-play { width:72px; height:72px; border-radius:50%; background: var(--gold); color:#0d0d0d; display:flex; align-items:center; justify-content:center; font-size:28px; }
+        .vp-title { font-family: var(--font-serif); font-size:22px; }
+        .vp-sub { font-size:13px; color: var(--white-60); letter-spacing:1px; text-transform:uppercase; }
+</style>
 
   <!-- 808 AI GROUP VOICE BOT WIDGET STYLES -->
   <style id="vapi-widget-styles">
@@ -1150,6 +1162,24 @@
             </div>
         </div>
     </section>
+
+    <!-- ===== HEYGEN VIDEO (AI Receptionist overview) ===== -->
+    <section class="hero-video-section">
+        <div class="container">
+            <div class="section-label">Watch How It Works</div>
+            <h2 class="video-heading">Your AI Receptionist, in 45 Seconds</h2>
+            <div class="video-frame">
+                <!-- HEYGEN_VIDEO_URL: replace this placeholder block with the rendered <video> once the clip is generated -->
+                <div class="video-placeholder">
+                    <div class="vp-play">&#9658;</div>
+                    <div class="vp-title">AI Receptionist Overview</div>
+                    <div class="vp-sub">Video coming soon — generated with HeyGen</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
 
     <!-- ===== CREDENTIAL BAR (Step 4A) ===== -->
     <section class="credential-bar">
