@@ -1,8 +1,27 @@
 <!doctype html>
 <html lang="en">
 
+  
   <head>
     <meta charset="UTF-8" />
+        <style id="hero-image-color-enhancement">
+      /* Let the ocean blues and island greenery show through while preserving text contrast. */
+      [data-loc="client/src/pages/Home.tsx:166"] {
+        opacity: 0.68 !important;
+        filter: saturate(1.22) contrast(1.05) brightness(1.06);
+      }
+
+      [data-loc="client/src/pages/Home.tsx:174"] {
+        background: linear-gradient(to bottom, rgba(13,13,13,0.14) 0%, rgba(13,13,13,0.36) 60%, rgba(13,13,13,0.82) 100%) !important;
+      }
+
+      @media (max-width: 767px) {
+        [data-loc="client/src/pages/Home.tsx:166"] {
+          opacity: 0.64 !important;
+          filter: saturate(1.18) contrast(1.04) brightness(1.04);
+        }
+      }
+    </style>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
