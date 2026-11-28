@@ -88,9 +88,7 @@ footer p{margin:10px 0 0;color:#bdbdbd}
 <input type="checkbox" id="sms_consent" name="sms_consent" value="yes">
 <label for="sms_consent">I agree to receive text messages from THE 808 AI GROUP LLC, doing business as The 808 AI Group, at the mobile number above, including updates about my request, appointment reminders and occasional offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time or HELP for help. Consent is not a condition of any purchase. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/sms-terms">SMS Terms</a>.</label>
 </div>
-<input type="hidden" name="sms_consent_text" id="sms_consent_text" value="">
-<input type="hidden" name="sms_consent_timestamp" id="sms_consent_timestamp" value="">
-<input type="hidden" name="form_url" id="form_url" value="">
+<div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true"><label for="cw">Leave this empty</label><input type="text" id="cw" name="company_website" tabindex="-1" autocomplete="off"></div>
 <button class="btn" type="submit">Send my snapshot</button>
 <div id="msg" role="status"></div>
 <p class="note">Texting is optional. You can submit this form without checking the box.</p>
@@ -99,20 +97,30 @@ footer p{margin:10px 0 0;color:#bdbdbd}
 </div>
 <script>
 (function(){
-  var f=document.getElementById('optin'), m=document.getElementById('msg');
+  var f=document.getElementById('optin'), m=document.getElementById('msg'), btn=f.querySelector('button[type=submit]');
   var box=document.getElementById('sms_consent'), ph=document.getElementById('ph');
   var cl=document.querySelector('.consent label');
-  document.getElementById('form_url').value=location.href.split('#')[0];
+  function say(t){m.style.display='block';m.textContent=t;}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var bad=['fn','bn','em'].filter(function(id){return !document.getElementById(id).value.trim();});
-    m.style.display='block';
-    if(bad.length){m.textContent='Please fill in your first name, business name, and email.';return;}
-    if(box.checked && !ph.value.trim()){m.textContent='Add your mobile number to get texts, or uncheck the box. You can still submit without it.';return;}
-    document.getElementById('sms_consent_text').value = box.checked ? cl.textContent.trim() : '';
-    document.getElementById('sms_consent_timestamp').value = box.checked ? new Date().toISOString() : '';
-    /* PREVIEW BUILD: nothing is sent anywhere. Connect this form to the 808 AI HighLevel form or webhook before going live. */
-    m.textContent='Preview only. This form is not connected yet, so nothing was sent.';
+    var v=function(id){return document.getElementById(id).value.trim();};
+    if(!v('fn')||!v('bn')||!v('em')){say('Please fill in your first name, business name, and email.');return;}
+    if(box.checked && !v('ph')){say('Add your mobile number to get texts, or uncheck the box. You can still submit without it.');return;}
+    var payload={
+      first_name:v('fn'), business_name:v('bn'), email:v('em'), mobile:v('ph'),
+      sms_consent:box.checked,
+      sms_consent_text: box.checked ? cl.textContent.replace(/\s+/g,' ').trim() : '',
+      form_url: location.href.split('#')[0],
+      company_website: document.getElementById('cw').value
+    };
+    btn.disabled=true; say('Sending...');
+    fetch('/api/snapshot-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok&&j.ok,j:j};});})
+      .then(function(x){
+        if(x.ok){ f.reset(); say('Thanks. Your request is in. Check your email for your Free AI Answer Snapshot.'); }
+        else { btn.disabled=false; say((x.j&&x.j.message)||'Something went wrong. Please call 808-269-0990.'); }
+      })
+      .catch(function(){ btn.disabled=false; say('Something went wrong. Please call 808-269-0990.'); });
   });
 })();
 </script>
