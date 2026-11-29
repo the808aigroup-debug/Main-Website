@@ -264,7 +264,7 @@ export const pageData: GeoPageData = {
       "provider": {
         "@type": "Organization",
         "name": "808 AI Group",
-        "url": "https://808aigroup.com",
+        "url": "https://www.the808aigroup.com",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Maui",
@@ -317,8 +317,8 @@ export const pageData: GeoPageData = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://808aigroup.com" },
-        { "@type": "ListItem", "position": 2, "name": "Challenge", "item": "https://808aigroup.com/ai-receptionist-challenge" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.the808aigroup.com" },
+        { "@type": "ListItem", "position": 2, "name": "Challenge", "item": "https://www.the808aigroup.com/ai-receptionist-challenge" }
       ]
     }
   ],

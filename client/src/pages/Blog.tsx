@@ -51,17 +51,17 @@ const blogIndexSchema = {
   "@type": "Blog",
   "name": "808 AI Group Blog — AI Insights for Hawaii Businesses",
   "description": "Expert articles, research, and guides on AI implementation for Hawaii local businesses. Topics include AI receptionists, GEO ranking, automation, and lead generation.",
-  "url": "https://808aigroup.com/blog",
-  "publisher": { "@id": "https://808aigroup.com/#organization" },
+  "url": "https://www.the808aigroup.com/blog",
+  "publisher": { "@id": "https://www.the808aigroup.com/#organization" },
   "inLanguage": "en-US",
   "blogPost": blogArticles.map(a => ({
     "@type": "BlogPosting",
     "headline": a.title,
     "description": a.excerpt,
     "datePublished": "2026-03-14",
-    "url": `https://808aigroup.com/blog/${a.slug}`,
-    "author": { "@id": "https://808aigroup.com/#founder" },
-    "publisher": { "@id": "https://808aigroup.com/#organization" },
+    "url": `https://www.the808aigroup.com/blog/${a.slug}`,
+    "author": { "@id": "https://www.the808aigroup.com/#founder" },
+    "publisher": { "@id": "https://www.the808aigroup.com/#organization" },
   })),
 };
 

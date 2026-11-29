@@ -117,7 +117,7 @@ footer p{margin:10px 0 0;color:#bdbdbd}
     fetch('/api/snapshot-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok&&j.ok,j:j};});})
       .then(function(x){
-        if(x.ok){ f.reset(); say('Thanks. Your request is in. Check your email for your Free AI Answer Snapshot.'); }
+        if(x.ok){ f.reset(); say('Thanks! We got your info and will be in touch within one business day.'); }
         else { btn.disabled=false; say((x.j&&x.j.message)||'Something went wrong. Please call 808-269-0990.'); }
       })
       .catch(function(){ btn.disabled=false; say('Something went wrong. Please call 808-269-0990.'); });
