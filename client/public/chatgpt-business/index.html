@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-headfont="satoshi"><head>
+<html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F2">
 <title>Claim Your Business on ChatGPT in Hawaii | The 808 AI Group</title>
@@ -10,24 +10,20 @@
 <meta property="og:image" content="https://www.the808aigroup.com/chatgpt-business/img/hero-cliffs-16x9.webp">
 <meta name="geo.region" content="US-HI"><meta name="geo.placename" content="Wailuku, Maui, Hawaii"><meta name="geo.position" content="20.892;-156.483"><meta name="ICBM" content="20.892, -156.483">
 <link rel="icon" href="/chatgpt-business/brand/mark-808-appicon.svg" type="image/svg+xml">
-<link rel="preload" href="/chatgpt-business/fonts/Satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Satoshi;src:url(/chatgpt-business/fonts/Satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Satoshi;src:url(/chatgpt-business/fonts/Satoshi-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Satoshi;src:url(/chatgpt-business/fonts/Satoshi-900.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{
-  /* HEADLINE FONT SWAP: change data-headfont on <html> from "satoshi" to "anton" */
-  --font-head:Satoshi,Inter,system-ui,sans-serif;--head-weight:700;--head-case:none;--head-track:-.025em;--head-lh:1.04;
+  /* Headlines: Anton 400 (devinatkins.com / Golf With Michele). Body: Inter. */
+  --font-head:Anton,Impact,"Arial Narrow",sans-serif;--head-weight:400;--head-case:uppercase;--head-track:.01em;--head-lh:1;
   --ivory:#F7F5F0;--cloud:#FAF8F2;--navy:#0A1F2D;--deep:#123455;--current:#0F3D4A;--aqua:#16B3A6;--aqua-2:#5ED6C9;--aqua-ink:#0E8C82;
   --seafoam:#CDEFEA;--sand:#E8D6C0;--slate:#2A3A4A;--coral:#F08A6C;--brass:#B08D57;
   --text:#0A1F2D;--muted:#4C5D6B;--line:rgba(10,31,45,.10);--glass:rgba(255,255,255,.62);
   --r:22px;--shadow:0 1px 2px rgba(10,31,45,.04),0 18px 50px -18px rgba(10,31,45,.18)}
-:root[data-headfont=anton]{--font-head:Anton,Impact,sans-serif;--head-weight:400;--head-case:uppercase;--head-track:.01em;--head-lh:.98}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ivory);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--ivory);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img,video{max-width:100%;display:block}
 [hidden]{display:none!important}
@@ -53,7 +49,10 @@ img,video{max-width:100%;display:block}
 .nav.scrolled{background:rgba(250,248,242,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .brand{display:flex;align-items:center;text-decoration:none}
-.brand img{height:38px;width:auto}
+.brand{gap:12px}
+.brand img{height:36px;width:auto}
+.tagline{display:none;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--slate);border-left:1px solid var(--line);padding-left:12px;line-height:1.3;white-space:nowrap}
+.tagline-final{font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--aqua-2);margin:-12px 0 22px!important}
 .nav-links{display:none;gap:30px;font-size:14.5px;font-weight:500;color:var(--slate)}
 .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--aqua-ink)}
 .nav .tel{display:none;font-weight:600;font-size:14.5px;text-decoration:none;margin-right:16px;color:var(--navy)}
@@ -66,7 +65,7 @@ img,video{max-width:100%;display:block}
 .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:12.5px;font-weight:600;color:var(--slate);box-shadow:0 1px 2px rgba(10,31,45,.05)}
 .chip .live{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(22,179,166,.2);animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{box-shadow:0 0 0 7px rgba(22,179,166,.06)}}
-.hero h1{font-size:clamp(40px,9.6vw,76px);margin:20px 0 18px;color:var(--navy)}
+.hero h1{font-size:clamp(46px,12.4vw,84px);line-height:.98;margin:20px 0 18px;color:var(--navy)}
 .hero .lead{font-size:clamp(17px,2.2vw,19.5px);color:var(--muted);max-width:590px;margin:0 0 26px}
 .hero .lead strong{color:var(--navy)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -86,7 +85,7 @@ img,video{max-width:100%;display:block}
 .oc1{left:6%;top:20%}.oc2{right:5%;top:30%}.oc3{left:8%;bottom:22%}.oc4{right:7%;bottom:12%}
 .hero-card{position:relative;z-index:4;background:var(--glass);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.8);border-radius:26px;padding:22px;box-shadow:var(--shadow);margin:-120px 0 0}
 .hero-card .mono{color:var(--aqua-ink)}
-.hero-card h3{font-size:22px;margin:8px 0 14px;color:var(--navy)}
+.hero-card h3{font-size:24px;letter-spacing:.015em;margin:8px 0 14px;color:var(--navy)}
 .hc-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .hc-rows div{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .hc-rows small{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -110,7 +109,7 @@ img,video{max-width:100%;display:block}
 .sec > .wrap{position:relative;z-index:2}
 .sec-head{max-width:760px;margin-bottom:40px}
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.sec-head h2{font-size:clamp(32px,6.4vw,54px);margin:14px 0 14px;color:var(--navy)}
+.sec-head h2{font-size:clamp(36px,8.4vw,62px);margin:14px 0 14px;color:var(--navy)}
 .sec-head p{color:var(--muted);font-size:17.5px;margin:0}
 /* islands map */
 .map{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#F4EFE4}
@@ -133,7 +132,7 @@ img,video{max-width:100%;display:block}
 .fcard:hover{transform:translateY(-4px);border-color:rgba(94,214,201,.5)}
 .itile{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#E6F7F4);box-shadow:0 8px 20px -8px rgba(22,179,166,.5),inset 0 0 0 1px rgba(22,179,166,.15);margin-bottom:16px}
 .fcard .mono{color:var(--aqua-2)}
-.fcard h3{font-size:24px;margin:8px 0 10px}
+.fcard h3{font-size:27px;letter-spacing:.015em;margin:8px 0 10px}
 .fcard>p{font-size:15.5px;margin:0 0 14px}
 .src{font-size:12.5px!important;margin-top:12px!important;opacity:.8}
 .src a{color:var(--aqua-2)}
@@ -146,7 +145,7 @@ img,video{max-width:100%;display:block}
 .aicard{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
 .aicard header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .ai-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--cloud);border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--slate)}
-.aicard header b{display:block;font-family:var(--font-head);font-size:17px;line-height:1.1}
+.aicard header b{display:block;font-family:var(--font-head);font-size:19px;line-height:1.1;letter-spacing:.02em}
 .aicard header small{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .chip-ex{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);border:1px solid rgba(176,141,87,.4);background:#FBF6EE;border-radius:999px;padding:4px 10px}
 .q{margin:0 0 12px auto;max-width:86%;width:fit-content;background:#F1EFEA;border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 14px;font-style:italic;font-size:15px;color:var(--slate)}
@@ -156,20 +155,19 @@ img,video{max-width:100%;display:block}
 mark{background:rgba(22,179,166,.2);color:var(--aqua-ink);font-weight:700;border-radius:5px;padding:0 4px}
 .aicard footer{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .aicard footer i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--aqua);color:#fff}
+.ai-disc{display:inline-block;font-size:13.5px!important;font-weight:600;color:var(--brass)!important;background:#FBF6EE;border:1px solid rgba(176,141,87,.35);border-radius:999px;padding:6px 14px;margin:0 0 14px!important}
 .ai-note{text-align:center;max-width:720px;margin:26px auto 0;font-size:14px;color:var(--muted)}
 /* flow + steps */
-.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--navy);border-radius:24px;padding:22px;margin-bottom:26px;color:#fff;box-shadow:var(--shadow)}
-.flow .node{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#E9F4F2;min-width:80px}
-.flow .node b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(94,214,201,.5);background:rgba(22,179,166,.12);color:var(--aqua-2);font-family:var(--font-head);font-size:18px}
-.flow .node.core b{width:60px;height:60px;background:var(--aqua);color:var(--navy);box-shadow:0 0 0 8px rgba(22,179,166,.18),0 0 30px rgba(22,179,166,.6)}
-.flow .line{flex:1 1 20px;max-width:90px;height:1px;background:repeating-linear-gradient(90deg,rgba(94,214,201,.7) 0 5px,transparent 5px 10px)}
+.flow{list-style:none;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:var(--navy);border-radius:24px;padding:18px;color:#fff;box-shadow:var(--shadow)}
+.flow li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(205,239,234,.14);border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:600;color:#E9F4F2}
+.flow li b{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--aqua);color:var(--navy);font-family:var(--font-head);font-weight:400;font-size:18px}
 .steps{display:grid;gap:14px}
 .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(10,31,45,.04)}
 .step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--seafoam);color:var(--aqua-ink);font-family:var(--font-head);font-size:16px;margin-bottom:12px}
-.step h3{font-size:19px;margin-bottom:6px}
+.step h3{font-size:21px;letter-spacing:.015em;margin-bottom:6px}
 .step p{margin:0;font-size:15px;color:var(--muted)}
 .agenda{margin-top:18px;background:linear-gradient(135deg,#fff,#EEF8F6);border:1px solid rgba(22,179,166,.2);border-radius:22px;padding:24px}
-.agenda h3{font-size:22px;margin-bottom:14px}
+.agenda h3{font-size:25px;margin-bottom:14px}
 .center-cta{text-align:center;margin-top:30px}
 /* proof */
 .proofs{display:grid;gap:16px}
@@ -185,10 +183,9 @@ mark.fill{background:#FFE9DF;color:#9A3B1F;border:1px dashed var(--coral);font-w
 .hero-plan{border:0;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--aqua),rgba(22,179,166,.15) 45%,var(--deep)) border-box;border:2px solid transparent;box-shadow:0 30px 70px -28px rgba(18,52,85,.45)}
 .ribbon{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;background:var(--navy);color:#fff;border-radius:999px;padding:6px 12px;margin-bottom:14px}
 .ribbon.soft{background:var(--seafoam);color:var(--aqua-ink)}
-.plan h3{font-size:28px;margin-bottom:10px;color:var(--navy)}
+.plan h3{font-size:32px;margin-bottom:10px;color:var(--navy)}
 .amount{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.amount b{font-family:var(--font-head);font-weight:900;font-size:clamp(56px,12vw,76px);line-height:1;color:var(--navy);letter-spacing:-.03em}
-:root[data-headfont=anton] .amount b{font-weight:400}
+.amount b{font-family:var(--font-head);font-weight:400;font-size:clamp(60px,14vw,84px);line-height:1;color:var(--navy);letter-spacing:.01em}
 .amount span{color:var(--muted);font-weight:600}
 .sub{color:var(--muted);font-size:14.5px;margin:8px 0 14px}
 .pif{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#EEF8F6;border:1px solid rgba(22,179,166,.3);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14.5px}
@@ -208,20 +205,20 @@ table.compare{width:100%;border-collapse:collapse;min-width:560px;font-size:14.5
 .compare .gold{color:var(--aqua-ink)}
 .choices{display:grid;gap:14px}
 .choice{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
-.choice b{display:block;font-family:var(--font-head);font-size:19px;margin-bottom:8px;color:var(--aqua-ink)}
+.choice b{display:block;font-family:var(--font-head);font-size:21px;letter-spacing:.02em;margin-bottom:8px;color:var(--aqua-ink)}
 .choice p{margin:0;font-size:15px;color:var(--slate)}
 .choices-note{text-align:center;color:var(--muted);margin:16px 0 0;font-size:14.5px}
 .addon{margin-top:34px;background:linear-gradient(135deg,#fff,#F3EEE4);border:1px solid var(--line);border-radius:22px;padding:24px}
-.addon h3{font-size:22px;margin-bottom:8px}
+.addon h3{font-size:25px;margin-bottom:8px}
 .addon p{margin:0;font-size:15px;color:var(--slate)}
 .fit{display:grid;gap:14px;margin-top:22px}
 .fit>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
-.fit h3{font-size:19px;margin-bottom:10px}
+.fit h3{font-size:21px;margin-bottom:10px}
 .fit ul{margin:0;padding-left:18px;font-size:15px;color:var(--slate)}
 .fit .no{background:#FBFAF7}
 /* apply */
 .apply{display:grid;gap:28px;align-items:start}
-.apply-copy h2{font-size:clamp(34px,6.6vw,54px);margin:14px 0 14px;color:#fff}
+.apply-copy h2{font-size:clamp(38px,8.6vw,62px);margin:14px 0 14px;color:#fff}
 .apply-copy p{font-size:17px}
 .apply-copy a{color:var(--aqua-2)}
 .form-card{background:#fff;color:var(--navy);border-radius:28px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);position:relative}
@@ -263,7 +260,7 @@ table.compare{width:100%;border-collapse:collapse;min-width:560px;font-size:14.5
 .final{position:relative;overflow:hidden;text-align:center;padding:110px 0;color:#fff;background:linear-gradient(180deg,rgba(10,31,45,.55),rgba(10,31,45,.92)),url(/chatgpt-business/img/hero-cliffs-16x9.webp) center/cover}
 .final .wrap{position:relative;z-index:2}
 .final img.mk{height:70px;width:auto;margin:0 auto 26px}
-.final h2{font-size:clamp(36px,7vw,64px);margin:0 auto 16px;max-width:900px}
+.final h2{font-size:clamp(40px,9vw,74px);margin:0 auto 16px;max-width:900px}
 .final .accent{color:var(--aqua-2)}
 .final p{color:rgba(255,255,255,.8);font-size:18px;margin:0 auto 28px;max-width:600px}
 .final .ctas{justify-content:center}.final .ctas .btn{flex:0 1 auto}
@@ -297,15 +294,18 @@ body>footer a{color:#fff}
 }
 @media (min-width:1024px){
  .nav-links,.nav .tel{display:inline-flex}
+ .tagline{display:block}
+ .hero h1{font-size:clamp(60px,5.6vw,84px)}
  .hero{padding-top:0;min-height:860px}
  .hero-grid{position:static;grid-template-columns:1.08fr .92fr;align-items:center;min-height:860px;padding:110px 0 60px;gap:30px}
  .hero-media{position:absolute;margin:0;top:0;right:0;bottom:0;width:58%;height:auto;background-image:url(/chatgpt-business/img/hero-cliffs-16x9.webp);background-position:68% center;z-index:1}
  .hero-media::before{background:linear-gradient(90deg,var(--cloud) 0%,rgba(250,248,242,.75) 18%,rgba(250,248,242,0) 48%),linear-gradient(180deg,rgba(250,248,242,.5),transparent 25%,transparent 80%,rgba(250,248,242,.9))}
  .orbit{left:60%;top:31%;width:500px}
  .oc1{left:30%;top:14%}.oc2{right:5%;top:15%;}.oc3{left:24%;top:40%;bottom:auto}.oc4{right:3%;top:31%;bottom:auto}
- .hero-card{position:relative;z-index:4;margin:0;max-width:400px;justify-self:end;margin-top:350px}
+ .hero-card{position:relative;z-index:4;margin:0;max-width:400px;justify-self:end;margin-top:120px}
  .hero-foot{display:none}
  .steps{grid-template-columns:repeat(4,1fr)}
+ .flow{grid-template-columns:repeat(4,1fr);padding:20px}
  .spec{grid-template-columns:repeat(3,1fr)}
  .price-grid{grid-template-columns:1.25fr .9fr}
  .apply{grid-template-columns:.9fr 1.1fr;gap:60px}
@@ -316,7 +316,7 @@ body>footer a{color:#fff}
 </head>
 <body>
 <header class="nav" id="nav"><div class="wrap">
-<a href="#top" class="brand" aria-label="The 808 AI Group"><img src="/chatgpt-business/brand/logo-808-horizontal.svg" alt="The 808 AI Group" width="243" height="40"></a>
+<a href="#top" class="brand" aria-label="The 808 AI Group"><img src="/chatgpt-business/brand/logo-808-horizontal-notag.svg" alt="The 808 AI Group" width="214" height="40"><span class="tagline">BUILT IN HAWAIʻI. FOUND EVERYWHERE.</span></a>
 <nav class="nav-links" aria-label="Page sections"><a href="#overview">What’s new</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <div><a class="tel" href="tel:+18082690990">808-269-0990</a><a href="#apply" class="btn btn-teal">Book free call</a></div>
 </div></header>
@@ -330,16 +330,8 @@ body>footer a{color:#fff}
 <div class="ctas"><a href="#apply" class="btn btn-teal">Book my free call <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-outline" href="tel:+18082690990"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a12 12 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Call 808-269-0990</a></div>
 <div class="trust"><span><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Local team in Wailuku, Maui</span><span><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Real Hawaiʻi client video reviews</span><span><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Independent provider · No obligation</span></div>
 </div>
-<div class="hero-media" aria-hidden="true"><svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">
-<defs><radialGradient id="og" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#16B3A6" stop-opacity=".55"/><stop offset="1" stop-color="#16B3A6" stop-opacity="0"/></radialGradient></defs>
-<g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="165" stroke-dasharray="3 6"/><circle cx="300" cy="300" r="245" stroke="rgba(255,255,255,.3)"/></g>
-<g stroke="rgba(205,239,234,.75)" stroke-width="1"><path d="M300 300 L150 165"/><path d="M300 300 L470 190"/><path d="M300 300 L130 420"/><path d="M300 300 L455 450"/></g>
-<circle cx="300" cy="300" r="70" fill="url(#og)" class="pulse"/>
-<circle cx="300" cy="300" r="15" fill="#fff"/><circle cx="300" cy="300" r="8" fill="#16B3A6"/>
-<g fill="#fff" stroke="#16B3A6" stroke-width="3"><circle cx="150" cy="165" r="7"/><circle cx="470" cy="190" r="7"/><circle cx="130" cy="420" r="7"/><circle cx="455" cy="450" r="7"/></g>
-<g fill="#CDEFEA"><circle cx="390" cy="300" r="3.5" class="sat"/><circle cx="135" cy="300" r="3"/><circle cx="300" cy="135" r="3"/></g>
-</svg>
-<span class="ochip oc1"><b>1</b>Eligibility check</span><span class="ochip oc2"><b>2</b>Claim &amp; verify</span><span class="ochip oc3"><b>3</b>Business info</span><span class="ochip oc4"><b>4</b>Your next steps</span></div>
+<div class="hero-media" aria-hidden="true">
+</div>
 <aside class="hero-card reveal">
 <p class="mono">The free call</p>
 <h3>ChatGPT Business Strategy &amp; Setup Call</h3>
@@ -373,7 +365,7 @@ body>footer a{color:#fff}
 </div></section>
 
 <section class="sec sec-sea"><div class="wrap">
-<div class="sec-head center reveal"><span class="eyebrow brass">When Hawaiʻi customers ask AI</span><h2>Customers already ask AI <span class="accent">who to call</span></h2><p>People type questions like these into AI assistants every day. What they get back depends on the business information those tools can find.</p></div>
+<div class="sec-head center reveal"><span class="eyebrow brass">When Hawaiʻi customers ask AI</span><h2>Your Business, <span class="accent">Recommended by AI.</span></h2><p class="ai-disc">Examples only. No AI tool’s recommendations or placement can be guaranteed; we set up and tidy your business information.</p><p>People type questions like these into AI assistants every day. What they get back depends on the business information those tools can find.</p></div>
 <div class="aigrid"><article class="aicard reveal"><header><span class="ai-ic" aria-hidden="true">G</span><div><b>ChatGPT</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
 <p class="q">“Best AC repair company on Oʻahu?”</p>
 <div class="a"><span class="dot" aria-hidden="true"></span><p>It answers from the business information it can find: names, hours, websites, reviews. Is <mark>your business</mark> information there, and is it right?</p></div>
@@ -390,18 +382,18 @@ body>footer a{color:#fff}
 <p class="ai-note">Illustrative examples only, not real AI responses. ChatGPT business claiming is OpenAI’s program; the other assistants are shown only as examples of where customers ask. We help set up and tidy your business information. We can’t promise any AI tool will recommend, rank or mention your business.</p>
 </div></section>
 
-<section class="sec sec-navy"><svg class="topo t-top" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(22,179,166,.22)" stroke-width="1"><path d="M-20 40 C 180 22, 320 58, 520 40 S 860 22, 1040 40 S 1300 58, 1460 34" /><path d="M-20 66 C 180 45, 320 87, 520 66 S 860 45, 1040 66 S 1300 87, 1460 60" /><path d="M-20 92 C 180 68, 320 116, 520 92 S 860 68, 1040 92 S 1300 116, 1460 86" /><path d="M-20 118 C 180 91, 320 145, 520 118 S 860 91, 1040 118 S 1300 145, 1460 112" /><path d="M-20 144 C 180 114, 320 174, 520 144 S 860 114, 1040 144 S 1300 174, 1460 138" /><path d="M-20 170 C 180 137, 320 203, 520 170 S 860 137, 1040 170 S 1300 203, 1460 164" /><path d="M-20 196 C 180 160, 320 232, 520 196 S 860 160, 1040 196 S 1300 232, 1460 190" /><path d="M-20 222 C 180 183, 320 261, 520 222 S 860 183, 1040 222 S 1300 261, 1460 216" /><path d="M-20 248 C 180 206, 320 290, 520 248 S 860 206, 1040 248 S 1300 290, 1460 242" /></g></svg><div class="wrap">
+<section class="sec sec-navy"><div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow" style="color:var(--aqua-2)">What’s new</span><h2>Your business, ready for the <span class="accent">AI era</span></h2><p>Here’s what claiming your business on ChatGPT means, and what we cover with you on the call.</p></div>
 <div class="features">
 <article class="fcard reveal"><div class="itile"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="#16B3A6" stroke-width="2"/><path d="m14.5 14.5 4.5 4.5" stroke="#16B3A6" stroke-width="2.2" stroke-linecap="round"/><path d="M18 4.5a3.5 3.5 0 0 1 3.5 3.5c0 2.6-3.5 5.5-3.5 5.5s-3.5-2.9-3.5-5.5A3.5 3.5 0 0 1 18 4.5Z" fill="#0A1F2D"/><circle cx="18" cy="8" r="1.3" fill="#7FE3D8"/></svg></div><p class="mono">01 · Claim</p><h3>Get claimed &amp; verified</h3><p>Businesses that qualify can now claim their profile in ChatGPT. You need to own the business or be authorized to represent it, and OpenAI runs its own verification checks.</p><ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Is your type of business and location eligible?</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Owner or authorized representative?</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Website on file: claiming starts with businesses that have one</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>What verification will ask for</span></li></ul><p class="src">Eligibility, verification and features are set by OpenAI. <a href="https://openai.com/business/businesses-in-chatgpt/" target="_blank" rel="noopener">See OpenAI’s overview</a>.</p></article>
 <article class="fcard reveal"><div class="itile"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="#16B3A6" stroke-width="2"/><path d="M7 9h10M7 13h6" stroke="#0A1F2D" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="15.5" r="2" fill="#16B3A6"/></svg></div><p class="mono">02 · Accuracy</p><h3>Keep your info right</h3><p>When customers ask ChatGPT where to eat or who to hire, is your information accurate? A claimed business can keep key details current, and retailers can share product details too.</p><ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Name, phone, address and hours match everywhere</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Services and specialties described clearly</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Website up to date and easy to read</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Photos and descriptions current</span></li></ul></article>
 <article class="fcard reveal"><div class="itile"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 19h16" stroke="#0A1F2D" stroke-width="2" stroke-linecap="round"/><path d="m5 15 4-4 3 3 6-7" fill="none" stroke="#16B3A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7" r="2" fill="#0A1F2D"/></svg></div><p class="mono">03 · Insights</p><h3>See how customers find you</h3><p>Claimed businesses can see how often they come up in ChatGPT and the topics customers ask about. We’ll show you how to turn those insights into next steps.</p><ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Where your business shows up today</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Quick wins you can do yourself</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Practical AI tools for daily tasks</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>A personalized AI plan, no tech skills needed</span></li></ul></article>
 </div>
-</div><svg class="topo t-bot" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(205,239,234,.12)" stroke-width="1"><path d="M-20 40 C 180 22, 320 58, 520 40 S 860 22, 1040 40 S 1300 58, 1460 34" /><path d="M-20 66 C 180 45, 320 87, 520 66 S 860 45, 1040 66 S 1300 87, 1460 60" /><path d="M-20 92 C 180 68, 320 116, 520 92 S 860 68, 1040 92 S 1300 116, 1460 86" /><path d="M-20 118 C 180 91, 320 145, 520 118 S 860 91, 1040 118 S 1300 145, 1460 112" /><path d="M-20 144 C 180 114, 320 174, 520 144 S 860 114, 1040 144 S 1300 174, 1460 138" /><path d="M-20 170 C 180 137, 320 203, 520 170 S 860 137, 1040 170 S 1300 203, 1460 164" /></g></svg></section>
+</div></section>
 
 <section class="sec sec-cloud" id="how"><div class="wrap">
 <div class="sec-head center reveal"><span class="eyebrow">How it works</span><h2>Your free call in <span class="accent">4 easy steps</span></h2><p>You don’t have to be a technology expert to get started.</p></div>
-<div class="flow reveal" aria-hidden="true"><div class="node"><b>1</b>Form</div><span class="line"></span><div class="node"><b>2</b>Book</div><span class="line"></span><div class="node core"><b>808</b>Free call</div><span class="line"></span><div class="node"><b>✓</b>Your plan</div></div>
+<ol class="flow reveal" aria-hidden="true"><li><b>1</b>Fill out the form</li><li><b>2</b>Pick a time</li><li><b>3</b>Free 30-min call</li><li><b>4</b>Your plan</li></ol>
 <div class="steps">
 <div class="step reveal"><b>1</b><h3>Tell us about your business</h3><p>A short form: your contact info, then your business, island and website. About a minute.</p></div>
 <div class="step reveal"><b>2</b><h3>Book your free 30-minute call</h3><p>Pick a time on Devin’s calendar right after the form. Calls are on Zoom.</p></div>
@@ -412,7 +404,7 @@ body>footer a{color:#fff}
 <div class="center-cta"><a href="#apply" class="btn btn-teal">Book my free call <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
 
-<section class="sec sec-navy"><svg class="topo t-top" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(94,214,201,.16)" stroke-width="1"><path d="M-20 40 C 180 22, 320 58, 520 40 S 860 22, 1040 40 S 1300 58, 1460 34" /><path d="M-20 66 C 180 45, 320 87, 520 66 S 860 45, 1040 66 S 1300 87, 1460 60" /><path d="M-20 92 C 180 68, 320 116, 520 92 S 860 68, 1040 92 S 1300 116, 1460 86" /><path d="M-20 118 C 180 91, 320 145, 520 118 S 860 91, 1040 118 S 1300 145, 1460 112" /><path d="M-20 144 C 180 114, 320 174, 520 144 S 860 114, 1040 144 S 1300 174, 1460 138" /><path d="M-20 170 C 180 137, 320 203, 520 170 S 860 137, 1040 170 S 1300 203, 1460 164" /><path d="M-20 196 C 180 160, 320 232, 520 196 S 860 160, 1040 196 S 1300 232, 1460 190" /></g></svg><div class="wrap">
+<section class="sec sec-navy"><div class="wrap">
 <div class="sec-head center reveal"><span class="eyebrow" style="color:var(--aqua-2)">Proof</span><h2>Local businesses already <span class="accent">working with Devin</span></h2><p>Real Hawaiʻi owners, in their own words.</p></div>
 <div class="proofs"><figure class="proof reveal"><div class="phone"><video src="/chatgpt-business/kamu-testimonial.mp4" poster="/chatgpt-business/kamu-poster.webp" controls playsinline preload="none"></video></div><div><blockquote>“Now when we get clients, they get funneled through. We get all their information, their phone number, their email, and it actually contacts them back immediately so that clients aren't waiting on us to contact them. The result is more clients, a better client experience.”</blockquote><cite>Kamu<span>Owner, Bogger Builds</span></cite><p class="ctx">808 built Bogger Builds' website and lead follow-up system.</p></div></figure><figure class="proof reveal"><div class="phone"><video src="/chatgpt-business/james-testimonial.mp4" poster="/chatgpt-business/james-poster.webp" controls playsinline preload="none"></video></div><div><blockquote>“I just wanted to give a shout out to Devin Atkins. He is my digital marketing creator. He helped me launch my website and he helped me launch an app.”</blockquote><cite>James Cullen<span>Owner, Lanai Cheap Jeeps</span></cite><p class="ctx">808 built Lanai Cheap Jeeps' website and an oral-history app.</p></div></figure></div>
 <p style="text-align:center;margin-top:18px;font-size:13px"><mark class="fill">[CONFIRM: James &amp; Kamu OK to be quoted by name in ads and on this page?]</mark></p>
@@ -462,7 +454,7 @@ body>footer a{color:#fff}
 </div>
 </div></section>
 
-<section class="sec sec-navy" id="apply"><svg class="topo t-bot" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(94,214,201,.14)" stroke-width="1"><path d="M-20 40 C 180 22, 320 58, 520 40 S 860 22, 1040 40 S 1300 58, 1460 34" /><path d="M-20 66 C 180 45, 320 87, 520 66 S 860 45, 1040 66 S 1300 87, 1460 60" /><path d="M-20 92 C 180 68, 320 116, 520 92 S 860 68, 1040 92 S 1300 116, 1460 86" /><path d="M-20 118 C 180 91, 320 145, 520 118 S 860 91, 1040 118 S 1300 145, 1460 112" /><path d="M-20 144 C 180 114, 320 174, 520 144 S 860 114, 1040 144 S 1300 174, 1460 138" /><path d="M-20 170 C 180 137, 320 203, 520 170 S 860 137, 1040 170 S 1300 203, 1460 164" /><path d="M-20 196 C 180 160, 320 232, 520 196 S 860 160, 1040 196 S 1300 232, 1460 190" /><path d="M-20 222 C 180 183, 320 261, 520 222 S 860 183, 1040 222 S 1300 261, 1460 216" /></g></svg><div class="wrap apply" id="contact">
+<section class="sec sec-navy" id="apply"><div class="wrap apply" id="contact">
 <div class="apply-copy reveal"><span class="eyebrow" style="color:var(--aqua-2)">Book now · Free</span><h2>Book your free <span class="accent">ChatGPT call</span></h2>
 <p>Tell us a little about your business, then pick a time on Devin’s calendar. You’ll get a confirmation right away and reminders before the call.</p>
 <ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>30 minutes on Zoom, from any island</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Eligibility check and claiming walkthrough</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>No obligation, no tech skills needed</span></li></ul>
@@ -511,7 +503,7 @@ body>footer a{color:#fff}
 </div></section>
 
 <section class="final"><div class="wrap">
-<img class="mk" src="/chatgpt-business/brand/logo-808-primary-reverse.svg" alt="The 808 AI Group logo" style="height:120px">
+<img class="mk" src="/chatgpt-business/brand/logo-808-wordmark-reverse.svg" alt="The 808 AI Group logo" style="height:110px"><p class="tagline-final">BUILT IN HAWAIʻI. FOUND EVERYWHERE.</p>
 <h2>Don’t let AI guilt cost your business <span class="accent">dollars</span></h2>
 <p>Start with a FREE ChatGPT Business Strategy &amp; Setup Call. Serving businesses across all Hawaiian Islands.</p>
 <div class="ctas"><a href="#apply" class="btn btn-teal">Book my free call <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-glass" href="tel:+18082690990"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a12 12 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Call now</a></div>
@@ -519,7 +511,7 @@ body>footer a{color:#fff}
 <div class="compliance"><div class="wrap">The 808 AI Group is an independent service provider and is not affiliated with or endorsed by OpenAI. Business claiming, verification and features are subject to OpenAI eligibility and availability. No guarantee of search placement, recommendations or sales.</div></div>
 </main>
 <footer><div class="wrap">
-<div><img src="/chatgpt-business/brand/logo-808-horizontal-reverse.svg" alt="The 808 AI Group" width="206" height="34"><br><strong style="color:#fff">THE 808 AI GROUP LLC</strong>, doing business as The 808 AI Group<br>530 Kailana Street, Wailuku, HI 96793 · <a href="tel:+18082690990">808-269-0990</a> · <a href="mailto:the808aigroup@gmail.com">the808aigroup@gmail.com</a></div>
+<div><img src="/chatgpt-business/brand/logo-808-horizontal-notag-reverse.svg" alt="The 808 AI Group" width="182" height="34"><br><strong style="color:#fff">THE 808 AI GROUP LLC</strong>, doing business as The 808 AI Group<br>530 Kailana Street, Wailuku, HI 96793 · <a href="tel:+18082690990">808-269-0990</a> · <a href="mailto:the808aigroup@gmail.com">the808aigroup@gmail.com</a></div>
 <div><a href="/">Home</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/sms-terms">SMS Terms</a><br>Last Reviewed &amp; Operational Check: November 2026</div>
 </div></footer>
 <div class="sticky hide" id="sticky"><a href="#apply" class="btn btn-teal">Book my free call <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
