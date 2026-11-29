@@ -9,6 +9,15 @@ const LEAD_TAG = "808-snapshot-lead";
 const CONSENT_TAG = "sms-consent";
 const SOURCE = "the808aigroup.com/free-ai-answer-snapshot";
 
+// Other 808 forms that reuse this handler. Unknown or missing form_name = the original Snapshot form.
+const FORMS = {
+  "chatgpt-business": {
+    tag: "808-chatgpt-call-lead",
+    source: "the808aigroup.com/chatgpt-business",
+    label: "ChatGPT Business Strategy & Setup Call form",
+  },
+};
+
 const clean = (v, max) => (typeof v === "string" ? v.trim().replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, max) : "");
 
 function toE164(raw) {
@@ -66,6 +75,16 @@ export default async function handler(req, res) {
   const consent = b.sms_consent === true || b.sms_consent === "yes";
   const consentText = clean(b.sms_consent_text, 1500);
   const pageUrl = clean(b.form_url, 400);
+  const form = FORMS[clean(b.form_name, 40)] || { tag: LEAD_TAG, source: SOURCE, label: "Free AI Answer Snapshot form" };
+  const lastName = clean(b.last_name, 80);
+  const extras = [
+    ["Island", clean(b.island, 40)],
+    ["Type of business", clean(b.industry, 80)],
+    ["Has a website", clean(b.has_website, 40)],
+    ["Website", clean(b.website_url, 300)],
+    ["Wants help with", clean(b.goal, 1000)],
+    ["UTM", ["utm_source", "utm_medium", "utm_campaign", "utm_content"].map((k) => clean(b[k], 100)).filter(Boolean).join(" / ")],
+  ].filter(([, val]) => val);
 
   if (!firstName || !businessName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ ok: false, error: "missing_fields", message: "Please fill in your first name, business name, and a valid email." });
@@ -94,21 +113,23 @@ export default async function handler(req, res) {
 
   try {
     // 1. Create or update the contact (no tags here: the upsert would overwrite existing tags).
-    const contactBody = { locationId, firstName, companyName: businessName, email, source: SOURCE };
+    const contactBody = { locationId, firstName, companyName: businessName, email, source: form.source };
+    if (lastName) contactBody.lastName = lastName;
     if (phone) contactBody.phone = phone;
     const up = await ghl("/contacts/upsert", token, contactBody);
     const contactId = up && up.contact && up.contact.id;
     if (!contactId) throw new Error("GHL upsert returned no contact id");
 
     // 2. Add tags (adds to whatever the contact already has).
-    const tags = [LEAD_TAG];
+    const tags = [form.tag];
     if (consent) tags.push(CONSENT_TAG);
     await ghl("/contacts/" + contactId + "/tags", token, { tags });
 
     // 3. Save a note: every submission, plus the consent record when the box was checked.
     const lines = [
-      "Free AI Answer Snapshot form submitted " + now + " (UTC)",
-      "Page: " + (pageUrl || SOURCE),
+      form.label + " submitted " + now + " (UTC)",
+      "Page: " + (pageUrl || form.source),
+      ...extras.map(([k, val]) => k + ": " + val),
       "Texting consent: " + (consent ? "YES, box checked by the person" : "NO, box not checked"),
     ];
     if (consent) {
