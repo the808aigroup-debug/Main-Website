@@ -126,6 +126,8 @@ img,video{max-width:100%;display:block}
 .spec small{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua-ink);margin-bottom:6px}
 .spec p{margin:0;font-size:15px;color:var(--slate)}
 .spec a{color:var(--aqua-ink);font-weight:600}
+.spec .spec-free{background:#EEF8F6;border-color:rgba(22,179,166,.35)}
+.spec .spec-free strong{color:var(--navy);font-size:16px}
 /* feature cards */
 .features{display:grid;gap:16px}
 .fcard{background:rgba(255,255,255,.05);border:1px solid rgba(205,239,234,.16);border-radius:var(--r);padding:26px;backdrop-filter:blur(6px);transition:transform .3s ease,border-color .3s ease}
@@ -144,7 +146,9 @@ img,video{max-width:100%;display:block}
 .aigrid{display:grid;gap:16px}
 .aicard{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
 .aicard header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.ai-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--cloud);border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--slate)}
+.ai-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.ai-ic img{width:22px;height:22px;display:block}
+.tm-note{text-align:center;max-width:720px;margin:10px auto 0;font-size:12px;color:var(--muted)}
 .aicard header b{display:block;font-family:var(--font-head);font-size:19px;line-height:1.1;letter-spacing:.02em}
 .aicard header small{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .chip-ex{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);border:1px solid rgba(176,141,87,.4);background:#FBF6EE;border-radius:999px;padding:4px 10px}
@@ -184,6 +188,13 @@ mark.fill{background:#FFE9DF;color:#9A3B1F;border:1px dashed var(--coral);font-w
 .ribbon{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;background:var(--navy);color:#fff;border-radius:999px;padding:6px 12px;margin-bottom:14px}
 .ribbon.soft{background:var(--seafoam);color:var(--aqua-ink)}
 .plan h3{font-size:32px;margin-bottom:10px;color:var(--navy)}
+.amt{display:flex;align-items:baseline;gap:6px;margin:0}
+.amt b{font-family:var(--font-head);font-weight:400;font-size:clamp(64px,15vw,88px);line-height:1;color:var(--navy);letter-spacing:.01em}
+.amt span{font-size:20px;font-weight:600;color:var(--muted)}
+.amt-term{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--slate)}
+.amt-pif{margin:10px 0 0;display:inline-block;background:#EEF8F6;border:1px solid rgba(22,179,166,.3);border-radius:12px;padding:8px 12px;font-size:15px;color:var(--slate)}
+.amt-pif strong{color:var(--aqua-ink)}
+.inc{margin:18px 0 10px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .amount{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .amount b{font-family:var(--font-head);font-weight:400;font-size:clamp(60px,14vw,84px);line-height:1;color:var(--navy);letter-spacing:.01em}
 .amount span{color:var(--muted);font-weight:600}
@@ -360,28 +371,29 @@ body>footer a{color:#fff}
 <div><small>Who it’s for</small><p>Hawaiʻi-based businesses: restaurants, contractors, auto detailers, Realtors, landscapers, salons, tour operators and more</p></div>
 <div><small>Service area</small><p>All Hawaiian Islands: Kauaʻi, Oʻahu, Molokaʻi, Lānaʻi, Maui, Hawaiʻi Island</p></div>
 <div><small>What it covers</small><p>Eligibility check, claiming and verification walkthrough, business-info review, practical AI tools</p></div>
-<div><small>Format &amp; cost</small><p>30-minute Zoom call · Free · No obligation</p></div>
-<div><small>Paid next step (optional)</small><p>Found on ChatGPT: $300/mo × 12 (or $3,000 in full), website + ChatGPT setup, $750 fee waived. Or 6 months at $500/mo + $750.</p></div>
+<div class="spec-free"><small>Format &amp; cost</small><p><strong>The call is 100% free. No obligation.</strong><br>30 minutes on Zoom.</p></div>
+<div><small>After the call (optional)</small><p>Want us to build it for you after? Options are explained on the call and <a href="#pricing">in the pricing below</a>.</p></div>
 <div><small>Contact</small><p><a href="tel:+18082690990">808-269-0990</a> · Wailuku, Maui, HI 96793</p></div>
 </div>
 </div></section>
 
 <section class="sec sec-sea"><div class="wrap">
 <div class="sec-head center reveal"><span class="eyebrow brass">When Hawaiʻi customers ask AI</span><h2>Your Business, <span class="accent">Recommended by AI.</span></h2><p class="ai-disc">Examples only. No AI tool’s recommendations or placement can be guaranteed; we set up and tidy your business information.</p><p>People type questions like these into AI assistants every day. What they get back depends on the business information those tools can find.</p></div>
-<div class="aigrid"><article class="aicard reveal"><header><span class="ai-ic" aria-hidden="true">G</span><div><b>ChatGPT</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
+<div class="aigrid"><article class="aicard reveal"><header><span class="ai-ic"><img src="/chatgpt-business/brand/ai-logos/chatgpt-openai.svg" alt="ChatGPT logo" width="22" height="22" loading="lazy"></span><div><b>ChatGPT</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
 <p class="q">“Best AC repair company on Oʻahu?”</p>
 <div class="a"><span class="dot" aria-hidden="true"></span><p>It answers from the business information it can find: names, hours, websites, reviews. Is <mark>your business</mark> information there, and is it right?</p></div>
-<footer><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Illustrative question · not a real AI response</footer></article><article class="aicard reveal"><header><span class="ai-ic" aria-hidden="true">C</span><div><b>Claude</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
+<footer><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Illustrative question · not a real AI response</footer></article><article class="aicard reveal"><header><span class="ai-ic"><img src="/chatgpt-business/brand/ai-logos/claude.svg" alt="Claude logo" width="22" height="22" loading="lazy"></span><div><b>Claude</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
 <p class="q">“A trusted electrician in Honolulu?”</p>
 <div class="a"><span class="dot" aria-hidden="true"></span><p>It answers from the business information it can find: names, hours, websites, reviews. Is <mark>your business</mark> information there, and is it right?</p></div>
-<footer><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Illustrative question · not a real AI response</footer></article><article class="aicard reveal"><header><span class="ai-ic" aria-hidden="true">P</span><div><b>Perplexity</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
+<footer><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Illustrative question · not a real AI response</footer></article><article class="aicard reveal"><header><span class="ai-ic"><img src="/chatgpt-business/brand/ai-logos/perplexity.svg" alt="Perplexity logo" width="22" height="22" loading="lazy"></span><div><b>Perplexity</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
 <p class="q">“Top-rated plumber near me in Hilo?”</p>
 <div class="a"><span class="dot" aria-hidden="true"></span><p>It answers from the business information it can find: names, hours, websites, reviews. Is <mark>your business</mark> information there, and is it right?</p></div>
-<footer><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Illustrative question · not a real AI response</footer></article><article class="aicard reveal"><header><span class="ai-ic" aria-hidden="true">Ge</span><div><b>Gemini</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
+<footer><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Illustrative question · not a real AI response</footer></article><article class="aicard reveal"><header><span class="ai-ic"><img src="/chatgpt-business/brand/ai-logos/gemini.svg" alt="Gemini logo" width="22" height="22" loading="lazy"></span><div><b>Gemini</b><small>AI assistant</small></div><span class="chip-ex">Example</span></header>
 <p class="q">“Who does good landscaping on Maui?”</p>
 <div class="a"><span class="dot" aria-hidden="true"></span><p>It answers from the business information it can find: names, hours, websites, reviews. Is <mark>your business</mark> information there, and is it right?</p></div>
 <footer><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Illustrative question · not a real AI response</footer></article></div>
 <p class="ai-note">Illustrative examples only, not real AI responses. ChatGPT business claiming is OpenAI’s program; the other assistants are shown only as examples of where customers ask. We help set up and tidy your business information. We can’t promise any AI tool will recommend, rank or mention your business.</p>
+<p class="tm-note">ChatGPT and OpenAI, Claude and Anthropic, Perplexity, and Gemini and Google are trademarks of their respective owners. Logos are shown only to identify each assistant. The 808 AI Group is not affiliated with or endorsed by any of them.</p>
 </div></section>
 
 <section class="sec sec-navy"><div class="wrap">
@@ -413,15 +425,16 @@ body>footer a{color:#fff}
 </div></section>
 
 <section class="sec" id="pricing"><div class="wrap">
-<div class="sec-head center reveal"><span class="eyebrow brass">Pricing</span><h2>What you get, and <span class="accent">what it costs</span></h2><p>The call is free either way. OpenAI says claiming is initially available to eligible businesses with a website, so if you want us to do it for you, the package covers both: your website and your ChatGPT setup. Full pricing, no surprises. We set things up; we never promise rankings, placement or sales.</p></div>
+<div class="sec-head center reveal"><span class="eyebrow brass">After your free call</span><h2>If you want us to <span class="accent">do it for you</span></h2><p>The call is free, with no obligation. If you’d like us to handle it afterward, here’s exactly what it costs. OpenAI says claiming is initially available to eligible businesses with a website, so the package covers both: your website and your ChatGPT setup. We set things up; we never promise rankings, placement or sales.</p></div>
 <div class="price-grid">
 <div class="plan hero-plan reveal">
 <span class="ribbon">Recommended</span>
 <h3>Found on ChatGPT</h3>
-<div class="amount"><b>$300</b><span>/mo for 12 months</span></div>
-<p class="sub">No setup fee · $3,600 total over 12 months</p>
-<div class="pif"><span><strong>Or pay in full: $3,000</strong> for all 12 months</span><em>Save $600</em></div>
-<ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><strong>Free custom website build</strong>: designed, written and built for you</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><strong>ChatGPT business setup</strong>: claim and verify your profile if eligible, your details filled in and kept accurate, Business Agent set up if you qualify</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><strong>BONUS: $750 setup fee waived</strong></span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Hosting, security and small updates included</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Instant text-back for new leads <mark class="fill">[CONFIRM: HighLevel included in the $300?]</mark></span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Live in <mark class="fill">[CONFIRM: 14 days realistic?]</mark> · only <mark class="fill">[CONFIRM: builds per month]</mark> new builds a month</span></li></ul>
+<p class="amt"><b>$300</b><span>/mo</span></p>
+<p class="amt-term">for 12 months · $3,600 total</p>
+<p class="amt-pif">or <strong>$3,000 paid in full</strong>, save $600</p>
+<p class="inc">What’s included</p>
+<ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Free custom website, built for you</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>ChatGPT business setup (if eligible)</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>$750 setup fee waived</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Hosting, security and small updates</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Instant text-back for new leads <mark class="fill">[CONFIRM: HighLevel included in the $300?]</mark></span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Live in <mark class="fill">[CONFIRM: 14 days realistic?]</mark> · <mark class="fill">[CONFIRM: builds per month]</mark> new builds a month</span></li></ul>
 <div class="guarantee"><div class="seal">SEE IT<br>FIRST</div><div><strong>See It Before You Sign guarantee.</strong> We build your website first. You see it before you pay month one. If you don’t love it, you don’t sign and you owe nothing.</div></div>
 <a href="#apply" class="btn btn-teal btn-block">Book my free call <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <p class="fine">Leaving before 12 months: <mark class="fill">[CONFIRM: early-cancel terms]</mark></p>
@@ -429,9 +442,11 @@ body>footer a{color:#fff}
 <div class="plan reveal">
 <span class="ribbon soft">Shorter commitment</span>
 <h3>6-Month Starter</h3>
-<div class="amount"><b>$500</b><span>/mo for 6 months</span></div>
-<p class="sub">+ $750 one-time ChatGPT setup · $3,750 total</p>
-<ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Same free custom website build</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Same ChatGPT business setup ($750, paid once)</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Hosting, security and small updates included</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>See It Before You Sign on the website</span></li></ul>
+<p class="amt"><b>$500</b><span>/mo</span></p>
+<p class="amt-term">for 6 months</p>
+<p class="amt-pif">+ <strong>$750 one-time</strong> ChatGPT setup · $3,750 total</p>
+<p class="inc">What’s included</p>
+<ul class="ticks"><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Same free custom website</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Same ChatGPT business setup ($750, paid once)</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Hosting, security and small updates</span></li><li><i><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>See It Before You Sign on the website</span></li></ul>
 <p class="fine">The 12-month plan is $200 less a month, and its $750 setup fee is waived.</p>
 </div>
 </div>
