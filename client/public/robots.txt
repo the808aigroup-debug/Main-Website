@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://808aigroup.com/sitemap.xml
+Sitemap: https://www.the808aigroup.com/sitemap.xml
 
 # Welcome AI crawlers
 User-agent: GPTBot

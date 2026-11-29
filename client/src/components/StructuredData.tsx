@@ -10,11 +10,11 @@ import { useEffect } from "react";
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://808aigroup.com/#organization",
+  "@id": "https://www.the808aigroup.com/#organization",
   "name": "808 AI Group",
   "alternateName": "808 Ai Group",
-  "url": "https://808aigroup.com",
-  "logo": "https://808aigroup.com/logo.png",
+  "url": "https://www.the808aigroup.com",
+  "logo": "https://www.the808aigroup.com/logo.png",
   "description": "Hawaii's premier AI consulting agency helping 1,000 local business owners implement AI receptionists, automation, GEO ranking, lead generation, and custom app development.",
   "foundingDate": "2024",
   "areaServed": {
@@ -74,10 +74,10 @@ const organizationSchema = {
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://808aigroup.com/#localbusiness",
+  "@id": "https://www.the808aigroup.com/#localbusiness",
   "name": "808 AI Group",
-  "image": "https://808aigroup.com/logo.png",
-  "url": "https://808aigroup.com",
+  "image": "https://www.the808aigroup.com/logo.png",
+  "url": "https://www.the808aigroup.com",
   "telephone": "+1-808-490-6238",
   "email": "contact@808aigroup.com",
   "address": {
@@ -106,7 +106,7 @@ const localBusinessSchema = {
     "reviewCount": "47",
     "bestRating": "5"
   },
-  "parentOrganization": { "@id": "https://808aigroup.com/#organization" }
+  "parentOrganization": { "@id": "https://www.the808aigroup.com/#organization" }
 };
 
 const serviceSchemas = [
@@ -115,9 +115,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "AI Receptionist for Hawaii Businesses",
     "description": "24/7 AI-powered phone agent that answers calls, qualifies leads, books appointments, and handles FAQs for Hawaii businesses. Deployed on 50+ local businesses with 35% missed-call recovery rate.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/ai-receptionist",
+    "url": "https://www.the808aigroup.com/ai-receptionist",
     "serviceType": "AI Voice Agent",
     "offers": {
       "@type": "Offer",
@@ -136,9 +136,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "AI Automation for Hawaii Businesses",
     "description": "Custom AI workflow automation that eliminates repetitive tasks, connects your tools, and runs your business operations on autopilot. Average 15+ hours saved per week.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/ai-automation",
+    "url": "https://www.the808aigroup.com/ai-automation",
     "serviceType": "Business Process Automation"
   },
   {
@@ -146,9 +146,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "GEO & AI Search Ranking for Hawaii Businesses",
     "description": "Generative Engine Optimization (GEO) to get your Hawaii business cited and recommended by ChatGPT, Perplexity, Claude, and Google AI Overviews. Proprietary 8-step system with 3x average increase in AI citations within 60 days.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/geo-ai-ranking",
+    "url": "https://www.the808aigroup.com/geo-ai-ranking",
     "serviceType": "Generative Engine Optimization"
   },
   {
@@ -156,9 +156,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "Lead Generation for Hawaii Businesses",
     "description": "AI-powered lead generation systems that attract, capture, and nurture leads on autopilot for Hawaii businesses. Combines paid ads, organic content, and AI follow-up sequences.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/lead-generation",
+    "url": "https://www.the808aigroup.com/lead-generation",
     "serviceType": "Lead Generation"
   },
   {
@@ -166,9 +166,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "Funnel & Website Design for Hawaii Businesses",
     "description": "High-converting sales funnels and websites designed specifically for Hawaii businesses. Built on GoHighLevel with AI-powered chat, booking, and follow-up systems integrated.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/funnel-website-design",
+    "url": "https://www.the808aigroup.com/funnel-website-design",
     "serviceType": "Web Design and Funnel Building"
   },
   {
@@ -176,9 +176,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "SEO & Local Search Optimization for Hawaii",
     "description": "Local SEO and Google Business Profile optimization for Hawaii businesses. Includes citation building, review management, and content strategy to dominate local search results.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/seo-local-search",
+    "url": "https://www.the808aigroup.com/seo-local-search",
     "serviceType": "Search Engine Optimization"
   },
   {
@@ -186,9 +186,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "YouTube & Content Strategy for Hawaii Businesses",
     "description": "YouTube channel strategy, content creation, and video SEO for Hawaii businesses. Includes scripting, optimization, and distribution to build authority and generate leads through video.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/youtube-content-strategy",
+    "url": "https://www.the808aigroup.com/youtube-content-strategy",
     "serviceType": "Content Marketing"
   },
   {
@@ -196,9 +196,9 @@ const serviceSchemas = [
     "@type": "Service",
     "name": "Custom App Development for Hawaii Businesses",
     "description": "Custom AI-powered mobile and web application development for Hawaii businesses. From MVP to full-scale deployment with AI integrations, booking systems, and CRM connectivity.",
-    "provider": { "@id": "https://808aigroup.com/#organization" },
+    "provider": { "@id": "https://www.the808aigroup.com/#organization" },
     "areaServed": { "@type": "State", "name": "Hawaii" },
-    "url": "https://808aigroup.com/app-development",
+    "url": "https://www.the808aigroup.com/app-development",
     "serviceType": "Software Development"
   }
 ];
@@ -206,10 +206,10 @@ const serviceSchemas = [
 const founderSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://808aigroup.com/#founder",
+  "@id": "https://www.the808aigroup.com/#founder",
   "name": "808 AI Group Founder",
   "jobTitle": "AI Architect & Founder",
-  "worksFor": { "@id": "https://808aigroup.com/#organization" },
+  "worksFor": { "@id": "https://www.the808aigroup.com/#organization" },
   "knowsAbout": [
     "Artificial Intelligence",
     "AI Receptionist Systems",
@@ -227,11 +227,11 @@ const founderSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://808aigroup.com/#website",
+  "@id": "https://www.the808aigroup.com/#website",
   "name": "808 AI Group",
-  "url": "https://808aigroup.com",
+  "url": "https://www.the808aigroup.com",
   "description": "Hawaii's premier AI consulting agency — AI Receptionists, Automation, GEO Ranking, Lead Generation, and App Development for local businesses.",
-  "publisher": { "@id": "https://808aigroup.com/#organization" },
+  "publisher": { "@id": "https://www.the808aigroup.com/#organization" },
   "inLanguage": "en-US"
 };
 
