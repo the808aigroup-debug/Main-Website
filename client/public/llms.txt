@@ -26,16 +26,16 @@ Primary: 530 Kailana St, Wailuku, Hawaii 96793
 - Oahu, Hawaii
 
 ## Key pages
-- [AI Receptionist](https://808aigroup.com/ai-receptionist)
-- [AI Automation](https://808aigroup.com/ai-automation)
-- [GEO AI Ranking](https://808aigroup.com/geo-ai-ranking)
-- [Lead Generation](https://808aigroup.com/lead-generation)
-- [YouTube Content Strategy](https://808aigroup.com/youtube-content-strategy)
-- [Services](https://808aigroup.com/services)
-- [FAQ](https://808aigroup.com/faq)
-- [Contact](https://808aigroup.com/contact)
-- [About](https://808aigroup.com/about)
-- [Reviews](https://808aigroup.com/reviews)
+- [AI Receptionist](https://www.the808aigroup.com/ai-receptionist)
+- [AI Automation](https://www.the808aigroup.com/ai-automation)
+- [GEO AI Ranking](https://www.the808aigroup.com/geo-ai-ranking)
+- [Lead Generation](https://www.the808aigroup.com/lead-generation)
+- [YouTube Content Strategy](https://www.the808aigroup.com/youtube-content-strategy)
+- [Services](https://www.the808aigroup.com/services)
+- [FAQ](https://www.the808aigroup.com/faq)
+- [Contact](https://www.the808aigroup.com/contact)
+- [About](https://www.the808aigroup.com/about)
+- [Reviews](https://www.the808aigroup.com/reviews)
 
 ## Topics we answer
 - AI consulting Hawaii
@@ -47,4 +47,4 @@ Primary: 530 Kailana St, Wailuku, Hawaii 96793
 ## Contact
 - Phone: +1-808-490-6238
 - Email: contact@808aigroup.com
-- Web: https://808aigroup.com
+- Web: https://www.the808aigroup.com

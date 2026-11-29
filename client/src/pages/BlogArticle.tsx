@@ -26,9 +26,9 @@ const articles: Record<string, ArticleContent> = {
       "description": "An in-depth analysis of AI adoption trends across Hawaii's key industries — restaurants, tourism, real estate, legal, and construction.",
       "datePublished": "2026-03-14",
       "dateModified": "2026-03-14",
-      "author": { "@id": "https://808aigroup.com/#founder" },
-      "publisher": { "@id": "https://808aigroup.com/#organization" },
-      "mainEntityOfPage": "https://808aigroup.com/blog/hawaii-ai-adoption-2026",
+      "author": { "@id": "https://www.the808aigroup.com/#founder" },
+      "publisher": { "@id": "https://www.the808aigroup.com/#organization" },
+      "mainEntityOfPage": "https://www.the808aigroup.com/blog/hawaii-ai-adoption-2026",
       "inLanguage": "en-US",
       "about": [
         { "@type": "Thing", "name": "Artificial Intelligence" },
@@ -129,9 +129,9 @@ const articles: Record<string, ArticleContent> = {
       "description": "A side-by-side comparison of AI receptionists and human answering services for Hawaii businesses.",
       "datePublished": "2026-03-14",
       "dateModified": "2026-03-14",
-      "author": { "@id": "https://808aigroup.com/#founder" },
-      "publisher": { "@id": "https://808aigroup.com/#organization" },
-      "mainEntityOfPage": "https://808aigroup.com/blog/ai-receptionist-vs-answering-service",
+      "author": { "@id": "https://www.the808aigroup.com/#founder" },
+      "publisher": { "@id": "https://www.the808aigroup.com/#organization" },
+      "mainEntityOfPage": "https://www.the808aigroup.com/blog/ai-receptionist-vs-answering-service",
       "inLanguage": "en-US"
     },
     bodyHtml: `
@@ -213,9 +213,9 @@ const articles: Record<string, ArticleContent> = {
       "description": "A complete guide to Generative Engine Optimization (GEO) for Hawaii businesses.",
       "datePublished": "2026-03-14",
       "dateModified": "2026-03-14",
-      "author": { "@id": "https://808aigroup.com/#founder" },
-      "publisher": { "@id": "https://808aigroup.com/#organization" },
-      "mainEntityOfPage": "https://808aigroup.com/blog/geo-ranking-explained",
+      "author": { "@id": "https://www.the808aigroup.com/#founder" },
+      "publisher": { "@id": "https://www.the808aigroup.com/#organization" },
+      "mainEntityOfPage": "https://www.the808aigroup.com/blog/geo-ranking-explained",
       "inLanguage": "en-US"
     },
     bodyHtml: `
@@ -292,9 +292,9 @@ const articles: Record<string, ArticleContent> = {
       "description": "A practical guide for Hawaii small business owners on implementing AI.",
       "datePublished": "2026-03-14",
       "dateModified": "2026-03-14",
-      "author": { "@id": "https://808aigroup.com/#founder" },
-      "publisher": { "@id": "https://808aigroup.com/#organization" },
-      "mainEntityOfPage": "https://808aigroup.com/blog/ai-for-small-business-hawaii",
+      "author": { "@id": "https://www.the808aigroup.com/#founder" },
+      "publisher": { "@id": "https://www.the808aigroup.com/#organization" },
+      "mainEntityOfPage": "https://www.the808aigroup.com/blog/ai-for-small-business-hawaii",
       "inLanguage": "en-US"
     },
     bodyHtml: `
