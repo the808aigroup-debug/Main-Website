@@ -581,6 +581,10 @@ body>footer a{color:#fff}
         var u=new URL('https://api.leadconnectorhq.com/widget/booking/XGsxCvjIumZRsgBGU6eW');
         u.searchParams.set('first_name',v('fn')); if(v('ln'))u.searchParams.set('last_name',v('ln'));
         u.searchParams.set('email',v('em')); if(v('ph'))u.searchParams.set('phone',v('ph'));
+        u.searchParams.set('company_name',v('bn')); if(v('is'))u.searchParams.set('island',v('is'));
+        var hasSite=v('hw').indexOf('Yes')===0;
+        if(v('hw'))u.searchParams.set('do_you_have_a_website',hasSite?'I have a website':'No website yet');
+        if(hasSite&&v('wu'))u.searchParams.set('website',v('wu'));
         $('cal').src=u.toString(); $('hi').textContent=v('fn');
         s2.hidden=true; s3.hidden=false; $('p3').className='on';
       })
