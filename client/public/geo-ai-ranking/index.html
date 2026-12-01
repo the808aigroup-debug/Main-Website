@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#0A1F2D">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GEO Ranking for Hawaii Businesses | 808 AI Group</title>
@@ -8,10 +9,10 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.the808aigroup.com/geo-ai-ranking">
 
-    <!-- Google Fonts: Playfair Display + Lato (matching 808aigroup.com) -->
+    <!-- Google Fonts: Anton + Inter (matching 808aigroup.com) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- JSON-LD: Service Schema -->
     <script type="application/ld+json">
@@ -158,20 +159,20 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --dark-primary: #0d0d0d;
-            --dark-green: #1a3a2a;
-            --dark-green-nav: rgba(15, 34, 24, 0.97);
-            --cream: #f5f0e8;
-            --gold: #c9a84c;
-            --gold-hover: #b5952f;
+            --dark-primary: #0A1F2D;
+            --dark-green: #123455;
+            --dark-green-nav: rgba(10, 31, 45, 0.97);
+            --cream: #F7F5F0;
+            --gold: #16B3A6; --aqua: #16B3A6; --aqua-2: #7FE3D8; --gold-on-light: #0A5C68;
+            --gold-hover: #5ED6C9;
             --white: #ffffff;
             --white-80: rgba(255, 255, 255, 0.8);
             --white-60: rgba(255, 255, 255, 0.6);
-            --white-50: rgba(255, 255, 255, 0.5);
+            --white-50: rgba(255, 255, 255, 0.72);
             --white-06: rgba(255, 255, 255, 0.06);
-            --dark-text: #1a1a1a;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --dark-text: #0A1F2D;
+            --font-serif: 'Anton', Impact, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         html { scroll-behavior: smooth; }
@@ -234,7 +235,7 @@
         /* ===== BUTTONS ===== */
         .btn-gold {
             display: inline-block;
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-sans);
             font-size: 12.8px;
@@ -292,7 +293,7 @@
         }
 
         .btn-outline-gold:hover {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
         }
 
@@ -325,7 +326,7 @@
         }
 
         .logo-box {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-serif);
             font-weight: 800;
@@ -441,8 +442,8 @@
             padding: 140px 0 100px 0;
             background: linear-gradient(
                 to bottom,
-                rgba(15, 34, 24, 0.92) 0%,
-                rgba(13, 13, 13, 0.88) 100%
+                rgba(10, 31, 45, 0.92) 0%,
+                rgba(10, 31, 45, 0.88) 100%
             ),
             url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%231a3a2a" width="100" height="100"/></svg>');
             background-size: cover;
@@ -458,8 +459,8 @@
             right: 0;
             bottom: 0;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.04) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 30%, rgba(26, 58, 42, 0.3) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(22, 179, 166, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(18, 52, 85, 0.3) 0%, transparent 50%);
             pointer-events: none;
         }
 
@@ -542,7 +543,7 @@
         }
 
         /* ===== HOW IT WORKS SECTION ===== */
-        .how-it-works {
+        .how-it-works {--gold: var(--gold-on-light);
             background-color: var(--cream);
             padding: 100px 0;
         }
@@ -554,7 +555,7 @@
         .how-it-works .section-subtext {
             font-family: var(--font-sans);
             font-size: 17px;
-            color: #555;
+            color: #3E5260;
             text-align: center;
             max-width: 600px;
             margin: 0 auto 60px auto;
@@ -585,7 +586,7 @@
             font-size: 56px;
             font-weight: 700;
             font-style: italic;
-            color: rgba(26, 58, 42, 0.12);
+            color: rgba(18, 52, 85, 0.12);
             line-height: 1;
             margin-bottom: 12px;
         }
@@ -601,7 +602,7 @@
         .step-card p {
             font-family: var(--font-sans);
             font-size: 15px;
-            color: #555;
+            color: #3E5260;
             line-height: 1.7;
         }
 
@@ -616,8 +617,8 @@
             position: relative;
             padding: 100px 0;
             background: linear-gradient(
-                rgba(13, 13, 13, 0.75),
-                rgba(13, 13, 13, 0.75)
+                rgba(10, 31, 45, 0.75),
+                rgba(10, 31, 45, 0.75)
             ),
             linear-gradient(135deg, var(--dark-green) 0%, var(--dark-primary) 100%);
             text-align: center;
@@ -635,7 +636,7 @@
         }
 
         /* ===== USE CASES SECTION ===== */
-        .use-cases {
+        .use-cases {--gold: var(--gold-on-light);
             background-color: var(--cream);
             padding: 100px 0;
         }
@@ -647,7 +648,7 @@
         .use-cases .section-subtext {
             font-family: var(--font-sans);
             font-size: 17px;
-            color: #555;
+            color: #3E5260;
             text-align: center;
             max-width: 650px;
             margin: 0 auto 60px auto;
@@ -698,7 +699,7 @@
             gap: 28px;
         }
 
-        .testimonial-card {
+        .testimonial-card {--gold: var(--aqua);
             background-color: var(--dark-green);
             padding: 40px;
             border: 1px solid rgba(255,255,255,0.06);
@@ -736,7 +737,7 @@
         }
 
         /* ===== FAQ SECTION ===== */
-        .faq {
+        .faq {--gold: var(--gold-on-light);
             background-color: var(--cream);
             padding: 100px 0;
             color: var(--dark-text);
@@ -768,7 +769,7 @@
             font-family: var(--font-sans);
             font-size: 16px;
             line-height: 1.7;
-            color: #555;
+            color: #3E5260;
         }
 
         /* ===== PROCESS SECTION ===== */
@@ -954,14 +955,15 @@
             .footer-grid { text-align: center; }
             .footer-about p { margin-left: auto; margin-right: auto; }
         }
-    </style>
+    h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo-text strong,.credential-number,.quote-text,.faq-item h2,.step-card h3,.process-step h3,.use-case-card h3,.day-num,.process-number,.step-number,.footer-col h4{font-family:Anton,Impact,'Arial Narrow',sans-serif !important;font-weight:400 !important;font-style:normal !important;font-synthesis:none !important;letter-spacing:.01em}h1,h2,.section-heading,.hero h1,.video-heading,.quote-text{text-transform:uppercase !important;line-height:1.05}.section-heading em,.hero h1 em,.logo em{font-style:normal !important}.hero .breadcrumbs a{opacity:1 !important}
+</style>
 </head>
 <body>
 
     <header class="site-header">
         <div class="container">
             <div class="nav-inner">
-                <a href="https://www.the808aigroup.com" class="logo-group">
+                <a href="/" class="logo-group">
                     <div class="logo-box">808</div>
                     <div class="logo-text">
                         <strong>AI GROUP</strong>
@@ -977,7 +979,7 @@
                 </nav>
                 <div class="nav-cta">
                     <a href="tel:+18084906238" class="nav-phone">📞 +1 (808) 490-6238</a>
-                    <a href="#contact" class="btn-gold">Book a Demo</a>
+                    <a href="#booking" class="btn-gold">Book a Demo</a>
                 </div>
                 <button class="mobile-toggle" aria-label="Toggle menu">☰</button>
             </div>
@@ -1000,7 +1002,7 @@
                     <p>GEO Ranking is the practice of optimizing your business to be cited, referenced, and recommended by AI search engines — including ChatGPT, Perplexity, Claude, and Google AI Overviews — when users ask questions related to your industry and location. The 808 AI Group has developed an 8-step GEO system specifically for Hawaii businesses including restaurants, contractors, law firms, medical offices, salons, and tour companies across Oahu, Maui, the Big Island, and Kauai. Hawaii businesses using our GEO system report an average 3x increase in AI search citations within 60 days of implementation, meaning their business appears when potential customers ask AI assistants for local recommendations. Whether you are a plumber in Pearl City or a luxury resort in Wailea, GEO Ranking ensures that AI search engines recognize your business as a trusted, authoritative source — putting you in front of customers before they ever visit Google.</p>
                 </div>
                 <div class="hero-buttons">
-                    <a href="#contact" class="btn-gold">Book a Free Demo</a>
+                    <a href="#booking" class="btn-gold">Book a Free Demo</a>
                     <a href="#how-it-works" class="btn-outline">Learn More</a>
                 </div>
             </div>
@@ -1206,7 +1208,7 @@
                 <h2 class="section-heading">Get Your Hawaii Business <em>Cited by AI</em></h2>
                 <hr class="gold-line">
                 <p class="section-subtext">Book a free, no-obligation demo to see how our 8-step GEO Ranking system can make your business the go-to source for AI in Hawaii. Secure your spot before your competitors do.</p>
-                <a href="#" class="btn-gold">Book Your Free Demo</a>
+                <a href="#booking" class="btn-gold">Book Your Free Demo</a>
             </div>
         </section>
     </main>
@@ -1215,7 +1217,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
-                    <a href="https://www.the808aigroup.com" class="logo-group">
+                    <a href="/" class="logo-group">
                         <div class="logo-box">808</div>
                         <div class="logo-text">
                             <strong>AI GROUP</strong>
@@ -1232,14 +1234,14 @@
                 <div class="footer-links">
                     <h4>Our Services</h4>
                     <ul>
-                        <li><a href="https://www.the808aigroup.com/ai-receptionist">AI Receptionist</a></li>
-                        <li><a href="https://www.the808aigroup.com/funnel-website-design">Funnel & Website Design</a></li>
-                        <li><a href="https://www.the808aigroup.com/ai-automation">AI Automation</a></li>
-                        <li><a href="https://www.the808aigroup.com/lead-generation">Lead Generation Systems</a></li>
-                        <li><a href="https://www.the808aigroup.com/geo-ai-ranking">GEO / AI Search Ranking</a></li>
-                        <li><a href="https://www.the808aigroup.com/seo-local-search">SEO & Local Search</a></li>
-                        <li><a href="https://www.the808aigroup.com/youtube-content-strategy">YouTube & Content</a></li>
-                        <li><a href="https://www.the808aigroup.com/faq">FAQ</a></li>
+                        <li><a href="/ai-receptionist">AI Receptionist</a></li>
+                        <li><a href="/funnel-website-design">Funnel & Website Design</a></li>
+                        <li><a href="/ai-automation">AI Automation</a></li>
+                        <li><a href="/lead-generation">Lead Generation Systems</a></li>
+                        <li><a href="/geo-ai-ranking">GEO / AI Search Ranking</a></li>
+                        <li><a href="/seo-local-search">SEO & Local Search</a></li>
+                        <li><a href="/youtube-content-strategy">YouTube & Content</a></li>
+                        <li><a href="/hawaii-ai-faq">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
@@ -1284,5 +1286,7 @@
         }
     </script>
 
+<script src="/booking-config.js"></script>
+<script src="/booking-links.js"></script>
 </body>
 </html>

@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """
-Update all CTA buttons across all source files to use the Calendly booking link.
+Update all CTA buttons across all source files to use the site booking link.
 Targets:
   - client/src/geo-pages/*.ts  (React geo-pages data — HTML strings embedded in TS)
   - client/public/home.html    (homepage served via iframe)
   - geo-pages-source/*.html    (static GEO page HTML files)
 
 Replacements:
-  - href="tel:+18084906238" on CTA buttons → href="https://calendly.com/the808aigroup/15min" target="_blank"
-  - href="https://808aigroup.com/#contact" → href="https://calendly.com/the808aigroup/15min" target="_blank"
-  - href="https://808aigroup.com/#book"   → href="https://calendly.com/the808aigroup/15min" target="_blank"
-  - href="https://calendly.com"           → href="https://calendly.com/the808aigroup/15min" target="_blank"
-  - href="#contact" on CTA buttons        → href="https://calendly.com/the808aigroup/15min" target="_blank"
+  - href="tel:+18084906238" on CTA buttons → href="#booking"
+  - href="https://808aigroup.com/#contact" → href="#booking"
+  - href="https://808aigroup.com/#book"   → href="#booking"
+  - href="#contact" on CTA buttons        → href="#booking"
 
 NOTE: tel: links in the footer contact section (plain text, not CTA buttons) are preserved.
 We identify CTA buttons by their surrounding context (btn-gold, btn-outline, btn-cta classes,
@@ -19,44 +18,34 @@ or button text containing Book/Call/Schedule/Strategy/Demo/Get Started/Free Cons
 """
 import re, os, glob
 
-CALENDLY = "https://calendly.com/the808aigroup/15min"
-CALENDLY_ATTR = f'href="{CALENDLY}" target="_blank"'
+BOOKING = "#booking"
 
 def replace_cta_links(html: str) -> tuple[str, int]:
-    """Replace CTA button links with Calendly URL. Returns (updated_html, count)."""
+    """Replace CTA button links with the booking anchor. Returns (updated_html, count)."""
     count = 0
 
-    # 1. Replace href="https://808aigroup.com/#contact" → Calendly
+    # 1. Replace href="https://808aigroup.com/#contact" → booking
     new_html, n = re.subn(
         r'href="https://808aigroup\.com/#contact"',
-        f'href="{CALENDLY}" target="_blank"',
+        f'href="{BOOKING}"',
         html
     )
     count += n
     html = new_html
 
-    # 2. Replace href="https://808aigroup.com/#book" → Calendly
+    # 2. Replace href="https://808aigroup.com/#book" → booking
     new_html, n = re.subn(
         r'href="https://808aigroup\.com/#book"',
-        f'href="{CALENDLY}" target="_blank"',
+        f'href="{BOOKING}"',
         html
     )
     count += n
     html = new_html
 
-    # 3. Replace href="https://calendly.com" (bare, no path) → full Calendly URL
-    new_html, n = re.subn(
-        r'href="https://calendly\.com"(?!\s*target)',
-        f'href="{CALENDLY}" target="_blank"',
-        html
-    )
-    count += n
-    html = new_html
-
-    # 4. Replace href="#contact" → Calendly (these are always CTA buttons in our pages)
+    # 3. Replace href="#contact" → booking (these are always CTA buttons in our pages)
     new_html, n = re.subn(
         r'href="#contact"',
-        f'href="{CALENDLY}" target="_blank"',
+        f'href="{BOOKING}"',
         html
     )
     count += n
@@ -70,7 +59,7 @@ def replace_cta_links(html: str) -> tuple[str, int]:
         tag = m.group(0)
         # Only replace if this is a CTA button (has btn- class)
         if re.search(r'class="[^"]*btn-', tag) or re.search(r"class='[^']*btn-", tag):
-            new_tag = re.sub(r'href="tel:[^"]*"', f'href="{CALENDLY}" target="_blank"', tag)
+            new_tag = re.sub(r'href="tel:[^"]*"', f'href="{BOOKING}"', tag)
             if new_tag != tag:
                 count += 1
                 return new_tag

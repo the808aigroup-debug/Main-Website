@@ -53,8 +53,8 @@
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
+  --background: #F7F5F0;
+  --foreground: #0A1F2D;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.235 0.015 65);
   --popover: oklch(1 0 0);
@@ -119,6 +119,17 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: Inter, system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0.01em;
+  }
+  h1, h2 {
+    text-transform: uppercase;
+    line-height: 1.05;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),

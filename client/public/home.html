@@ -3,22 +3,40 @@
 
   
   <head>
+<meta name="theme-color" content="#0A1F2D">
     <meta charset="UTF-8" />
         <style id="hero-image-color-enhancement">
-      /* Let the ocean blues and island greenery show through while preserving text contrast. */
+      /* Devin Atkins display type: Anton 400, no synthetic bold, uppercase titles. */
+      h1, h2, .section-heading {
+        font-family: Anton, Impact, "Arial Narrow", sans-serif !important;
+        font-weight: 400 !important;
+        font-synthesis: none !important;
+        letter-spacing: 0.01em !important;
+        text-transform: uppercase !important;
+        line-height: 1.05 !important;
+      }
+
+      /* Coast photo with a navy scrim so the water shows and the type stays readable. */
       [data-loc="client/src/pages/Home.tsx:166"] {
-        opacity: 0.68 !important;
-        filter: saturate(1.22) contrast(1.05) brightness(1.06);
+        opacity: 1 !important;
+        background-image: url("/brand/hero-cliffs-16x9.webp") !important;
+        background-size: cover !important;
+        background-position: center 42% !important;
+        filter: saturate(1.12) contrast(1.05);
       }
 
       [data-loc="client/src/pages/Home.tsx:174"] {
-        background: linear-gradient(to bottom, rgba(13,13,13,0.14) 0%, rgba(13,13,13,0.36) 60%, rgba(13,13,13,0.82) 100%) !important;
+        background:
+          linear-gradient(180deg, rgba(10, 31, 45, 0.78) 0%, rgba(10, 31, 45, 0.62) 46%, rgba(10, 31, 45, 0.84) 100%),
+          radial-gradient(90% 70% at 72% 58%, rgba(10, 31, 45, 0.05), rgba(10, 31, 45, 0.38)) !important;
       }
 
       @media (max-width: 767px) {
         [data-loc="client/src/pages/Home.tsx:166"] {
-          opacity: 0.64 !important;
-          filter: saturate(1.18) contrast(1.04) brightness(1.04);
+          background-position: 68% center !important;
+        }
+        [data-loc="client/src/pages/Home.tsx:174"] {
+          background: linear-gradient(180deg, rgba(10, 31, 45, 0.8) 0%, rgba(10, 31, 45, 0.68) 50%, rgba(10, 31, 45, 0.88) 100%) !important;
         }
       }
     </style>
@@ -29,12 +47,14 @@
     <meta name="description" content="Helping 1,000 Hawaii business owners implement AI in a way that makes sense for their business. AI Receptionist, Funnel Building, GEO/AI Search, and more." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Lato:wght@300;400;600;700;900&display=swap" rel="stylesheet" />    <script type="module" crossorigin src="/assets/index-DwMmKvHg.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="/booking-config.js"></script>
+    <script src="/booking-links.js"></script>    <script type="module" crossorigin src="/assets/index-DwMmKvHg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-D4twp9yz.css">
   </head>
 
   <body>
-    <script>if(window.location.pathname==="/home.html"){window.history.replaceState(null,"","/");}</script>
+    <script>if(window.location.pathname==="/home.html"){var hash=window.location.hash;window.history.replaceState(null,"","/"+hash);(function jump(){if(!hash)return;var el=document.getElementById(hash.slice(1));if(el)el.scrollIntoView();else requestAnimationFrame(jump);})();}</script>
 <script id="manus-runtime">window.__MANUS_HOST_DEV__ = false;
 (function(){"use strict";var Mr={exports:{}},Kn={};/**
  * @license React

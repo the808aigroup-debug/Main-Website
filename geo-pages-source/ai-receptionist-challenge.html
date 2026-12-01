@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#0A1F2D">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free 5-Day AI Receptionist Challenge | 808 AI Group Hawaii</title>
@@ -12,10 +13,10 @@
     <meta property="og:description" content="Build your 24/7 AI phone agent in 5 days. Free challenge for Hawaii business owners. 45-60 minutes a day on GoHighLevel.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://808aigroup.com/ai-receptionist-challenge">
-    <!-- Google Fonts: Playfair Display + Lato -->
+    <!-- Google Fonts: Anton + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- JSON-LD: Course Schema -->
     <script type="application/ld+json">
     {
@@ -143,20 +144,20 @@
         /* ===== RESET & BASE ===== */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
-            --dark-primary: #0d0d0d;
-            --dark-green: #1a3a2a;
-            --dark-green-nav: rgba(15, 34, 24, 0.97);
-            --cream: #f5f0e8;
-            --gold: #c9a84c;
-            --gold-hover: #b5952f;
+            --dark-primary: #0A1F2D;
+            --dark-green: #123455;
+            --dark-green-nav: rgba(10, 31, 45, 0.97);
+            --cream: #F7F5F0;
+            --gold: #16B3A6; --aqua: #16B3A6; --aqua-2: #7FE3D8; --gold-on-light: #0A5C68;
+            --gold-hover: #5ED6C9;
             --white: #ffffff;
             --white-80: rgba(255, 255, 255, 0.8);
             --white-60: rgba(255, 255, 255, 0.6);
-            --white-50: rgba(255, 255, 255, 0.5);
+            --white-50: rgba(255, 255, 255, 0.72);
             --white-06: rgba(255, 255, 255, 0.06);
-            --dark-text: #1a1a1a;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --dark-text: #0A1F2D;
+            --font-serif: 'Anton', Impact, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         html { scroll-behavior: smooth; }
         body {
@@ -207,7 +208,7 @@
         /* ===== BUTTONS ===== */
         .btn-gold {
             display: inline-block;
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-sans);
             font-size: 12px;
@@ -261,7 +262,7 @@
             transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
         }
         .btn-outline-gold:hover {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             transform: translateY(-2px);
         }
@@ -291,7 +292,7 @@
             color: var(--white);
         }
         .logo-box {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-serif);
             font-weight: 800;
@@ -378,8 +379,8 @@
             padding: 140px 0 100px 0;
             background: linear-gradient(
                 to bottom,
-                rgba(15, 34, 24, 0.94) 0%,
-                rgba(13, 13, 13, 0.90) 100%
+                rgba(10, 31, 45, 0.94) 0%,
+                rgba(10, 31, 45, 0.90) 100%
             ),
             url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%231a3a2a" width="100" height="100"/></svg>');
             background-size: cover;
@@ -391,8 +392,8 @@
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 30%, rgba(26, 58, 42, 0.3) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(22, 179, 166, 0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(18, 52, 85, 0.3) 0%, transparent 50%);
             pointer-events: none;
         }
         .hero-content {
@@ -404,8 +405,8 @@
         }
         .hero-badge {
             display: inline-block;
-            background: rgba(201, 168, 76, 0.12);
-            border: 1px solid rgba(201, 168, 76, 0.35);
+            background: rgba(22, 179, 166, 0.12);
+            border: 1px solid rgba(22, 179, 166, 0.35);
             color: var(--gold);
             font-family: var(--font-sans);
             font-size: 11px;
@@ -474,8 +475,8 @@
         .credential-bar {
             background-color: var(--dark-green);
             padding: 32px 0;
-            border-top: 1px solid rgba(201,168,76,0.15);
-            border-bottom: 1px solid rgba(201,168,76,0.15);
+            border-top: 1px solid rgba(22, 179, 166,0.15);
+            border-bottom: 1px solid rgba(22, 179, 166,0.15);
         }
         .credential-grid {
             display: grid;
@@ -514,13 +515,13 @@
         }
         .outcome-card {
             background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(201,168,76,0.15);
+            border: 1px solid rgba(22, 179, 166,0.15);
             padding: 32px;
             transition: border-color 0.3s ease, background 0.3s ease;
         }
         .outcome-card:hover {
-            border-color: rgba(201,168,76,0.4);
-            background: rgba(201,168,76,0.04);
+            border-color: rgba(22, 179, 166,0.4);
+            background: rgba(22, 179, 166,0.04);
         }
         .outcome-icon {
             font-size: 28px;
@@ -559,21 +560,21 @@
             display: grid;
             grid-template-columns: 120px 1fr;
             gap: 0;
-            border: 1px solid rgba(201,168,76,0.15);
+            border: 1px solid rgba(22, 179, 166,0.15);
             border-bottom: none;
             background: rgba(255,255,255,0.02);
             transition: background 0.3s ease;
             text-align: left;
         }
         .day-item:last-child {
-            border-bottom: 1px solid rgba(201,168,76,0.15);
+            border-bottom: 1px solid rgba(22, 179, 166,0.15);
         }
         .day-item:hover {
-            background: rgba(201,168,76,0.04);
+            background: rgba(22, 179, 166,0.04);
         }
         .day-number-col {
-            background: rgba(201,168,76,0.08);
-            border-right: 1px solid rgba(201,168,76,0.15);
+            background: rgba(22, 179, 166,0.08);
+            border-right: 1px solid rgba(22, 179, 166,0.15);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -666,7 +667,7 @@
             font-weight: 700;
         }
         .day-homework {
-            background: rgba(201,168,76,0.06);
+            background: rgba(22, 179, 166,0.06);
             border-left: 3px solid var(--gold);
             padding: 14px 18px;
         }
@@ -695,7 +696,7 @@
             max-width: 640px;
             margin: 48px auto 0 auto;
             background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(201,168,76,0.25);
+            border: 1px solid rgba(22, 179, 166,0.25);
             padding: 48px 40px;
         }
         .optin-form {
@@ -746,7 +747,7 @@
             cursor: pointer;
         }
         .form-field select option {
-            background: #1a1a1a;
+            background: #0A1F2D;
             color: var(--white);
         }
         .form-disclaimer {
@@ -788,9 +789,9 @@
             margin-top: 48px;
             text-align: left;
         }
-        .testimonial-card {
+        .testimonial-card {--gold: var(--aqua);
             background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(201,168,76,0.12);
+            border: 1px solid rgba(22, 179, 166,0.12);
             padding: 32px;
         }
         .testimonial-stars {
@@ -1034,25 +1035,25 @@
     }
     #vapi-trigger-btn {
       width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
-      background: linear-gradient(135deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%);
+      background: linear-gradient(135deg, #16B3A6 0%, #7FE3D8 50%, #16B3A6 100%);
       background-size: 200% 200%;
-      box-shadow: 0 4px 20px rgba(201,168,76,0.5), 0 2px 8px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 20px rgba(22, 179, 166,0.5), 0 2px 8px rgba(0,0,0,0.4);
       display: flex; align-items: center; justify-content: center;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.4s ease;
       animation: vapi-pulse 2.5s ease-in-out infinite;
     }
     #vapi-trigger-btn:hover {
       transform: scale(1.08); background-position: right center;
-      box-shadow: 0 6px 28px rgba(201,168,76,0.65), 0 2px 8px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 28px rgba(22, 179, 166,0.65), 0 2px 8px rgba(0,0,0,0.5);
       animation: none;
     }
     @keyframes vapi-pulse {
-      0%, 100% { box-shadow: 0 4px 20px rgba(201,168,76,0.5), 0 2px 8px rgba(0,0,0,0.4); }
-      50% { box-shadow: 0 0 0 rgba(201,168,76,0), 0 6px 24px rgba(201,168,76,0.45), 0 2px 8px rgba(0,0,0,0.6); }
+      0%, 100% { box-shadow: 0 4px 20px rgba(22, 179, 166,0.5), 0 2px 8px rgba(0,0,0,0.4); }
+      50% { box-shadow: 0 0 0 rgba(22, 179, 166,0), 0 6px 24px rgba(22, 179, 166,0.45), 0 2px 8px rgba(0,0,0,0.6); }
     }
     #vapi-tooltip {
       position: absolute; bottom: 74px; left: 0;
-      background: #0d0d0d; border: 1px solid #c9a84c; color: #c9a84c;
+      background: #0A1F2D; border: 1px solid #16B3A6; color: #16B3A6;
       font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
       padding: 6px 12px; border-radius: 6px; white-space: nowrap;
       opacity: 0; transform: translateY(6px);
@@ -1061,8 +1062,8 @@
     #vapi-widget-container:hover #vapi-tooltip { opacity: 1; transform: translateY(0); }
     #vapi-panel {
       display: none; position: fixed; bottom: 104px; left: 28px; width: 340px;
-      background: #0d0d0d; border: 1px solid #c9a84c; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 0 1px rgba(201,168,76,0.2);
+      background: #0A1F2D; border: 1px solid #16B3A6; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 0 1px rgba(22, 179, 166,0.2);
       z-index: 99998; animation: vapi-slideUp 0.3s ease;
     }
     @keyframes vapi-slideUp {
@@ -1070,29 +1071,29 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     #vapi-panel-header {
-      background: linear-gradient(135deg, #1a1400 0%, #0d0d0d 100%);
-      border-bottom: 1px solid rgba(201,168,76,0.3); padding: 16px 18px;
+      background: linear-gradient(135deg, #071820 0%, #0A1F2D 100%);
+      border-bottom: 1px solid rgba(22, 179, 166,0.3); padding: 16px 18px;
       display: flex; align-items: center; justify-content: space-between;
     }
     #vapi-panel-header-left { display: flex; align-items: center; gap: 12px; }
     #vapi-avatar {
       width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, #c9a84c, #f0d080);
+      background: linear-gradient(135deg, #16B3A6, #7FE3D8);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    #vapi-avatar svg { width: 20px; height: 20px; fill: #0d0d0d; }
-    #vapi-panel-title { color: #c9a84c; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
-    #vapi-panel-subtitle { color: rgba(201,168,76,0.6); font-size: 11px; font-weight: 400; margin-top: 2px; }
+    #vapi-avatar svg { width: 20px; height: 20px; fill: #0A1F2D; }
+    #vapi-panel-title { color: #16B3A6; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+    #vapi-panel-subtitle { color: rgba(22, 179, 166,0.6); font-size: 11px; font-weight: 400; margin-top: 2px; }
     #vapi-close-btn {
-      background: none; border: none; cursor: pointer; color: rgba(201,168,76,0.6);
+      background: none; border: none; cursor: pointer; color: rgba(22, 179, 166,0.6);
       padding: 4px; border-radius: 4px; display: flex; align-items: center; transition: color 0.2s ease;
     }
-    #vapi-close-btn:hover { color: #c9a84c; }
+    #vapi-close-btn:hover { color: #16B3A6; }
     #vapi-close-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
-    #vapi-panel-body { padding: 20px 18px; background: #0d0d0d; }
+    #vapi-panel-body { padding: 20px 18px; background: #0A1F2D; }
     #vapi-status-area { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 0 16px; }
     #vapi-waveform { display: flex; align-items: center; gap: 4px; height: 36px; }
-    .vapi-bar { width: 4px; border-radius: 2px; background: #c9a84c; opacity: 0.3; transition: height 0.1s ease; }
+    .vapi-bar { width: 4px; border-radius: 2px; background: #16B3A6; opacity: 0.3; transition: height 0.1s ease; }
     .vapi-bar.active { opacity: 1; animation: vapi-wave 0.8s ease-in-out infinite; }
     .vapi-bar:nth-child(1) { animation-delay: 0.0s; height: 8px; }
     .vapi-bar:nth-child(2) { animation-delay: 0.1s; height: 16px; }
@@ -1108,29 +1109,30 @@
     #vapi-status-text { color: rgba(255,255,255,0.7); font-size: 13px; text-align: center; }
     #vapi-call-btn {
       width: 100%; padding: 14px 20px;
-      background: linear-gradient(135deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%);
-      background-size: 200% 200%; border: none; border-radius: 10px; color: #0d0d0d;
+      background: linear-gradient(135deg, #16B3A6 0%, #7FE3D8 50%, #16B3A6 100%);
+      background-size: 200% 200%; border: none; border-radius: 10px; color: #0A1F2D;
       font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
       transition: opacity 0.2s ease, transform 0.15s ease, background-position 0.4s ease;
       margin-bottom: 10px;
     }
-    #vapi-call-btn:hover { background-position: right center; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,0.4); }
+    #vapi-call-btn:hover { background-position: right center; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(22, 179, 166,0.4); }
     #vapi-call-btn:active { transform: translateY(0); }
-    #vapi-call-btn svg { width: 18px; height: 18px; fill: #0d0d0d; }
+    #vapi-call-btn svg { width: 18px; height: 18px; fill: #0A1F2D; }
     #vapi-call-btn.calling { background: linear-gradient(135deg, #8b0000, #cc0000); color: #fff; }
     #vapi-call-btn.calling svg { fill: #fff; }
-    #vapi-panel-footer { padding: 10px 18px 14px; text-align: center; border-top: 1px solid rgba(201,168,76,0.1); }
+    #vapi-panel-footer { padding: 10px 18px 14px; text-align: center; border-top: 1px solid rgba(22, 179, 166,0.1); }
     #vapi-panel-footer a {
-      color: rgba(201,168,76,0.5); font-size: 10px; text-decoration: none;
+      color: rgba(22, 179, 166,0.5); font-size: 10px; text-decoration: none;
       letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s ease;
     }
-    #vapi-panel-footer a:hover { color: #c9a84c; }
+    #vapi-panel-footer a:hover { color: #16B3A6; }
     @media (max-width: 480px) {
       #vapi-panel { width: calc(100vw - 32px); left: 16px; bottom: 96px; }
       #vapi-widget-container { bottom: 20px; left: 16px; }
     }
-    </style>
+    h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo-text strong,.credential-number,.quote-text,.faq-item h2,.step-card h3,.process-step h3,.use-case-card h3,.day-num,.process-number,.step-number,.footer-col h4{font-family:Anton,Impact,'Arial Narrow',sans-serif !important;font-weight:400 !important;font-style:normal !important;font-synthesis:none !important;letter-spacing:.01em}h1,h2,.section-heading,.hero h1,.video-heading,.quote-text{text-transform:uppercase !important;line-height:1.05}.section-heading em,.hero h1 em,.logo em{font-style:normal !important}.hero .breadcrumbs a{opacity:1 !important}
+</style>
 </head>
 <body>
     <!-- ===== HEADER / NAV ===== -->
@@ -1149,11 +1151,11 @@
                     <a href="/#process">Process</a>
                     <a href="/ai-receptionist-challenge" class="active">Challenge</a>
                     <a href="/blog" class="nav-link">Blog</a>
-                    <a href="https://calendly.com/the808aigroup/15min" target="_blank">Contact</a>
+                    <a href="#booking" target="_blank">Contact</a>
                 </div>
                 <div class="nav-buttons">
-                    <a href="/ai-receptionist-challenge" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Free Challenge</a>
-                    <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold">Book a Call</a>
+                    <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim Your ChatGPT Business Profile</a>
+                    <a href="#booking" target="_blank" class="btn-outline-gold">Book a Call</a>
                 </div>
                 <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
                     <span></span>
@@ -1503,8 +1505,8 @@
                     <span>Or Book Directly</span>
                     <hr>
                 </div>
-                <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">
-                    📅 Book Your Onboarding Call on Calendly
+                <a href="#booking" target="_blank" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">
+                    Book a Call
                 </a>
             </div>
         </div>
@@ -1642,7 +1644,7 @@
             </p>
             <div class="final-cta-buttons">
                 <a href="#register" class="btn-gold">Claim Your Free Spot →</a>
-                <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline">Book a Strategy Call</a>
+                <a href="#booking" target="_blank" class="btn-outline">Book a Call</a>
             </div>
             <p class="final-cta-phone">Questions? Call us directly: <a href="tel:+18084906238">+1 (808) 490-6238</a></p>
         </div>
@@ -1662,8 +1664,8 @@
                     </a>
                     <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
                     <div class="footer-brand-buttons">
-                        <a href="/ai-receptionist-challenge" class="btn-gold" style="font-size:11px; padding:11px 24px;">Free Challenge</a>
-                        <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold">Book a Call</a>
+                        <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
+                        <a href="#booking" target="_blank" class="btn-outline-gold">Book a Call</a>
                     </div>
                 </div>
                 <div>
@@ -1700,7 +1702,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/ai-receptionist-challenge" style="color: var(--gold); text-decoration: none;">Free Challenge</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
+                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/free-ai-answer-snapshot" style="color: var(--gold); text-decoration: none;">Claim Your ChatGPT Business Profile</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
                 <span class="last-updated">Last Updated: March 2026</span>
             </div>
         </div>
@@ -1725,10 +1727,7 @@
         }
         function handleFormSubmit(e) {
             e.preventDefault();
-            // Redirect to Calendly after form submission
-            window.open('https://calendly.com/the808aigroup/15min', '_blank');
-            e.target.reset();
-            alert('Thank you! Your spot is reserved. Please complete your booking on Calendly to confirm your onboarding call.');
+            window.location.href = window.BOOKING_URL;
         }
     </script>
 
@@ -1772,7 +1771,7 @@
                 </button>
             </div>
             <div id="vapi-panel-footer">
-                <a href="https://808aigroup.com" target="_blank" rel="noopener">808aigroup.com · Powered by Vapi + ElevenLabs</a>
+                <a href="/" target="_blank" rel="noopener">808aigroup.com · Powered by Vapi + ElevenLabs</a>
             </div>
         </div>
         <button id="vapi-trigger-btn" aria-label="Open AI Voice Assistant">
@@ -1840,7 +1839,7 @@
                     activateWaveform(true);
                 } else {
                     btn.classList.remove("calling"); btnText.textContent = "Start AI Consultation";
-                    triggerBtn.style.background = ""; triggerBtn.querySelector("svg").style.fill = "#0d0d0d";
+                    triggerBtn.style.background = ""; triggerBtn.querySelector("svg").style.fill = "#0A1F2D";
                     activateWaveform(false);
                 }
             }
@@ -1859,5 +1858,7 @@
             window.addEventListener("load", function() { setTimeout(loadVapiSDK, 2000); });
         })();
     </script>
+<script src="/booking-config.js"></script>
+<script src="/booking-links.js"></script>
 </body>
 </html>

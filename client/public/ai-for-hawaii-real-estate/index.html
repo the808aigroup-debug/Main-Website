@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#0A1F2D">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI for Hawaii Real Estate Agents | 808 AI Group</title>
@@ -9,10 +10,10 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.the808aigroup.com/ai-for-hawaii-real-estate">
 
-    <!-- Google Fonts: Playfair Display + Lato (matching 808aigroup.com) -->
+    <!-- Google Fonts: Anton + Inter (matching 808aigroup.com) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- JSON-LD: Service Schema -->
     <script type="application/ld+json">
@@ -159,20 +160,20 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --dark-primary: #0d0d0d;
-            --dark-green: #1a3a2a;
-            --dark-green-nav: rgba(15, 34, 24, 0.97);
-            --cream: #f5f0e8;
-            --gold: #c9a84c;
-            --gold-hover: #b5952f;
+            --dark-primary: #0A1F2D;
+            --dark-green: #123455;
+            --dark-green-nav: rgba(10, 31, 45, 0.97);
+            --cream: #F7F5F0;
+            --gold: #16B3A6; --aqua: #16B3A6; --aqua-2: #7FE3D8; --gold-on-light: #0A5C68;
+            --gold-hover: #5ED6C9;
             --white: #ffffff;
             --white-80: rgba(255, 255, 255, 0.8);
             --white-60: rgba(255, 255, 255, 0.6);
-            --white-50: rgba(255, 255, 255, 0.5);
+            --white-50: rgba(255, 255, 255, 0.72);
             --white-06: rgba(255, 255, 255, 0.06);
-            --dark-text: #1a1a1a;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --dark-text: #0A1F2D;
+            --font-serif: 'Anton', Impact, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         html { scroll-behavior: smooth; }
@@ -235,7 +236,7 @@
         /* ===== BUTTONS ===== */
         .btn-gold {
             display: inline-block;
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-sans);
             font-size: 12.8px;
@@ -293,7 +294,7 @@
         }
 
         .btn-outline-gold:hover {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
         }
 
@@ -321,7 +322,7 @@
         }
 
         .logo-box {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-serif);
             font-weight: 800;
@@ -550,7 +551,7 @@
         }
 
         /* ===== TESTIMONIALS SECTION ===== */
-        .testimonials {
+        .testimonials {--gold: var(--gold-on-light);
             background-color: var(--cream);
             color: var(--dark-text);
         }
@@ -565,10 +566,10 @@
             gap: 32px;
         }
 
-        .testimonial-card {
+        .testimonial-card {--gold: var(--aqua);
             background-color: var(--white);
             padding: 40px;
-            border: 1px solid #e0d9ce;
+            border: 1px solid #D5E2E8;
         }
 
         .testimonial-stars {
@@ -664,7 +665,7 @@
         }
 
         /* ===== FINAL CTA ===== */
-        .final-cta {
+        .final-cta {--gold: var(--gold-on-light);
             background-color: var(--cream);
             color: var(--dark-text);
             text-align: center;
@@ -711,7 +712,7 @@
 
         /* ===== FOOTER ===== */
         .site-footer {
-            background-color: #080808;
+            background-color: #071820;
             padding: 80px 0 32px 0;
             font-size: 14px;
             color: var(--white-50);
@@ -834,7 +835,8 @@
             .hero-buttons { flex-direction: column; }
             .credential-grid { grid-template-columns: 1fr; }
         }
-    </style>
+    h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo-text strong,.credential-number,.quote-text,.faq-item h2,.step-card h3,.process-step h3,.use-case-card h3,.day-num,.process-number,.step-number,.footer-col h4{font-family:Anton,Impact,'Arial Narrow',sans-serif !important;font-weight:400 !important;font-style:normal !important;font-synthesis:none !important;letter-spacing:.01em}h1,h2,.section-heading,.hero h1,.video-heading,.quote-text{text-transform:uppercase !important;line-height:1.05}.section-heading em,.hero h1 em,.logo em{font-style:normal !important}.hero .breadcrumbs a{opacity:1 !important}
+</style>
 </head>
 <body>
 
@@ -842,7 +844,7 @@
     <header class="site-header">
         <div class="container">
             <nav class="nav-inner">
-                <a href="https://www.the808aigroup.com" class="logo-group">
+                <a href="/" class="logo-group">
                     <div class="logo-box">808</div>
                     <div class="logo-text">
                         <strong>808 AI Group</strong>
@@ -851,15 +853,15 @@
                 </a>
 
                 <div class="nav-links" id="navLinks">
-                    <a href="https://www.the808aigroup.com/services">Services</a>
-                    <a href="https://www.the808aigroup.com/#process">Process</a>
-                    <a href="https://www.the808aigroup.com/#challenge">Challenge</a>
-                    <a href="https://www.the808aigroup.com/#contact">Contact</a>
+                    <a href="/#services">Services</a>
+                    <a href="/#process">Process</a>
+                    <a href="/#challenge">Challenge</a>
+                    <a href="/#contact">Contact</a>
                 </div>
 
                 <div class="nav-buttons">
-                    <a href="https://www.the808aigroup.com/#challenge" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Free Challenge</a>
-                    <a href="tel:+18084906238" class="btn-outline-gold">Book a Call</a>
+                    <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim Your ChatGPT Business Profile</a>
+                    <a href="#booking" class="btn-outline-gold">Book a Call</a>
                 </div>
 
                 <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -879,7 +881,7 @@
                 <h1>AI for Hawaii <em>Real Estate</em> Agents</h1>
                 <p class="hero-body">Hawaii real estate agents use artificial intelligence to respond to property inquiries 24/7, automate lead nurture sequences, qualify buyers and sellers before the first conversation, and build listing funnels that convert — all without hiring additional staff. An AI Receptionist built by the 808 AI Group answers every call and chat about your listings, qualifies the lead based on budget, timeline, and location preferences, and books the showing or consultation automatically. Hawaii real estate teams using AI report generating 2.5x more qualified leads and reducing response time to under 60 seconds, even on nights and weekends. Whether you sell luxury oceanfront properties in Kakaako, vacation rentals on Maui, residential homes in Kailua, or land on the Big Island, AI gives you the lead capture and follow-up infrastructure of a national brokerage at a fraction of the cost. The 808 AI Group has deployed AI systems for over 8 Hawaii real estate teams across Oahu, Maui, the Big Island, and Kauai as of 2026.</p>
                 <div class="hero-buttons">
-                    <a href="tel:+18084906238" class="btn-gold">Book a Free Strategy Call</a>
+                    <a href="#booking" class="btn-gold">Book a Free Strategy Call</a>
                     <a href="#use-cases" class="btn-outline">See Use Cases</a>
                 </div>
             </div>
@@ -1096,8 +1098,8 @@
             <h2 class="section-heading">Ready to Automate <em>Your Agency?</em></h2>
             <p class="final-cta-body">Book a free 30-minute strategy call. We will map out exactly which AI workflows can generate and convert more leads for your real estate business — a clear action plan, guaranteed.</p>
             <div class="final-cta-buttons">
-                <a href="tel:+18084906238" class="btn-gold">Book a Free Demo</a>
-                <a href="https://www.the808aigroup.com/#contact" class="btn-outline">Book a Strategy Call</a>
+                <a href="#booking" class="btn-gold">Book a Free Demo</a>
+                <a href="#booking" class="btn-outline">Book a Call</a>
             </div>
             <p class="final-cta-phone">Or call us directly: <a href="tel:+18084906238">+1 (808) 490-6238</a></p>
         </div>
@@ -1108,7 +1110,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="https://www.the808aigroup.com" class="logo-group">
+                    <a href="/" class="logo-group">
                         <div class="logo-box">808</div>
                         <div class="logo-text">
                             <strong>808 AI Group</strong>
@@ -1117,8 +1119,8 @@
                     </a>
                     <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
                     <div class="footer-brand-buttons">
-                        <a href="https://www.the808aigroup.com/#challenge" class="btn-gold" style="font-size:11px; padding:11px 24px;">Free Challenge</a>
-                        <a href="tel:+18084906238" class="btn-outline-gold">Book a Call</a>
+                        <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
+                        <a href="#booking" class="btn-outline-gold">Book a Call</a>
                     </div>
                 </div>
                 <div>
@@ -1130,7 +1132,7 @@
                         <li><a href="/lead-generation">Lead Generation Systems</a></li>
                         <li><a href="/geo-ai-ranking">GEO / AI Search Ranking</a></li>
                         <li><a href="/seo-local-search">SEO &amp; Local Search</a></li>
-                        <li><a href="https://www.the808aigroup.com/faq">FAQ</a></li>
+                        <li><a href="/hawaii-ai-faq">FAQ</a></li>
                     </ul>
                 </div>
                 <div>
@@ -1167,6 +1169,8 @@
         });
     </script>
 
+<script src="/booking-config.js"></script>
+<script src="/booking-links.js"></script>
 </body>
 </html>
 '''

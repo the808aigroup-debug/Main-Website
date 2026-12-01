@@ -10,20 +10,20 @@ export const pageData: GeoPageData = {
     /* === 5-Day Challenge Page Styles === */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --dark-primary: #0d0d0d;
-      --dark-green: #1a3a2a;
-      --dark-green-nav: rgba(15, 34, 24, 0.97);
-      --cream: #f5f0e8;
-      --gold: #c9a84c;
-      --gold-hover: #b5952f;
+      --dark-primary: #0A1F2D;
+      --dark-green: #123455;
+      --dark-green-nav: rgba(10, 31, 45, 0.97);
+      --cream: #F7F5F0;
+      --gold: #16B3A6; --aqua: #16B3A6; --aqua-2: #7FE3D8; --gold-on-light: #0A5C68;
+      --gold-hover: #5ED6C9;
       --white: #ffffff;
       --white-80: rgba(255,255,255,0.8);
       --white-60: rgba(255,255,255,0.6);
-      --white-50: rgba(255,255,255,0.5);
+      --white-50: rgba(255,255,255,0.72);
       --white-06: rgba(255,255,255,0.06);
-      --dark-text: #1a1a1a;
-      --font-serif: 'Playfair Display', Georgia, serif;
-      --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --dark-text: #0A1F2D;
+      --font-serif: 'Anton', Impact, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     html { scroll-behavior: smooth; }
     .geo-page-container {
@@ -52,7 +52,7 @@ export const pageData: GeoPageData = {
     .geo-page-container .section-heading em { font-style: italic; color: var(--gold); }
     /* Buttons */
     .geo-page-container .btn-gold {
-      display: inline-block; background-color: var(--gold); color: var(--dark-primary);
+      display: inline-block; background-color: var(--aqua); color: var(--dark-primary);
       font-family: var(--font-sans); font-size: 12px; font-weight: 700;
       letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
       padding: 14px 32px; border: 2px solid var(--gold); cursor: pointer;
@@ -74,7 +74,7 @@ export const pageData: GeoPageData = {
       padding: 14px 32px; border: 2px solid var(--gold); cursor: pointer;
       transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
     }
-    .geo-page-container .btn-outline-gold:hover { background-color: var(--gold); color: var(--dark-primary); transform: translateY(-2px); }
+    .geo-page-container .btn-outline-gold:hover { background-color: var(--aqua); color: var(--dark-primary); transform: translateY(-2px); }
     /* Nav */
     .geo-page-container .site-header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
@@ -83,7 +83,7 @@ export const pageData: GeoPageData = {
     }
     .geo-page-container .nav-inner { display: flex; justify-content: space-between; align-items: center; }
     .geo-page-container .logo-group { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
-    .geo-page-container .logo-box { background-color: var(--gold); color: var(--dark-primary); font-family: var(--font-serif); font-weight: 800; font-size: 14px; padding: 6px 8px; line-height: 1; }
+    .geo-page-container .logo-box { background-color: var(--aqua); color: var(--dark-primary); font-family: var(--font-serif); font-weight: 800; font-size: 14px; padding: 6px 8px; line-height: 1; }
     .geo-page-container .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
     .geo-page-container .logo-text strong { font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0.5px; }
     .geo-page-container .logo-text small { font-family: var(--font-sans); font-size: 8px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white-50); }
@@ -103,17 +103,17 @@ export const pageData: GeoPageData = {
     /* Hero */
     .geo-page-container .hero {
       position: relative; padding: 140px 0 100px 0;
-      background: linear-gradient(to bottom, rgba(15,34,24,0.94) 0%, rgba(13,13,13,0.90) 100%), #1a3a2a;
+      background: linear-gradient(to bottom, rgba(10, 31, 45,0.94) 0%, rgba(10, 31, 45,0.90) 100%), #123455;
       background-size: cover; background-position: center; overflow: hidden;
     }
     .geo-page-container .hero::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.05) 0%, transparent 60%), radial-gradient(ellipse at 80% 30%, rgba(26,58,42,0.3) 0%, transparent 50%);
+      background: radial-gradient(ellipse at 20% 50%, rgba(22, 179, 166,0.05) 0%, transparent 60%), radial-gradient(ellipse at 80% 30%, rgba(18, 52, 85,0.3) 0%, transparent 50%);
       pointer-events: none;
     }
     .geo-page-container .hero-content { position: relative; z-index: 1; text-align: center; max-width: 900px; margin: 0 auto; }
     .geo-page-container .hero-badge {
-      display: inline-block; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35);
+      display: inline-block; background: rgba(22, 179, 166,0.12); border: 1px solid rgba(22, 179, 166,0.35);
       color: var(--gold); font-family: var(--font-sans); font-size: 11px; font-weight: 700;
       letter-spacing: 2.5px; text-transform: uppercase; padding: 8px 20px; margin-bottom: 28px;
     }
@@ -126,25 +126,25 @@ export const pageData: GeoPageData = {
     .geo-page-container .hero-meta-item .meta-icon { color: var(--gold); font-size: 16px; }
     .geo-page-container .hero-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
     /* Credential Bar */
-    .geo-page-container .credential-bar { background-color: var(--dark-green); padding: 32px 0; border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .geo-page-container .credential-bar { background-color: var(--dark-green); padding: 32px 0; border-top: 1px solid rgba(22, 179, 166,0.15); border-bottom: 1px solid rgba(22, 179, 166,0.15); }
     .geo-page-container .credential-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; text-align: center; }
     .geo-page-container .credential-number { font-family: var(--font-serif); font-size: 40px; font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 6px; }
     .geo-page-container .credential-label { font-family: var(--font-sans); font-size: 12px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; color: var(--white-60); }
     /* Outcomes */
     .geo-page-container .outcomes-section { padding: 96px 0; background-color: var(--dark-primary); text-align: center; }
     .geo-page-container .outcomes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; text-align: left; }
-    .geo-page-container .outcome-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.15); padding: 32px; transition: border-color 0.3s ease, background 0.3s ease; }
-    .geo-page-container .outcome-card:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.04); }
+    .geo-page-container .outcome-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(22, 179, 166,0.15); padding: 32px; transition: border-color 0.3s ease, background 0.3s ease; }
+    .geo-page-container .outcome-card:hover { border-color: rgba(22, 179, 166,0.4); background: rgba(22, 179, 166,0.04); }
     .geo-page-container .outcome-icon { font-size: 28px; margin-bottom: 16px; display: block; }
     .geo-page-container .outcome-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
     .geo-page-container .outcome-body { font-family: var(--font-sans); font-size: 14px; color: var(--white-60); line-height: 1.7; }
     /* Curriculum */
     .geo-page-container .curriculum-section { padding: 96px 0; background-color: var(--dark-green); text-align: center; }
     .geo-page-container .days-list { margin-top: 56px; display: flex; flex-direction: column; gap: 0; }
-    .geo-page-container .day-item { display: grid; grid-template-columns: 120px 1fr; gap: 0; border: 1px solid rgba(201,168,76,0.15); border-bottom: none; background: rgba(255,255,255,0.02); transition: background 0.3s ease; text-align: left; }
-    .geo-page-container .day-item:last-child { border-bottom: 1px solid rgba(201,168,76,0.15); }
-    .geo-page-container .day-item:hover { background: rgba(201,168,76,0.04); }
-    .geo-page-container .day-number-col { background: rgba(201,168,76,0.08); border-right: 1px solid rgba(201,168,76,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; text-align: center; }
+    .geo-page-container .day-item { display: grid; grid-template-columns: 120px 1fr; gap: 0; border: 1px solid rgba(22, 179, 166,0.15); border-bottom: none; background: rgba(255,255,255,0.02); transition: background 0.3s ease; text-align: left; }
+    .geo-page-container .day-item:last-child { border-bottom: 1px solid rgba(22, 179, 166,0.15); }
+    .geo-page-container .day-item:hover { background: rgba(22, 179, 166,0.04); }
+    .geo-page-container .day-number-col { background: rgba(22, 179, 166,0.08); border-right: 1px solid rgba(22, 179, 166,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; text-align: center; }
     .geo-page-container .day-label { font-family: var(--font-sans); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .geo-page-container .day-num { font-family: var(--font-serif); font-size: 48px; font-weight: 800; color: var(--gold); line-height: 1; }
     .geo-page-container .day-content-col { padding: 32px 40px; }
@@ -157,12 +157,12 @@ export const pageData: GeoPageData = {
     .geo-page-container .day-deliverables ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
     .geo-page-container .day-deliverables ul li { font-family: var(--font-sans); font-size: 14px; color: var(--white-80); padding-left: 20px; position: relative; }
     .geo-page-container .day-deliverables ul li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
-    .geo-page-container .day-homework { background: rgba(201,168,76,0.06); border-left: 3px solid var(--gold); padding: 14px 18px; }
+    .geo-page-container .day-homework { background: rgba(22, 179, 166,0.06); border-left: 3px solid var(--gold); padding: 14px 18px; }
     .geo-page-container .day-homework-label { font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .geo-page-container .day-homework p { font-family: var(--font-sans); font-size: 14px; color: var(--white-80); line-height: 1.6; }
     /* Opt-in */
     .geo-page-container .optin-section { padding: 96px 0; background-color: var(--dark-primary); text-align: center; }
-    .geo-page-container .optin-box { max-width: 640px; margin: 48px auto 0 auto; background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.25); padding: 48px 40px; }
+    .geo-page-container .optin-box { max-width: 640px; margin: 48px auto 0 auto; background: rgba(255,255,255,0.03); border: 1px solid rgba(22, 179, 166,0.25); padding: 48px 40px; }
     .geo-page-container .optin-form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
     .geo-page-container .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .geo-page-container .form-field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
@@ -171,7 +171,7 @@ export const pageData: GeoPageData = {
     .geo-page-container .form-field input::placeholder { color: var(--white-50); }
     .geo-page-container .form-field input:focus, .geo-page-container .form-field select:focus { border-color: var(--gold); }
     .geo-page-container .form-field select { appearance: none; -webkit-appearance: none; cursor: pointer; }
-    .geo-page-container .form-field select option { background: #1a1a1a; color: var(--white); }
+    .geo-page-container .form-field select option { background: #0A1F2D; color: var(--white); }
     .geo-page-container .form-disclaimer { font-family: var(--font-sans); font-size: 11px; color: var(--white-50); line-height: 1.6; margin-bottom: 24px; }
     .geo-page-container .optin-divider { display: flex; align-items: center; gap: 16px; margin: 24px 0; }
     .geo-page-container .optin-divider hr { flex: 1; border: none; border-top: 1px solid rgba(255,255,255,0.1); }
@@ -179,7 +179,7 @@ export const pageData: GeoPageData = {
     /* Testimonials */
     .geo-page-container .testimonials { padding: 96px 0; background-color: var(--dark-green); text-align: center; }
     .geo-page-container .testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; text-align: left; }
-    .geo-page-container .testimonial-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.12); padding: 32px; }
+    .geo-page-container .testimonial-card {--gold: var(--aqua); background: rgba(255,255,255,0.03); border: 1px solid rgba(22, 179, 166,0.12); padding: 32px; }
     .geo-page-container .testimonial-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 16px; }
     .geo-page-container .testimonial-quote { font-family: var(--font-serif); font-size: 17px; font-style: italic; color: var(--white-80); line-height: 1.7; margin-bottom: 20px; }
     .geo-page-container .testimonial-author { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 0.5px; }
@@ -254,7 +254,8 @@ export const pageData: GeoPageData = {
       .geo-page-container .credential-grid { grid-template-columns: 1fr 1fr; }
       .geo-page-container .optin-box { padding: 32px 20px; }
     }
-  `,
+  
+h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo-text strong,.credential-number,.quote-text,.faq-item h2,.step-card h3,.process-step h3,.use-case-card h3,.day-num,.process-number,.step-number,.footer-col h4{font-family:Anton,Impact,'Arial Narrow',sans-serif !important;font-weight:400 !important;font-style:normal !important;font-synthesis:none !important;letter-spacing:.01em}h1,h2,.section-heading,.hero h1,.video-heading,.quote-text{text-transform:uppercase !important;line-height:1.05}.section-heading em,.hero h1 em,.logo em{font-style:normal !important}.hero .breadcrumbs a{opacity:1 !important}`,
   jsonLd: [
     {
       "@context": "https://schema.org",
@@ -338,11 +339,11 @@ export const pageData: GeoPageData = {
             <a href="/ai-receptionist">Services</a>
             <a href="/#process">Process</a>
             <a href="/ai-receptionist-challenge" class="active">Challenge</a>
-            <a href="https://calendly.com/the808aigroup/15min" target="_blank">Contact</a>
+            <a href="#booking" target="_blank">Contact</a>
           </div>
           <div class="nav-buttons">
-            <a href="/ai-receptionist-challenge" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Free Challenge</a>
-            <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold">Book a Call</a>
+            <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim Your ChatGPT Business Profile</a>
+            <a href="#booking" target="_blank" class="btn-outline-gold">Book a Call</a>
           </div>
           <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
             <span></span><span></span><span></span>
@@ -618,7 +619,7 @@ export const pageData: GeoPageData = {
             <button type="submit" class="btn-gold" style="width: 100%; font-size: 13px; padding: 16px 32px;">Reserve My Free Spot →</button>
           </form>
           <div class="optin-divider"><hr><span>Or Book Directly</span><hr></div>
-          <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">📅 Book Your Onboarding Call on Calendly</a>
+          <a href="#booking" target="_blank" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">Book a Call</a>
         </div>
       </div>
     </section>
@@ -704,7 +705,7 @@ export const pageData: GeoPageData = {
         <p class="final-cta-body">Every day you wait is another day of missed calls, lost leads, and revenue going to a competitor who picks up the phone. Join the free 5-Day AI Receptionist Challenge and build your 24/7 AI phone agent this week.</p>
         <div class="final-cta-buttons">
           <a href="#register" class="btn-gold">Claim Your Free Spot →</a>
-          <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline">Book a Strategy Call</a>
+          <a href="#booking" target="_blank" class="btn-outline">Book a Call</a>
         </div>
         <p class="final-cta-phone">Questions? Call us directly: <a href="tel:+18084906238">+1 (808) 490-6238</a></p>
       </div>
@@ -721,8 +722,8 @@ export const pageData: GeoPageData = {
             </a>
             <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
             <div class="footer-brand-buttons">
-              <a href="/ai-receptionist-challenge" class="btn-gold" style="font-size:11px; padding:11px 24px;">Free Challenge</a>
-              <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold">Book a Call</a>
+              <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
+              <a href="#booking" target="_blank" class="btn-outline-gold">Book a Call</a>
             </div>
           </div>
           <div>
@@ -750,7 +751,7 @@ export const pageData: GeoPageData = {
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/ai-receptionist-challenge" style="color: var(--gold); text-decoration: none;">Free Challenge</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
+          <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/free-ai-answer-snapshot" style="color: var(--gold); text-decoration: none;">Claim Your ChatGPT Business Profile</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
           <span class="last-updated">Last Updated: March 2026</span>
         </div>
       </div>
@@ -775,9 +776,7 @@ export const pageData: GeoPageData = {
         if (form) {
           form.addEventListener('submit', function(e) {
             e.preventDefault();
-            window.open('https://calendly.com/the808aigroup/15min', '_blank');
-            form.reset();
-            alert('Thank you! Your spot is reserved. Please complete your booking on Calendly to confirm your onboarding call.');
+            window.location.href = window.BOOKING_URL;
           });
         }
       })();

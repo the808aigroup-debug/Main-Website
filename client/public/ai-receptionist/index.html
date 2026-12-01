@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#0A1F2D">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Receptionist for Hawaii Businesses | 808 AI Group</title>
@@ -8,10 +9,10 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.the808aigroup.com/ai-receptionist">
 
-    <!-- Google Fonts: Playfair Display + Lato (matching 808aigroup.com) -->
+    <!-- Google Fonts: Anton + Inter (matching 808aigroup.com) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- JSON-LD: Service Schema -->
     <script type="application/ld+json">
@@ -109,7 +110,7 @@
           "name": "Does the AI Receptionist integrate with my existing booking or CRM software?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Calendly, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use."
+            "text": "Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use."
           }
         },
         {
@@ -157,20 +158,20 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --dark-primary: #0d0d0d;
-            --dark-green: #1a3a2a;
-            --dark-green-nav: rgba(15, 34, 24, 0.97);
-            --cream: #f5f0e8;
-            --gold: #c9a84c;
-            --gold-hover: #b5952f;
+            --dark-primary: #0A1F2D;
+            --dark-green: #123455;
+            --dark-green-nav: rgba(10, 31, 45, 0.97);
+            --cream: #F7F5F0;
+            --gold: #16B3A6; --aqua: #16B3A6; --aqua-2: #7FE3D8; --gold-on-light: #0A5C68;
+            --gold-hover: #5ED6C9;
             --white: #ffffff;
             --white-80: rgba(255, 255, 255, 0.8);
             --white-60: rgba(255, 255, 255, 0.6);
-            --white-50: rgba(255, 255, 255, 0.5);
+            --white-50: rgba(255, 255, 255, 0.72);
             --white-06: rgba(255, 255, 255, 0.06);
-            --dark-text: #1a1a1a;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --dark-text: #0A1F2D;
+            --font-serif: 'Anton', Impact, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         html { scroll-behavior: smooth; }
@@ -233,7 +234,7 @@
         /* ===== BUTTONS ===== */
         .btn-gold {
             display: inline-block;
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-sans);
             font-size: 12.8px;
@@ -291,7 +292,7 @@
         }
 
         .btn-outline-gold:hover {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
         }
 
@@ -324,7 +325,7 @@
         }
 
         .logo-box {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-serif);
             font-weight: 800;
@@ -434,8 +435,8 @@
             padding: 140px 0 100px 0;
             background: linear-gradient(
                 to bottom,
-                rgba(15, 34, 24, 0.92) 0%,
-                rgba(13, 13, 13, 0.88) 100%
+                rgba(10, 31, 45, 0.92) 0%,
+                rgba(10, 31, 45, 0.88) 100%
             ),
             url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%231a3a2a" width="100" height="100"/></svg>');
             background-size: cover;
@@ -451,8 +452,8 @@
             right: 0;
             bottom: 0;
             background:
-                radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.04) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 30%, rgba(26, 58, 42, 0.3) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(22, 179, 166, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(18, 52, 85, 0.3) 0%, transparent 50%);
             pointer-events: none;
         }
 
@@ -535,7 +536,7 @@
         }
 
         /* ===== HOW IT WORKS SECTION ===== */
-        .how-it-works {
+        .how-it-works {--gold: var(--gold-on-light);
             background-color: var(--cream);
             padding: 100px 0;
         }
@@ -547,7 +548,7 @@
         .how-it-works .section-subtext {
             font-family: var(--font-sans);
             font-size: 17px;
-            color: #555;
+            color: #3E5260;
             text-align: center;
             max-width: 600px;
             margin: 0 auto 60px auto;
@@ -578,7 +579,7 @@
             font-size: 56px;
             font-weight: 700;
             font-style: italic;
-            color: rgba(26, 58, 42, 0.12);
+            color: rgba(18, 52, 85, 0.12);
             line-height: 1;
             margin-bottom: 12px;
         }
@@ -594,7 +595,7 @@
         .step-card p {
             font-family: var(--font-sans);
             font-size: 15px;
-            color: #555;
+            color: #3E5260;
             line-height: 1.7;
         }
 
@@ -609,8 +610,8 @@
             position: relative;
             padding: 100px 0;
             background: linear-gradient(
-                rgba(13, 13, 13, 0.75),
-                rgba(13, 13, 13, 0.75)
+                rgba(10, 31, 45, 0.75),
+                rgba(10, 31, 45, 0.75)
             ),
             linear-gradient(135deg, var(--dark-green) 0%, var(--dark-primary) 100%);
             text-align: center;
@@ -628,7 +629,7 @@
         }
 
         /* ===== LOCAL PROOF / TESTIMONIALS ===== */
-        .testimonials {
+        .testimonials {--gold: var(--gold-on-light);
             background-color: var(--cream);
             padding: 100px 0;
         }
@@ -644,7 +645,7 @@
             margin-top: 50px;
         }
 
-        .testimonial-card {
+        .testimonial-card {--gold: var(--aqua);
             background-color: var(--dark-green);
             padding: 32px 28px;
             display: flex;
@@ -729,7 +730,7 @@
         }
 
         /* ===== PROCESS SECTION ===== */
-        .process-section {
+        .process-section {--gold: var(--gold-on-light);
             background-color: var(--cream);
             padding: 100px 0;
         }
@@ -750,7 +751,7 @@
             font-family: var(--font-serif);
             font-size: 72px;
             font-weight: 700;
-            color: rgba(26, 58, 42, 0.1);
+            color: rgba(18, 52, 85, 0.1);
             line-height: 1;
             margin-bottom: 8px;
         }
@@ -767,7 +768,7 @@
         .process-step p {
             font-family: var(--font-sans);
             font-size: 14.5px;
-            color: #555;
+            color: #3E5260;
             line-height: 1.65;
         }
 
@@ -776,8 +777,8 @@
             position: relative;
             padding: 120px 0;
             background: linear-gradient(
-                rgba(13, 13, 13, 0.78),
-                rgba(15, 34, 24, 0.85)
+                rgba(10, 31, 45, 0.78),
+                rgba(10, 31, 45, 0.85)
             ),
             linear-gradient(135deg, var(--dark-green) 0%, var(--dark-primary) 100%);
             text-align: center;
@@ -976,7 +977,8 @@
             .process-grid { grid-template-columns: 1fr; }
             .credential-grid { grid-template-columns: 1fr; }
         }
-    </style>
+    h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo-text strong,.credential-number,.quote-text,.faq-item h2,.step-card h3,.process-step h3,.use-case-card h3,.day-num,.process-number,.step-number,.footer-col h4{font-family:Anton,Impact,'Arial Narrow',sans-serif !important;font-weight:400 !important;font-style:normal !important;font-synthesis:none !important;letter-spacing:.01em}h1,h2,.section-heading,.hero h1,.video-heading,.quote-text{text-transform:uppercase !important;line-height:1.05}.section-heading em,.hero h1 em,.logo em{font-style:normal !important}.hero .breadcrumbs a{opacity:1 !important}
+</style>
 </head>
 <body>
 
@@ -984,7 +986,7 @@
     <header class="site-header">
         <div class="container">
             <nav class="nav-inner">
-                <a href="https://www.the808aigroup.com" class="logo-group">
+                <a href="/" class="logo-group">
                     <div class="logo-box">808</div>
                     <div class="logo-text">
                         <strong>808 AI Group</strong>
@@ -993,15 +995,15 @@
                 </a>
 
                 <div class="nav-links" id="navLinks">
-                    <a href="https://www.the808aigroup.com/services">Services</a>
-                    <a href="https://www.the808aigroup.com/#process">Process</a>
-                    <a href="https://www.the808aigroup.com/#challenge">Challenge</a>
-                    <a href="https://www.the808aigroup.com/#contact">Contact</a>
+                    <a href="/#services">Services</a>
+                    <a href="/#process">Process</a>
+                    <a href="/#challenge">Challenge</a>
+                    <a href="/#contact">Contact</a>
                 </div>
 
                 <div class="nav-buttons">
-                    <a href="https://www.the808aigroup.com/#challenge" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Free Challenge</a>
-                    <a href="tel:+18084906238" class="btn-outline-gold">Book a Call</a>
+                    <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim Your ChatGPT Business Profile</a>
+                    <a href="#booking" class="btn-outline-gold">Book a Call</a>
                 </div>
 
                 <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -1016,9 +1018,9 @@
     <!-- ===== BREADCRUMB ===== -->
     <div class="breadcrumb">
         <div class="container">
-            <a href="https://www.the808aigroup.com">Home</a>
+            <a href="/">Home</a>
             <span>/</span>
-            <a href="https://www.the808aigroup.com/services">Services</a>
+            <a href="/#services">Services</a>
             <span>/</span>
             <span class="current">AI Receptionist</span>
         </div>
@@ -1035,12 +1037,43 @@
                     <p>An AI Receptionist is a voice-powered AI agent that answers every incoming call to your business, qualifies the caller, answers common questions, and books appointments — automatically, 24 hours a day, 7 days a week, without hiring additional staff. The 808 AI Group deploys AI Receptionist systems for Hawaii restaurants, law firms, medical offices, and contractors across Oahu, Maui, the Big Island, and Kauai. Hawaii businesses using our AI Receptionist report an average 40% reduction in missed calls and a 3x increase in after-hours bookings within the first 30 days. Whether you run a single-location restaurant in Lahaina or a multi-office law firm in Honolulu, an AI Receptionist ensures that every caller is greeted, qualified, and guided to the right next step — even at 2 a.m.</p>
                 </div>
                 <div class="hero-buttons">
-                    <a href="tel:+18084906238" class="btn-gold">Book a Free Demo</a>
+                    <a href="#booking" class="btn-gold">Book a Free Demo</a>
                     <a href="tel:+18084906238" class="btn-outline">Call (808) 490-6238</a>
                 </div>
             </div>
         </div>
     </section>
+
+        <section class="hero-video-section" id="receptionist-video">
+        <div class="container">
+            <div class="section-label">Watch how it works</div>
+            <h2 class="video-heading">See the AI Receptionist in action</h2>
+            <p class="video-lead">A 16:9 clip of the receptionist on a call. This card stays until a video URL is set.</p>
+            <div class="video-frame" data-ai-receptionist-video-url="">
+                <div class="video-placeholder">
+                    <span class="vp-badge">Placeholder</span>
+                    <div class="vp-play" aria-hidden="true">&#9658;</div>
+                    <div class="vp-title">See the AI Receptionist in action</div>
+                    <div class="vp-sub">No video file yet. Set data-ai-receptionist-video-url on this frame to an mp4 or webm address and the player replaces this card.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+      var frame = document.querySelector("#receptionist-video [data-ai-receptionist-video-url]");
+      if (!frame || frame.querySelector("video")) return;
+      var url = (frame.getAttribute("data-ai-receptionist-video-url") || "").trim();
+      if (!url) return;
+      var video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.src = url;
+      frame.classList.add("is-ready");
+      frame.insertBefore(video, frame.firstChild);
+    })();
+    </script>
 
     <!-- ===== CREDENTIAL BAR (Step 4A) ===== -->
     <section class="credential-bar">
@@ -1180,7 +1213,7 @@
 
                 <div class="faq-item">
                     <h2>Does the AI Receptionist integrate with my existing booking or CRM software?</h2>
-                    <p>Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Calendly, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use.</p>
+                    <p>Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use.</p>
                 </div>
 
                 <div class="faq-item">
@@ -1231,8 +1264,8 @@
             <h2 class="section-heading">Ready to Never Miss <em>Another Call?</em></h2>
             <p class="final-cta-body">Book a free 30-minute strategy call. We will show you exactly how an AI Receptionist works for your specific business — and give you a clear action plan, whether you work with us or not.</p>
             <div class="final-cta-buttons">
-                <a href="tel:+18084906238" class="btn-gold">Book a Free Demo</a>
-                <a href="https://www.the808aigroup.com/#contact" class="btn-outline">Book a Strategy Call</a>
+                <a href="#booking" class="btn-gold">Book a Free Demo</a>
+                <a href="#booking" class="btn-outline">Book a Call</a>
             </div>
             <p class="final-cta-phone">Or call us directly: <a href="tel:+18084906238">+1 (808) 490-6238</a></p>
         </div>
@@ -1243,7 +1276,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="https://www.the808aigroup.com" class="logo-group">
+                    <a href="/" class="logo-group">
                         <div class="logo-box">808</div>
                         <div class="logo-text">
                             <strong>808 AI Group</strong>
@@ -1252,21 +1285,21 @@
                     </a>
                     <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
                     <div class="footer-brand-buttons">
-                        <a href="https://www.the808aigroup.com/#challenge" class="btn-gold" style="font-size:11px; padding:11px 24px;">Free Challenge</a>
-                        <a href="tel:+18084906238" class="btn-outline-gold">Book a Call</a>
+                        <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
+                        <a href="#booking" class="btn-outline-gold">Book a Call</a>
                     </div>
                 </div>
 
                 <div>
                     <div class="footer-col-title">Our Services</div>
                     <ul class="footer-links">
-                        <li><a href="https://www.the808aigroup.com/ai-receptionist">AI Receptionist</a></li>
-                        <li><a href="https://www.the808aigroup.com/services">Funnel &amp; Website Design</a></li>
-                        <li><a href="https://www.the808aigroup.com/ai-automation">AI Automation</a></li>
-                        <li><a href="https://www.the808aigroup.com/lead-generation">Lead Generation Systems</a></li>
-                        <li><a href="https://www.the808aigroup.com/services">GEO / AI Search Ranking</a></li>
-                        <li><a href="https://www.the808aigroup.com/services">SEO &amp; Local Search</a></li>
-                        <li><a href="https://www.the808aigroup.com/faq">FAQ</a></li>
+                        <li><a href="/ai-receptionist">AI Receptionist</a></li>
+                        <li><a href="/#services">Funnel &amp; Website Design</a></li>
+                        <li><a href="/ai-automation">AI Automation</a></li>
+                        <li><a href="/lead-generation">Lead Generation Systems</a></li>
+                        <li><a href="/#services">GEO / AI Search Ranking</a></li>
+                        <li><a href="/#services">SEO &amp; Local Search</a></li>
+                        <li><a href="/hawaii-ai-faq">FAQ</a></li>
                     </ul>
                 </div>
 
@@ -1292,7 +1325,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="https://www.the808aigroup.com/services" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="https://www.the808aigroup.com/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="https://www.the808aigroup.com/lead-generation" style="color: var(--gold); text-decoration: none;">Lead Generation</a> | <a href="https://www.the808aigroup.com/faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
+                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/#services" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/lead-generation" style="color: var(--gold); text-decoration: none;">Lead Generation</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
                 <span class="last-updated">Last Updated: March 2026</span>
             </div>
         </div>
@@ -1305,5 +1338,7 @@
         });
     </script>
 
+<script src="/booking-config.js"></script>
+<script src="/booking-links.js"></script>
 </body>
 </html>
