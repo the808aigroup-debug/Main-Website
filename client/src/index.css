@@ -121,10 +121,15 @@
     @apply bg-background text-foreground;
     font-family: Inter, system-ui, sans-serif;
   }
-  h1, h2, h3, h4 {
-    font-family: Anton, Impact, sans-serif;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif;
     font-weight: 400;
+    font-synthesis: none;
     letter-spacing: 0.01em;
+  }
+  h1, h2 {
+    text-transform: uppercase;
+    line-height: 1.05;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),

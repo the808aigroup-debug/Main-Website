@@ -6,20 +6,37 @@
 <meta name="theme-color" content="#0A1F2D">
     <meta charset="UTF-8" />
         <style id="hero-image-color-enhancement">
-      /* Let the ocean blues and island greenery show through while preserving text contrast. */
+      /* Devin Atkins display type: Anton 400, no synthetic bold, uppercase titles. */
+      h1, h2, .section-heading {
+        font-family: Anton, Impact, "Arial Narrow", sans-serif !important;
+        font-weight: 400 !important;
+        font-synthesis: none !important;
+        letter-spacing: 0.01em !important;
+        text-transform: uppercase !important;
+        line-height: 1.05 !important;
+      }
+
+      /* Coast photo with a navy scrim so the water shows and the type stays readable. */
       [data-loc="client/src/pages/Home.tsx:166"] {
-        opacity: 0.68 !important;
-        filter: saturate(1.22) contrast(1.05) brightness(1.06);
+        opacity: 1 !important;
+        background-image: url("/brand/hero-cliffs-16x9.webp") !important;
+        background-size: cover !important;
+        background-position: center 42% !important;
+        filter: saturate(1.12) contrast(1.05);
       }
 
       [data-loc="client/src/pages/Home.tsx:174"] {
-        background: linear-gradient(to bottom, rgba(10, 31, 45,0.14) 0%, rgba(10, 31, 45,0.36) 60%, rgba(10, 31, 45,0.82) 100%) !important;
+        background:
+          linear-gradient(180deg, rgba(10, 31, 45, 0.78) 0%, rgba(10, 31, 45, 0.62) 46%, rgba(10, 31, 45, 0.84) 100%),
+          radial-gradient(90% 70% at 72% 58%, rgba(10, 31, 45, 0.05), rgba(10, 31, 45, 0.38)) !important;
       }
 
       @media (max-width: 767px) {
         [data-loc="client/src/pages/Home.tsx:166"] {
-          opacity: 0.64 !important;
-          filter: saturate(1.18) contrast(1.04) brightness(1.04);
+          background-position: 68% center !important;
+        }
+        [data-loc="client/src/pages/Home.tsx:174"] {
+          background: linear-gradient(180deg, rgba(10, 31, 45, 0.8) 0%, rgba(10, 31, 45, 0.68) 50%, rgba(10, 31, 45, 0.88) 100%) !important;
         }
       }
     </style>
