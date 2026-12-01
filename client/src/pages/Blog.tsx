@@ -126,7 +126,7 @@ export default function Blog() {
           <Link href="/" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>Home</Link>
           <Link href="/hawaii-ai-faq" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>FAQ Hub</Link>
           <Link href="/ai-receptionist-challenge" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>Challenge</Link>
-          <a href="https://calendly.com/the808aigroup/15min" target="_blank" rel="noopener noreferrer" style={{
+          <a href="#booking" target="_blank" rel="noopener noreferrer" style={{
             background: "#16B3A6",
             color: "#0A1F2D",
             padding: "0.45rem 1rem",
@@ -240,7 +240,7 @@ export default function Blog() {
           Book a free strategy call and we'll show you exactly which AI systems will have the biggest impact on your Hawaii business.
         </p>
         <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-          <a href="https://calendly.com/the808aigroup/15min" target="_blank" rel="noopener noreferrer" style={{
+          <a href="#booking" target="_blank" rel="noopener noreferrer" style={{
             background: "#16B3A6",
             color: "#0A1F2D",
             padding: "0.75rem 2rem",
@@ -261,7 +261,7 @@ export default function Blog() {
             textDecoration: "none",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-          }}>Join the Free 5-Day Challenge</Link>
+          }}>Claim Your ChatGPT Business Profile</Link>
         </div>
       </section>
 

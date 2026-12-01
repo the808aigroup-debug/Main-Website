@@ -60,6 +60,23 @@ export default function GeoPage({ page }: GeoPageProps) {
     }
   }, [page]);
 
+  // Swap the AI Receptionist placeholder when data-ai-receptionist-video-url is set.
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+    const frame = root.querySelector("[data-ai-receptionist-video-url]") as HTMLElement | null;
+    if (!frame || frame.querySelector("video")) return;
+    const url = (frame.getAttribute("data-ai-receptionist-video-url") || "").trim();
+    if (!url) return;
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.src = url;
+    frame.classList.add("is-ready");
+    frame.insertBefore(video, frame.firstChild);
+  }, [page]);
+
   // Handle FAQ accordion if present
   useEffect(() => {
     if (!containerRef.current) return;

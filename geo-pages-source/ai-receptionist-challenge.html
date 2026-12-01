@@ -1151,11 +1151,11 @@
                     <a href="/#process">Process</a>
                     <a href="/ai-receptionist-challenge" class="active">Challenge</a>
                     <a href="/blog" class="nav-link">Blog</a>
-                    <a href="https://calendly.com/the808aigroup/15min" target="_blank">Contact</a>
+                    <a href="#booking" target="_blank">Contact</a>
                 </div>
                 <div class="nav-buttons">
-                    <a href="/ai-receptionist-challenge" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Free Challenge</a>
-                    <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold">Book a Call</a>
+                    <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim Your ChatGPT Business Profile</a>
+                    <a href="#booking" target="_blank" class="btn-outline-gold">Book a Call</a>
                 </div>
                 <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
                     <span></span>
@@ -1505,8 +1505,8 @@
                     <span>Or Book Directly</span>
                     <hr>
                 </div>
-                <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">
-                    📅 Book Your Onboarding Call on Calendly
+                <a href="#booking" target="_blank" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">
+                    Book a Call
                 </a>
             </div>
         </div>
@@ -1644,7 +1644,7 @@
             </p>
             <div class="final-cta-buttons">
                 <a href="#register" class="btn-gold">Claim Your Free Spot →</a>
-                <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline">Book a Strategy Call</a>
+                <a href="#booking" target="_blank" class="btn-outline">Book a Call</a>
             </div>
             <p class="final-cta-phone">Questions? Call us directly: <a href="tel:+18084906238">+1 (808) 490-6238</a></p>
         </div>
@@ -1664,8 +1664,8 @@
                     </a>
                     <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
                     <div class="footer-brand-buttons">
-                        <a href="/ai-receptionist-challenge" class="btn-gold" style="font-size:11px; padding:11px 24px;">Free Challenge</a>
-                        <a href="https://calendly.com/the808aigroup/15min" target="_blank" class="btn-outline-gold">Book a Call</a>
+                        <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
+                        <a href="#booking" target="_blank" class="btn-outline-gold">Book a Call</a>
                     </div>
                 </div>
                 <div>
@@ -1702,7 +1702,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/ai-receptionist-challenge" style="color: var(--gold); text-decoration: none;">Free Challenge</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
+                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/free-ai-answer-snapshot" style="color: var(--gold); text-decoration: none;">Claim Your ChatGPT Business Profile</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
                 <span class="last-updated">Last Updated: March 2026</span>
             </div>
         </div>
@@ -1727,10 +1727,7 @@
         }
         function handleFormSubmit(e) {
             e.preventDefault();
-            // Redirect to Calendly after form submission
-            window.open('https://calendly.com/the808aigroup/15min', '_blank');
-            e.target.reset();
-            alert('Thank you! Your spot is reserved. Please complete your booking on Calendly to confirm your onboarding call.');
+            window.location.href = window.BOOKING_URL;
         }
     </script>
 
@@ -1774,7 +1771,7 @@
                 </button>
             </div>
             <div id="vapi-panel-footer">
-                <a href="https://808aigroup.com" target="_blank" rel="noopener">808aigroup.com · Powered by Vapi + ElevenLabs</a>
+                <a href="/" target="_blank" rel="noopener">808aigroup.com · Powered by Vapi + ElevenLabs</a>
             </div>
         </div>
         <button id="vapi-trigger-btn" aria-label="Open AI Voice Assistant">
@@ -1861,5 +1858,7 @@
             window.addEventListener("load", function() { setTimeout(loadVapiSDK, 2000); });
         })();
     </script>
+<script src="/booking-config.js"></script>
+<script src="/booking-links.js"></script>
 </body>
 </html>

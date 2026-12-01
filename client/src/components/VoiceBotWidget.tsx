@@ -231,7 +231,7 @@ export default function VoiceBotWidget() {
           </button>
         </div>
         <div id="vapi-panel-footer">
-          <a href="https://www.the808aigroup.com" target="_blank" rel="noopener">808aigroup.com · Powered by Vapi + ElevenLabs</a>
+          <a href="/" target="_blank" rel="noopener">808aigroup.com · Powered by Vapi + ElevenLabs</a>
         </div>
       </div>
       <button id="vapi-trigger-btn" aria-label="Open AI Voice Assistant">

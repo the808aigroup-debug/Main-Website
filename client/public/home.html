@@ -47,12 +47,14 @@
     <meta name="description" content="Helping 1,000 Hawaii business owners implement AI in a way that makes sense for their business. AI Receptionist, Funnel Building, GEO/AI Search, and more." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />    <script type="module" crossorigin src="/assets/index-DwMmKvHg.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="/booking-config.js"></script>
+    <script src="/booking-links.js"></script>    <script type="module" crossorigin src="/assets/index-DwMmKvHg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-D4twp9yz.css">
   </head>
 
   <body>
-    <script>if(window.location.pathname==="/home.html"){window.history.replaceState(null,"","/");}</script>
+    <script>if(window.location.pathname==="/home.html"){var hash=window.location.hash;window.history.replaceState(null,"","/"+hash);(function jump(){if(!hash)return;var el=document.getElementById(hash.slice(1));if(el)el.scrollIntoView();else requestAnimationFrame(jump);})();}</script>
 <script id="manus-runtime">window.__MANUS_HOST_DEV__ = false;
 (function(){"use strict";var Mr={exports:{}},Kn={};/**
  * @license React

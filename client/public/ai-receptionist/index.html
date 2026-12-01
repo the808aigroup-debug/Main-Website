@@ -110,7 +110,7 @@
           "name": "Does the AI Receptionist integrate with my existing booking or CRM software?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Calendly, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use."
+            "text": "Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use."
           }
         },
         {
@@ -986,7 +986,7 @@
     <header class="site-header">
         <div class="container">
             <nav class="nav-inner">
-                <a href="https://www.the808aigroup.com" class="logo-group">
+                <a href="/" class="logo-group">
                     <div class="logo-box">808</div>
                     <div class="logo-text">
                         <strong>808 AI Group</strong>
@@ -995,15 +995,15 @@
                 </a>
 
                 <div class="nav-links" id="navLinks">
-                    <a href="https://www.the808aigroup.com/services">Services</a>
-                    <a href="https://www.the808aigroup.com/#process">Process</a>
-                    <a href="https://www.the808aigroup.com/#challenge">Challenge</a>
-                    <a href="https://www.the808aigroup.com/#contact">Contact</a>
+                    <a href="/#services">Services</a>
+                    <a href="/#process">Process</a>
+                    <a href="/#challenge">Challenge</a>
+                    <a href="/#contact">Contact</a>
                 </div>
 
                 <div class="nav-buttons">
-                    <a href="https://www.the808aigroup.com/#challenge" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Free Challenge</a>
-                    <a href="tel:+18084906238" class="btn-outline-gold">Book a Call</a>
+                    <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim Your ChatGPT Business Profile</a>
+                    <a href="#booking" class="btn-outline-gold">Book a Call</a>
                 </div>
 
                 <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -1018,9 +1018,9 @@
     <!-- ===== BREADCRUMB ===== -->
     <div class="breadcrumb">
         <div class="container">
-            <a href="https://www.the808aigroup.com">Home</a>
+            <a href="/">Home</a>
             <span>/</span>
-            <a href="https://www.the808aigroup.com/services">Services</a>
+            <a href="/#services">Services</a>
             <span>/</span>
             <span class="current">AI Receptionist</span>
         </div>
@@ -1037,12 +1037,43 @@
                     <p>An AI Receptionist is a voice-powered AI agent that answers every incoming call to your business, qualifies the caller, answers common questions, and books appointments — automatically, 24 hours a day, 7 days a week, without hiring additional staff. The 808 AI Group deploys AI Receptionist systems for Hawaii restaurants, law firms, medical offices, and contractors across Oahu, Maui, the Big Island, and Kauai. Hawaii businesses using our AI Receptionist report an average 40% reduction in missed calls and a 3x increase in after-hours bookings within the first 30 days. Whether you run a single-location restaurant in Lahaina or a multi-office law firm in Honolulu, an AI Receptionist ensures that every caller is greeted, qualified, and guided to the right next step — even at 2 a.m.</p>
                 </div>
                 <div class="hero-buttons">
-                    <a href="tel:+18084906238" class="btn-gold">Book a Free Demo</a>
+                    <a href="#booking" class="btn-gold">Book a Free Demo</a>
                     <a href="tel:+18084906238" class="btn-outline">Call (808) 490-6238</a>
                 </div>
             </div>
         </div>
     </section>
+
+        <section class="hero-video-section" id="receptionist-video">
+        <div class="container">
+            <div class="section-label">Watch how it works</div>
+            <h2 class="video-heading">See the AI Receptionist in action</h2>
+            <p class="video-lead">A 16:9 clip of the receptionist on a call. This card stays until a video URL is set.</p>
+            <div class="video-frame" data-ai-receptionist-video-url="">
+                <div class="video-placeholder">
+                    <span class="vp-badge">Placeholder</span>
+                    <div class="vp-play" aria-hidden="true">&#9658;</div>
+                    <div class="vp-title">See the AI Receptionist in action</div>
+                    <div class="vp-sub">No video file yet. Set data-ai-receptionist-video-url on this frame to an mp4 or webm address and the player replaces this card.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+      var frame = document.querySelector("#receptionist-video [data-ai-receptionist-video-url]");
+      if (!frame || frame.querySelector("video")) return;
+      var url = (frame.getAttribute("data-ai-receptionist-video-url") || "").trim();
+      if (!url) return;
+      var video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.src = url;
+      frame.classList.add("is-ready");
+      frame.insertBefore(video, frame.firstChild);
+    })();
+    </script>
 
     <!-- ===== CREDENTIAL BAR (Step 4A) ===== -->
     <section class="credential-bar">
@@ -1182,7 +1213,7 @@
 
                 <div class="faq-item">
                     <h2>Does the AI Receptionist integrate with my existing booking or CRM software?</h2>
-                    <p>Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Calendly, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use.</p>
+                    <p>Yes. Our AI Receptionist integrates seamlessly with GoHighLevel, Acuity, Jobber, ServiceTitan, and most major CRM and scheduling platforms. The 808 AI Group handles the entire integration so your appointments, leads, and messages flow directly into the tools you already use.</p>
                 </div>
 
                 <div class="faq-item">
@@ -1233,8 +1264,8 @@
             <h2 class="section-heading">Ready to Never Miss <em>Another Call?</em></h2>
             <p class="final-cta-body">Book a free 30-minute strategy call. We will show you exactly how an AI Receptionist works for your specific business — and give you a clear action plan, whether you work with us or not.</p>
             <div class="final-cta-buttons">
-                <a href="tel:+18084906238" class="btn-gold">Book a Free Demo</a>
-                <a href="https://www.the808aigroup.com/#contact" class="btn-outline">Book a Strategy Call</a>
+                <a href="#booking" class="btn-gold">Book a Free Demo</a>
+                <a href="#booking" class="btn-outline">Book a Call</a>
             </div>
             <p class="final-cta-phone">Or call us directly: <a href="tel:+18084906238">+1 (808) 490-6238</a></p>
         </div>
@@ -1245,7 +1276,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="https://www.the808aigroup.com" class="logo-group">
+                    <a href="/" class="logo-group">
                         <div class="logo-box">808</div>
                         <div class="logo-text">
                             <strong>808 AI Group</strong>
@@ -1254,21 +1285,21 @@
                     </a>
                     <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
                     <div class="footer-brand-buttons">
-                        <a href="https://www.the808aigroup.com/#challenge" class="btn-gold" style="font-size:11px; padding:11px 24px;">Free Challenge</a>
-                        <a href="tel:+18084906238" class="btn-outline-gold">Book a Call</a>
+                        <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
+                        <a href="#booking" class="btn-outline-gold">Book a Call</a>
                     </div>
                 </div>
 
                 <div>
                     <div class="footer-col-title">Our Services</div>
                     <ul class="footer-links">
-                        <li><a href="https://www.the808aigroup.com/ai-receptionist">AI Receptionist</a></li>
-                        <li><a href="https://www.the808aigroup.com/services">Funnel &amp; Website Design</a></li>
-                        <li><a href="https://www.the808aigroup.com/ai-automation">AI Automation</a></li>
-                        <li><a href="https://www.the808aigroup.com/lead-generation">Lead Generation Systems</a></li>
-                        <li><a href="https://www.the808aigroup.com/services">GEO / AI Search Ranking</a></li>
-                        <li><a href="https://www.the808aigroup.com/services">SEO &amp; Local Search</a></li>
-                        <li><a href="https://www.the808aigroup.com/faq">FAQ</a></li>
+                        <li><a href="/ai-receptionist">AI Receptionist</a></li>
+                        <li><a href="/#services">Funnel &amp; Website Design</a></li>
+                        <li><a href="/ai-automation">AI Automation</a></li>
+                        <li><a href="/lead-generation">Lead Generation Systems</a></li>
+                        <li><a href="/#services">GEO / AI Search Ranking</a></li>
+                        <li><a href="/#services">SEO &amp; Local Search</a></li>
+                        <li><a href="/hawaii-ai-faq">FAQ</a></li>
                     </ul>
                 </div>
 
@@ -1294,7 +1325,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="https://www.the808aigroup.com/services" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="https://www.the808aigroup.com/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="https://www.the808aigroup.com/lead-generation" style="color: var(--gold); text-decoration: none;">Lead Generation</a> | <a href="https://www.the808aigroup.com/faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
+                <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/#services" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/lead-generation" style="color: var(--gold); text-decoration: none;">Lead Generation</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
                 <span class="last-updated">Last Updated: March 2026</span>
             </div>
         </div>
@@ -1307,5 +1338,7 @@
         });
     </script>
 
+<script src="/booking-config.js"></script>
+<script src="/booking-links.js"></script>
 </body>
 </html>

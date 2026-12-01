@@ -17,7 +17,7 @@ export default function Home() {
     <div style={{ width: "100%", height: "100vh", overflow: "hidden", margin: 0, padding: 0 }}>
       <iframe
         ref={iframeRef}
-        src="/home.html"
+        src={`/home.html${typeof window !== "undefined" ? window.location.hash : ""}`}
         style={{
           width: "100%",
           height: "100%",
