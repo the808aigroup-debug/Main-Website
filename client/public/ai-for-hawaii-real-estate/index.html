@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#0A1F2D">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI for Hawaii Real Estate Agents | 808 AI Group</title>
@@ -9,10 +10,10 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.the808aigroup.com/ai-for-hawaii-real-estate">
 
-    <!-- Google Fonts: Playfair Display + Lato (matching 808aigroup.com) -->
+    <!-- Google Fonts: Anton + Inter (matching 808aigroup.com) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- JSON-LD: Service Schema -->
     <script type="application/ld+json">
@@ -159,20 +160,20 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --dark-primary: #0d0d0d;
-            --dark-green: #1a3a2a;
-            --dark-green-nav: rgba(15, 34, 24, 0.97);
-            --cream: #f5f0e8;
-            --gold: #c9a84c;
-            --gold-hover: #b5952f;
+            --dark-primary: #0A1F2D;
+            --dark-green: #123455;
+            --dark-green-nav: rgba(10, 31, 45, 0.97);
+            --cream: #F7F5F0;
+            --gold: #16B3A6; --aqua: #16B3A6; --aqua-2: #7FE3D8; --gold-on-light: #0A5C68;
+            --gold-hover: #5ED6C9;
             --white: #ffffff;
             --white-80: rgba(255, 255, 255, 0.8);
             --white-60: rgba(255, 255, 255, 0.6);
-            --white-50: rgba(255, 255, 255, 0.5);
+            --white-50: rgba(255, 255, 255, 0.72);
             --white-06: rgba(255, 255, 255, 0.06);
-            --dark-text: #1a1a1a;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --dark-text: #0A1F2D;
+            --font-serif: 'Anton', Impact, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         html { scroll-behavior: smooth; }
@@ -235,7 +236,7 @@
         /* ===== BUTTONS ===== */
         .btn-gold {
             display: inline-block;
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-sans);
             font-size: 12.8px;
@@ -293,7 +294,7 @@
         }
 
         .btn-outline-gold:hover {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
         }
 
@@ -321,7 +322,7 @@
         }
 
         .logo-box {
-            background-color: var(--gold);
+            background-color: var(--aqua);
             color: var(--dark-primary);
             font-family: var(--font-serif);
             font-weight: 800;
@@ -550,7 +551,7 @@
         }
 
         /* ===== TESTIMONIALS SECTION ===== */
-        .testimonials {
+        .testimonials {--gold: var(--gold-on-light);
             background-color: var(--cream);
             color: var(--dark-text);
         }
@@ -565,10 +566,10 @@
             gap: 32px;
         }
 
-        .testimonial-card {
+        .testimonial-card {--gold: var(--aqua);
             background-color: var(--white);
             padding: 40px;
-            border: 1px solid #e0d9ce;
+            border: 1px solid #D5E2E8;
         }
 
         .testimonial-stars {
@@ -664,7 +665,7 @@
         }
 
         /* ===== FINAL CTA ===== */
-        .final-cta {
+        .final-cta {--gold: var(--gold-on-light);
             background-color: var(--cream);
             color: var(--dark-text);
             text-align: center;
@@ -711,7 +712,7 @@
 
         /* ===== FOOTER ===== */
         .site-footer {
-            background-color: #080808;
+            background-color: #071820;
             padding: 80px 0 32px 0;
             font-size: 14px;
             color: var(--white-50);
@@ -834,7 +835,8 @@
             .hero-buttons { flex-direction: column; }
             .credential-grid { grid-template-columns: 1fr; }
         }
-    </style>
+    h1,h2,h3,h4,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo-text strong,.credential-number,.quote-text,.faq-item h2,.step-card h3,.process-step h3,.use-case-card h3,.day-num,.process-number,.step-number,.footer-col h4{font-family:'Anton',Impact,sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:.01em}.section-heading em,.hero h1 em,.logo em{font-style:normal !important}.hero .breadcrumbs a{opacity:1 !important}
+</style>
 </head>
 <body>
 

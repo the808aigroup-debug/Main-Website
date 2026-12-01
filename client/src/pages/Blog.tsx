@@ -89,9 +89,9 @@ export default function Blog() {
 
   return (
     <div style={{
-      fontFamily: "'Lato', sans-serif",
-      background: "#0d0d0d",
-      color: "#f5f0e8",
+      fontFamily: "'Inter', system-ui, sans-serif",
+      background: "#0A1F2D",
+      color: "#F7F5F0",
       minHeight: "100vh",
     }}>
       {/* Nav */}
@@ -100,8 +100,8 @@ export default function Blog() {
         alignItems: "center",
         justifyContent: "space-between",
         padding: "1rem 2rem",
-        background: "rgba(13,13,13,0.95)",
-        borderBottom: "1px solid rgba(201,168,76,0.15)",
+        background: "rgba(10, 31, 45,0.95)",
+        borderBottom: "1px solid rgba(22, 179, 166,0.15)",
         position: "sticky",
         top: 0,
         zIndex: 100,
@@ -109,26 +109,26 @@ export default function Blog() {
       }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}>
           <div style={{
-            background: "#c9a84c",
-            color: "#0d0d0d",
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: 700,
+            background: "#16B3A6",
+            color: "#0A1F2D",
+            fontFamily: "'Anton', Impact, sans-serif",
+            fontWeight: 400,
             fontSize: "0.85rem",
             padding: "0.35rem 0.55rem",
             borderRadius: "4px",
           }}>808</div>
           <div>
-            <div style={{ color: "#f5f0e8", fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: "0.95rem", lineHeight: 1.1 }}>808 AI Group</div>
-            <div style={{ color: "#c9a84c", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
+            <div style={{ color: "#F7F5F0", fontFamily: "'Anton', Impact, sans-serif", fontWeight: 400, fontSize: "0.95rem", lineHeight: 1.1 }}>808 AI Group</div>
+            <div style={{ color: "#16B3A6", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
           </div>
         </Link>
         <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-          <Link href="/" style={{ color: "#f5f0e8", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>Home</Link>
-          <Link href="/hawaii-ai-faq" style={{ color: "#f5f0e8", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>FAQ Hub</Link>
-          <Link href="/ai-receptionist-challenge" style={{ color: "#f5f0e8", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>Challenge</Link>
+          <Link href="/" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>Home</Link>
+          <Link href="/hawaii-ai-faq" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>FAQ Hub</Link>
+          <Link href="/ai-receptionist-challenge" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>Challenge</Link>
           <a href="https://calendly.com/the808aigroup/15min" target="_blank" rel="noopener noreferrer" style={{
-            background: "#c9a84c",
-            color: "#0d0d0d",
+            background: "#16B3A6",
+            color: "#0A1F2D",
             padding: "0.45rem 1rem",
             borderRadius: "4px",
             fontSize: "0.7rem",
@@ -144,20 +144,20 @@ export default function Blog() {
       <header style={{
         textAlign: "center",
         padding: "5rem 2rem 3rem",
-        borderBottom: "1px solid rgba(201,168,76,0.1)",
+        borderBottom: "1px solid rgba(22, 179, 166,0.1)",
       }}>
-        <div style={{ color: "#c9a84c", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "1.5rem" }}>
+        <div style={{ color: "#16B3A6", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "1.5rem" }}>
           808 AI Group Blog
         </div>
         <h1 style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "'Anton', Impact, sans-serif",
           fontSize: "clamp(2rem, 5vw, 3.5rem)",
-          fontWeight: 700,
-          color: "#f5f0e8",
+          fontWeight: 400,
+          color: "#F7F5F0",
           lineHeight: 1.15,
           marginBottom: "1rem",
         }}>
-          AI Insights for <em style={{ color: "#c9a84c", fontStyle: "italic" }}>Hawaii</em> Businesses
+          AI Insights for <em style={{ color: "#16B3A6", fontStyle: "normal" }}>Hawaii</em> Businesses
         </h1>
         <p style={{ color: "rgba(245,240,232,0.7)", maxWidth: "600px", margin: "0 auto", fontSize: "1.05rem", lineHeight: 1.7 }}>
           Research, guides, and expert analysis on implementing AI for local Hawaii businesses. Written by the team that's deployed AI for 50+ companies across the islands.
@@ -170,26 +170,26 @@ export default function Blog() {
           {blogArticles.map((article) => (
             <Link key={article.slug} href={`/blog/${article.slug}`} style={{ textDecoration: "none" }}>
               <article style={{
-                background: "rgba(26,58,42,0.25)",
-                border: "1px solid rgba(201,168,76,0.12)",
+                background: "rgba(18, 52, 85,0.25)",
+                border: "1px solid rgba(22, 179, 166,0.12)",
                 borderRadius: "8px",
                 padding: "2rem 2.5rem",
                 transition: "all 0.3s ease",
                 cursor: "pointer",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,168,76,0.4)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(22, 179, 166,0.4)";
                 (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,168,76,0.12)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(22, 179, 166,0.12)";
                 (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
               }}
               >
                 <div style={{ display: "flex", gap: "1rem", alignItems: "center", marginBottom: "1rem" }}>
                   <span style={{
-                    background: "rgba(201,168,76,0.15)",
-                    color: "#c9a84c",
+                    background: "rgba(22, 179, 166,0.15)",
+                    color: "#16B3A6",
                     padding: "0.25rem 0.75rem",
                     borderRadius: "20px",
                     fontSize: "0.7rem",
@@ -201,10 +201,10 @@ export default function Blog() {
                   <span style={{ color: "rgba(245,240,232,0.4)", fontSize: "0.8rem" }}>{article.readTime}</span>
                 </div>
                 <h2 style={{
-                  fontFamily: "'Playfair Display', serif",
+                  fontFamily: "'Anton', Impact, sans-serif",
                   fontSize: "1.4rem",
-                  fontWeight: 700,
-                  color: "#f5f0e8",
+                  fontWeight: 400,
+                  color: "#F7F5F0",
                   lineHeight: 1.3,
                   marginBottom: "0.75rem",
                 }}>{article.title}</h2>
@@ -214,7 +214,7 @@ export default function Blog() {
                   lineHeight: 1.7,
                   margin: 0,
                 }}>{article.excerpt}</p>
-                <div style={{ marginTop: "1.25rem", color: "#c9a84c", fontSize: "0.85rem", fontWeight: 600 }}>
+                <div style={{ marginTop: "1.25rem", color: "#16B3A6", fontSize: "0.85rem", fontWeight: 600 }}>
                   Read Article →
                 </div>
               </article>
@@ -227,22 +227,22 @@ export default function Blog() {
       <section style={{
         textAlign: "center",
         padding: "4rem 2rem",
-        background: "rgba(26,58,42,0.15)",
-        borderTop: "1px solid rgba(201,168,76,0.1)",
+        background: "rgba(18, 52, 85,0.15)",
+        borderTop: "1px solid rgba(22, 179, 166,0.1)",
       }}>
         <h2 style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "'Anton', Impact, sans-serif",
           fontSize: "1.8rem",
-          color: "#f5f0e8",
+          color: "#F7F5F0",
           marginBottom: "1rem",
-        }}>Ready to Implement AI in <em style={{ color: "#c9a84c" }}>Your</em> Business?</h2>
+        }}>Ready to Implement AI in <em style={{ color: "#16B3A6" }}>Your</em> Business?</h2>
         <p style={{ color: "rgba(245,240,232,0.7)", marginBottom: "2rem", maxWidth: "500px", margin: "0 auto 2rem" }}>
           Book a free strategy call and we'll show you exactly which AI systems will have the biggest impact on your Hawaii business.
         </p>
         <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
           <a href="https://calendly.com/the808aigroup/15min" target="_blank" rel="noopener noreferrer" style={{
-            background: "#c9a84c",
-            color: "#0d0d0d",
+            background: "#16B3A6",
+            color: "#0A1F2D",
             padding: "0.75rem 2rem",
             borderRadius: "4px",
             fontWeight: 700,
@@ -252,8 +252,8 @@ export default function Blog() {
             textTransform: "uppercase",
           }}>Book a Free Strategy Call</a>
           <Link href="/ai-receptionist-challenge" style={{
-            border: "1px solid #c9a84c",
-            color: "#c9a84c",
+            border: "1px solid #16B3A6",
+            color: "#16B3A6",
             padding: "0.75rem 2rem",
             borderRadius: "4px",
             fontWeight: 700,
@@ -269,7 +269,7 @@ export default function Blog() {
       <footer style={{
         textAlign: "center",
         padding: "2rem",
-        borderTop: "1px solid rgba(201,168,76,0.08)",
+        borderTop: "1px solid rgba(22, 179, 166,0.08)",
         color: "rgba(245,240,232,0.4)",
         fontSize: "0.8rem",
       }}>

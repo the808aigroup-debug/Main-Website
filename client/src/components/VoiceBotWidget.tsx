@@ -21,21 +21,21 @@ export default function VoiceBotWidget() {
         bottom: 28px;
         left: 28px;
         z-index: 99999;
-        font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        font-family: 'Inter', system-ui, sans-serif;
       }
       #vapi-trigger-btn {
         width: 64px;
         height: 64px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%);
+        background: linear-gradient(135deg, #16B3A6 0%, #7FE3D8 50%, #16B3A6 100%);
         border: none;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow:
-          0 0 0 0 rgba(201, 168, 76, 0.5),
-          0 6px 24px rgba(201, 168, 76, 0.45),
+          0 0 0 0 rgba(22, 179, 166, 0.5),
+          0 6px 24px rgba(22, 179, 166, 0.45),
           0 2px 8px rgba(0, 0, 0, 0.6);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
         animation: vapi-pulse-ring 2.5s ease-out infinite;
@@ -44,29 +44,29 @@ export default function VoiceBotWidget() {
       #vapi-trigger-btn:hover {
         transform: scale(1.08);
         box-shadow:
-          0 0 0 8px rgba(201, 168, 76, 0.2),
-          0 8px 32px rgba(201, 168, 76, 0.55),
+          0 0 0 8px rgba(22, 179, 166, 0.2),
+          0 8px 32px rgba(22, 179, 166, 0.55),
           0 2px 8px rgba(0, 0, 0, 0.7);
       }
       #vapi-trigger-btn:active { transform: scale(0.96); }
       #vapi-trigger-btn svg {
         width: 28px;
         height: 28px;
-        fill: #0d0d0d;
+        fill: #0A1F2D;
         transition: opacity 0.2s ease;
       }
       @keyframes vapi-pulse-ring {
-        0%   { box-shadow: 0 0 0 0 rgba(201,168,76,0.5), 0 6px 24px rgba(201,168,76,0.45), 0 2px 8px rgba(0,0,0,0.6); }
-        70%  { box-shadow: 0 0 0 14px rgba(201,168,76,0), 0 6px 24px rgba(201,168,76,0.45), 0 2px 8px rgba(0,0,0,0.6); }
-        100% { box-shadow: 0 0 0 0 rgba(201,168,76,0), 0 6px 24px rgba(201,168,76,0.45), 0 2px 8px rgba(0,0,0,0.6); }
+        0%   { box-shadow: 0 0 0 0 rgba(22, 179, 166,0.5), 0 6px 24px rgba(22, 179, 166,0.45), 0 2px 8px rgba(0,0,0,0.6); }
+        70%  { box-shadow: 0 0 0 14px rgba(22, 179, 166,0), 0 6px 24px rgba(22, 179, 166,0.45), 0 2px 8px rgba(0,0,0,0.6); }
+        100% { box-shadow: 0 0 0 0 rgba(22, 179, 166,0), 0 6px 24px rgba(22, 179, 166,0.45), 0 2px 8px rgba(0,0,0,0.6); }
       }
       #vapi-tooltip {
         position: absolute;
         bottom: 74px;
         left: 0;
-        background: #0d0d0d;
-        border: 1px solid #c9a84c;
-        color: #c9a84c;
+        background: #0A1F2D;
+        border: 1px solid #16B3A6;
+        color: #16B3A6;
         font-size: 12px;
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -89,11 +89,11 @@ export default function VoiceBotWidget() {
         bottom: 104px;
         left: 28px;
         width: 340px;
-        background: #0d0d0d;
-        border: 1px solid #c9a84c;
+        background: #0A1F2D;
+        border: 1px solid #16B3A6;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 0 1px rgba(201,168,76,0.2);
+        box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 0 1px rgba(22, 179, 166,0.2);
         z-index: 99998;
         animation: vapi-slideUp 0.3s ease;
       }
@@ -102,8 +102,8 @@ export default function VoiceBotWidget() {
         to   { opacity: 1; transform: translateY(0); }
       }
       #vapi-panel-header {
-        background: linear-gradient(135deg, #1a1400 0%, #0d0d0d 100%);
-        border-bottom: 1px solid rgba(201,168,76,0.3);
+        background: linear-gradient(135deg, #071820 0%, #0A1F2D 100%);
+        border-bottom: 1px solid rgba(22, 179, 166,0.3);
         padding: 16px 18px;
         display: flex;
         align-items: center;
@@ -112,27 +112,27 @@ export default function VoiceBotWidget() {
       #vapi-panel-header-left { display: flex; align-items: center; gap: 12px; }
       #vapi-avatar {
         width: 40px; height: 40px; border-radius: 50%;
-        background: linear-gradient(135deg, #c9a84c, #f0d080);
+        background: linear-gradient(135deg, #16B3A6, #7FE3D8);
         display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       }
-      #vapi-avatar svg { width: 20px; height: 20px; fill: #0d0d0d; }
-      #vapi-panel-title { color: #c9a84c; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
-      #vapi-panel-subtitle { color: rgba(201,168,76,0.6); font-size: 11px; font-weight: 400; margin-top: 2px; }
+      #vapi-avatar svg { width: 20px; height: 20px; fill: #0A1F2D; }
+      #vapi-panel-title { color: #16B3A6; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+      #vapi-panel-subtitle { color: rgba(22, 179, 166,0.6); font-size: 11px; font-weight: 400; margin-top: 2px; }
       #vapi-close-btn {
         background: none; border: none; cursor: pointer;
-        color: rgba(201,168,76,0.6); padding: 4px; border-radius: 4px;
+        color: rgba(22, 179, 166,0.6); padding: 4px; border-radius: 4px;
         display: flex; align-items: center; transition: color 0.2s ease;
       }
-      #vapi-close-btn:hover { color: #c9a84c; }
+      #vapi-close-btn:hover { color: #16B3A6; }
       #vapi-close-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
-      #vapi-panel-body { padding: 20px 18px; background: #0d0d0d; }
+      #vapi-panel-body { padding: 20px 18px; background: #0A1F2D; }
       #vapi-status-area {
         display: flex; flex-direction: column; align-items: center;
         gap: 12px; padding: 8px 0 16px;
       }
       #vapi-waveform { display: flex; align-items: center; gap: 4px; height: 36px; }
       .vapi-bar {
-        width: 4px; border-radius: 2px; background: #c9a84c;
+        width: 4px; border-radius: 2px; background: #16B3A6;
         opacity: 0.3; transition: height 0.1s ease;
       }
       .vapi-bar.active { opacity: 1; animation: vapi-wave 0.8s ease-in-out infinite; }
@@ -150,9 +150,9 @@ export default function VoiceBotWidget() {
       #vapi-status-text { color: rgba(255,255,255,0.7); font-size: 13px; text-align: center; }
       #vapi-call-btn {
         width: 100%; padding: 14px 20px;
-        background: linear-gradient(135deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%);
+        background: linear-gradient(135deg, #16B3A6 0%, #7FE3D8 50%, #16B3A6 100%);
         background-size: 200% 200%;
-        border: none; border-radius: 10px; color: #0d0d0d;
+        border: none; border-radius: 10px; color: #0A1F2D;
         font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
         text-transform: uppercase; cursor: pointer;
         display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -162,22 +162,22 @@ export default function VoiceBotWidget() {
       #vapi-call-btn:hover {
         background-position: right center;
         transform: translateY(-1px);
-        box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+        box-shadow: 0 4px 16px rgba(22, 179, 166,0.4);
       }
       #vapi-call-btn:active { transform: translateY(0); }
-      #vapi-call-btn svg { width: 18px; height: 18px; fill: #0d0d0d; }
+      #vapi-call-btn svg { width: 18px; height: 18px; fill: #0A1F2D; }
       #vapi-call-btn.calling { background: linear-gradient(135deg, #8b0000, #cc0000); color: #fff; }
       #vapi-call-btn.calling svg { fill: #fff; }
       #vapi-panel-footer {
         padding: 10px 18px 14px;
         text-align: center;
-        border-top: 1px solid rgba(201,168,76,0.1);
+        border-top: 1px solid rgba(22, 179, 166,0.1);
       }
       #vapi-panel-footer a {
-        color: rgba(201,168,76,0.5); font-size: 10px; text-decoration: none;
+        color: rgba(22, 179, 166,0.5); font-size: 10px; text-decoration: none;
         letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s ease;
       }
-      #vapi-panel-footer a:hover { color: #c9a84c; }
+      #vapi-panel-footer a:hover { color: #16B3A6; }
       @media (max-width: 480px) {
         #vapi-panel { width: calc(100vw - 32px); left: 16px; bottom: 96px; }
         #vapi-widget-container { bottom: 20px; left: 16px; }
@@ -332,7 +332,7 @@ export default function VoiceBotWidget() {
             btn.classList.remove("calling");
             btnText.textContent = "Start AI Consultation";
             triggerBtn.style.background = "";
-            triggerBtn.querySelector("svg").style.fill = "#0d0d0d";
+            triggerBtn.querySelector("svg").style.fill = "#0A1F2D";
             activateWaveform(false);
           }
         }
