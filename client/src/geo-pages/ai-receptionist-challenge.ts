@@ -455,7 +455,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
             <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
           </div>
           <div class="nav-buttons">
-            <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim ChatGPT Profile</a>
+            <a target="_top" href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim ChatGPT Profile</a>
             <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-outline-gold">Book a Call</a>
           </div>
           <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -835,7 +835,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
             </a>
             <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
             <div class="footer-brand-buttons">
-              <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
+              <a target="_top" href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
               <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-outline-gold">Book a Call</a>
             </div>
           </div>
@@ -864,7 +864,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a href="/free-ai-answer-snapshot" style="color: var(--gold); text-decoration: none;">Claim Your ChatGPT Business Profile</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
+          <p>&copy; 2026 808 AI Group. All rights reserved. | <a href="/ai-receptionist" style="color: var(--gold); text-decoration: none;">Services</a> | <a href="/ai-automation" style="color: var(--gold); text-decoration: none;">AI Automation</a> | <a target="_top" href="/free-ai-answer-snapshot" style="color: var(--gold); text-decoration: none;">Claim Your ChatGPT Business Profile</a> | <a href="/hawaii-ai-faq" style="color: var(--gold); text-decoration: none;">FAQ</a></p>
           <span class="last-updated">Last Updated: March 2026</span>
         </div>
       </div>

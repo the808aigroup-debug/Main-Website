@@ -142,6 +142,25 @@ Error generating stack: `+l.message+`
       defer
       src="https://manus-analytics.com/umami"
       data-website-id="9c9419f1-1a02-4d96-80a9-33a6193dc549"></script>
+
+<script id="claim-top-nav">
+(function(){
+  function go(a, ev){
+    var href = a.getAttribute('href');
+    if(!href) return;
+    if(href.indexOf('free-ai-answer-snapshot') === -1 && !/claim.*(chatgpt|profile)/i.test(a.textContent||'')) return;
+    if(window.top && window.top !== window){
+      ev.preventDefault();
+      try { window.top.location.href = a.href; } catch(e) { window.location.href = a.href; }
+    }
+  }
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest && ev.target.closest('a');
+    if(a) go(a, ev);
+  }, true);
+})();
+</script>
+
   </body>
 
 </html>
