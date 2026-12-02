@@ -1,177 +1,147 @@
 /* 808 AI Group — color-accent preview (CSS only).
-   Navy and teal stay. One sunset-gold accent directs attention to CTAs,
-   badges, icons, and subtle dividers. Headings, copy, links, schema, and
-   meta are unchanged.
+   Follows the dark-studio palette from the pierredelcourr reel
+   ("One accent color directs the customer's attention.").
+   Headings, copy, links (URLs), schema, and meta are unchanged.
 
-   SWAP THE ACCENT HERE ONLY. Every gold fill, glow, border, and wash
-   below uses these variables (alphas are derived from --sunset).
-   Existing base (do not change unless the brand palette changes)
+   SWAP THE ACCENT HERE ONLY. All fills, glows, and washes below
+   derive from these variables (alphas included).
+
+   Existing base (kept)
      Navy        #0A1F2D
      Navy 2      #123455
      Cream       #F7F5F0
-     Teal        #16B3A6
+     Teal        #16B3A6   (unchanged on cream text, labels, non-primary buttons)
      Light teal  #7FE3D8
-     Teal (text on cream) #0A5C68
-   Current accent (WCAG AA vs navy)
-     --sunset        #E8B84A  — 9.13:1 on navy, 9.13:1 navy-on-gold
-     --sunset-hover  #F3C96A  — 10.73:1 on navy
-   Do not use the accent as small text on cream (#F7F5F0 fails AA).
+     Teal on cream #0A5C68
+
+   Reel dark-studio palette
+     Midnight Ink       #080F1B  — optional, very slight dark-surface tighten only
+     Azure Blue         #329DD2  — headline emphasis, dark-section links, subtle glows
+                                   5.53:1 on navy (AA). Do not use as small text on cream (2.80:1, fails AA).
+     Vermilion Orange   #FF4C2B  — primary CTAs only (Book a Free Demo, Talk to Mikey, pricing)
+                                   Navy-on-vermilion 5.07:1 (AA). White-on-vermilion 3.32:1 fails AA, so CTA text stays navy.
+     Vermilion hover    #FF6A50  — 5.96:1 navy-on-hover
+
+   Intentionally unused reel palettes (they fight this site's professional look)
+     Light tennis:      Sky Blue #2C99D6, Cloud White #F8FAFC, Scarlet Red #E82F33
+     Beverage/SPARKLING: Mandarin Orange #FD550A, Forest Green #005C47, Crest Yellow #EDF354
 */
 
 :root {
-  --sunset: #E8B84A;
-  --sunset-hover: #F3C96A;
-  --sunset-ink: #0A1F2D;
+  --midnight-ink: #080F1B;
+  --azure: #329DD2;
+  --azure-hover: #4EB0E0;
+  --vermilion: #FF4C2B;
+  --vermilion-hover: #FF6A50;
+  --cta-ink: #0A1F2D;
   --teal: #16B3A6;
-  --sunset-glow: rgb(from var(--sunset) r g b / 0.4);
-  --sunset-glow-strong: rgb(from var(--sunset) r g b / 0.55);
-  --sunset-soft: rgb(from var(--sunset) r g b / 0.16);
-  --sunset-ring: rgb(from var(--sunset) r g b / 0.7);
-  --sunset-border: rgb(from var(--sunset) r g b / 0.32);
-  --sunset-border-soft: rgb(from var(--sunset) r g b / 0.12);
-  --sunset-border-mid: rgb(from var(--sunset) r g b / 0.45);
-  --sunset-line: rgb(from var(--sunset) r g b / 0.28);
-  --sunset-icon-border: rgb(from var(--sunset) r g b / 0.35);
-  --sunset-wash: rgb(from var(--sunset) r g b / 0.16);
-  --sunset-wash-hero: rgb(from var(--sunset) r g b / 0.18);
-  --teal-line: rgb(from var(--teal) r g b / 0.14);
-  --teal-border: rgb(from var(--teal) r g b / 0.22);
+
+  --azure-glow: rgb(from var(--azure) r g b / 0.4);
+  --azure-soft: rgb(from var(--azure) r g b / 0.16);
+  --azure-wash: rgb(from var(--azure) r g b / 0.16);
+  --azure-wash-hero: rgb(from var(--azure) r g b / 0.18);
+  --azure-line: rgb(from var(--azure) r g b / 0.28);
+  --azure-border: rgb(from var(--azure) r g b / 0.22);
+
+  --vermilion-glow: rgb(from var(--vermilion) r g b / 0.4);
+  --vermilion-glow-strong: rgb(from var(--vermilion) r g b / 0.55);
 }
 
-/* ----- Primary CTAs: accent fill, navy text ----- */
-.btn-gold,
-a.btn-gold,
-button.btn-gold {
-  background: var(--sunset) !important;
-  background-color: var(--sunset) !important;
-  color: var(--sunset-ink) !important;
-  box-shadow: 0 8px 28px var(--sunset-glow) !important;
-}
-
-.btn-gold:hover,
-a.btn-gold:hover,
-button.btn-gold:hover {
-  background: var(--sunset-hover) !important;
-  background-color: var(--sunset-hover) !important;
-  color: var(--sunset-ink) !important;
-  box-shadow: 0 10px 32px var(--sunset-glow-strong) !important;
-}
-
-.btn-gold:focus-visible,
-a.btn-gold:focus-visible,
-button.btn-gold:focus-visible,
-#mikey-talk:focus-visible,
-#mikey-orb:focus-visible {
-  outline: 3px solid var(--sunset) !important;
-  outline-offset: 3px;
-}
-
-/* Outline CTAs on dark navy: accent border and label */
-.btn-outline-gold,
-a.btn-outline-gold {
-  color: var(--sunset) !important;
-  border-color: var(--sunset) !important;
-}
-
-.btn-outline-gold:hover,
-a.btn-outline-gold:hover {
-  background-color: var(--sunset) !important;
-  color: var(--sunset-ink) !important;
-  border-color: var(--sunset) !important;
-}
-
-.btn-outline:hover,
-a.btn-outline:hover {
-  border-color: var(--sunset) !important;
-  color: var(--sunset) !important;
-}
-
-/* ----- Badges and decorative lines ----- */
-.vp-badge,
-span.vp-badge,
-.badge,
-.pill {
-  background: var(--sunset) !important;
-  background-color: var(--sunset) !important;
-  color: var(--sunset-ink) !important;
-}
-
-.gold-line {
-  background: linear-gradient(90deg, var(--teal), var(--sunset), var(--teal)) !important;
-  background-color: transparent !important;
-  height: 2px !important;
-}
-
-/* Labels on dark sections only (accent on cream would fail AA) */
-.hero .section-label,
-.final-cta .section-label,
-.credential-bar .section-label,
-.mikey-hero .section-label,
-.mikey-kicker {
-  color: var(--sunset) !important;
-}
-
-.mikey-kicker i {
-  background: var(--sunset) !important;
-  box-shadow: 0 0 0 6px var(--sunset-soft) !important;
-}
-
-/* ----- Talk to Mikey: keep the teal orb, add an accent glow and start button ----- */
-#mikey-orb {
-  box-shadow:
-    0 16px 40px var(--sunset-glow),
-    0 0 0 12px var(--sunset-soft),
-    0 0 0 1px var(--sunset-ring) !important;
-}
-
+/* ----- Primary CTAs only: Book a Free Demo, Talk to Mikey, pricing buttons -----
+   Claim ChatGPT and other .btn-gold actions stay the existing teal. */
+.hero-buttons .btn-gold,
+.final-cta-buttons .btn-gold,
+.final-cta .btn-gold,
+#pricing .btn-gold,
+.rx-section .btn-gold,
+.plan-card .btn-gold,
+.pricing-card .btn-gold,
+.rx-plan .btn-gold,
+a.btn-gold[href*="booking"],
+a.btn-gold[href*="widget"],
 #mikey-talk {
-  background: var(--sunset) !important;
-  color: var(--sunset-ink) !important;
-  box-shadow: 0 10px 24px var(--sunset-glow) !important;
+  background: var(--vermilion) !important;
+  background-color: var(--vermilion) !important;
+  color: var(--cta-ink) !important;
+  box-shadow: 0 8px 28px var(--vermilion-glow) !important;
 }
 
+.hero-buttons .btn-gold:hover,
+.final-cta-buttons .btn-gold:hover,
+.final-cta .btn-gold:hover,
+#pricing .btn-gold:hover,
+.rx-section .btn-gold:hover,
+.plan-card .btn-gold:hover,
+.pricing-card .btn-gold:hover,
+.rx-plan .btn-gold:hover,
+a.btn-gold[href*="booking"]:hover,
+a.btn-gold[href*="widget"]:hover,
 #mikey-talk:hover {
-  background: var(--sunset-hover) !important;
+  background: var(--vermilion-hover) !important;
+  background-color: var(--vermilion-hover) !important;
+  color: var(--cta-ink) !important;
+  box-shadow: 0 10px 32px var(--vermilion-glow-strong) !important;
   filter: none;
 }
 
-.mikey-stage {
-  border-color: var(--sunset-border) !important;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--sunset-border-soft) !important;
+.hero-buttons .btn-gold:focus-visible,
+.final-cta .btn-gold:focus-visible,
+a.btn-gold[href*="booking"]:focus-visible,
+a.btn-gold[href*="widget"]:focus-visible,
+#mikey-talk:focus-visible,
+#mikey-orb:focus-visible {
+  outline: 3px solid var(--vermilion) !important;
+  outline-offset: 3px;
+}
+
+/* ----- Azure: headline emphasis on dark sections only (cream fails AA) ----- */
+.hero h1 em,
+.hero h2 em,
+.hero .section-heading em,
+.final-cta h1 em,
+.final-cta h2 em,
+.final-cta .section-heading em,
+.mikey-hero em,
+.mikey-demo-title em {
+  color: var(--azure) !important;
+}
+
+/* Azure links on dark sections only. Leave cream-section links as existing teal. */
+.hero a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):not(.nav-link),
+.final-cta a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold),
+.final-cta-phone a,
+footer a,
+.footer a,
+.footer-bottom a,
+.footer-contact-item a,
+.breadcrumbs a {
+  color: var(--azure) !important;
+}
+
+.hero a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):not(.nav-link):hover,
+.final-cta a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):hover,
+.final-cta-phone a:hover,
+footer a:hover,
+.footer a:hover,
+.footer-bottom a:hover,
+.footer-contact-item a:hover,
+.breadcrumbs a:hover {
+  color: var(--azure-hover) !important;
+}
+
+/* ----- Subtle azure glows (do not flood the page) ----- */
+#mikey-orb {
+  box-shadow:
+    0 16px 40px var(--azure-glow),
+    0 0 0 12px var(--azure-soft) !important;
 }
 
 .mikey-close,
 button.mikey-close,
 [data-mikey-close] {
-  /* keep the required large close control visible; tint only the ring */
-  box-shadow: 0 0 0 2px var(--sunset);
+  box-shadow: 0 0 0 2px var(--azure);
 }
 
-/* ----- Icons and step markers ----- */
-.step-icon,
-.process-icon,
-.footer-contact-item .icon,
-.use-case-card .icon {
-  color: var(--sunset);
-  border-color: var(--sunset-border-mid);
-}
-
-.step-icon {
-  background: var(--sunset-soft) !important;
-  box-shadow: 0 0 0 1px var(--sunset-icon-border);
-}
-
-/* ----- Subtle accent/teal section dividers (does not replace section backgrounds) ----- */
-section:not(.hero):not([class*="hero"]) {
-  box-shadow: inset 0 1px 0 var(--sunset-line), inset 0 2px 0 var(--teal-line);
-}
-
-.credential-bar {
-  border-top-color: var(--sunset-line) !important;
-  border-bottom-color: var(--teal-border) !important;
-}
-
-/* Soft accent wash near homepage / service heroes, over the existing navy scrim */
 .hero::after,
 .mikey-hero::after {
   content: "";
@@ -181,7 +151,7 @@ section:not(.hero):not([class*="hero"]) {
   transform: translateX(-50%);
   width: min(80%, 720px);
   height: 200px;
-  background: radial-gradient(ellipse at 50% 100%, var(--sunset-wash), transparent 70%);
+  background: radial-gradient(ellipse at 50% 100%, var(--azure-wash), transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -197,26 +167,25 @@ section:not(.hero):not([class*="hero"]) {
   z-index: 1;
 }
 
-/* Homepage overlay (Home.tsx hero scrim) */
+/* Homepage overlay (Home.tsx hero scrim): faint midnight tighten + azure wash */
 [data-loc="client/src/pages/Home.tsx:174"]::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 55% at 50% 88%, var(--sunset-wash-hero), transparent 70%);
+  background:
+    radial-gradient(60% 55% at 50% 88%, var(--azure-wash-hero), transparent 70%),
+    linear-gradient(180deg, rgb(from var(--midnight-ink) r g b / 0.12), transparent 40%);
   pointer-events: none;
 }
 
-/* Plan / feature cards on dark sections */
-.plan-card,
-.rx-plan,
-.pricing-card,
-.industry-card {
-  border-color: var(--sunset-border);
+/* A very light divider hint on dark sections only — not a restyle */
+.final-cta,
+.credential-bar {
+  border-top-color: var(--azure-line);
 }
 
 .plan-card.featured,
 .rx-plan.is-featured,
 .pricing-card.featured {
-  border-color: var(--sunset) !important;
-  box-shadow: 0 16px 40px var(--sunset-glow);
+  border-color: var(--azure-border);
 }
