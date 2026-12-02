@@ -3,30 +3,42 @@
    badges, icons, and subtle dividers. Headings, copy, links, schema, and
    meta are unchanged.
 
-   Existing base
+   SWAP THE ACCENT HERE ONLY. Every gold fill, glow, border, and wash
+   below uses these variables (alphas are derived from --sunset).
+   Existing base (do not change unless the brand palette changes)
      Navy        #0A1F2D
      Navy 2      #123455
      Cream       #F7F5F0
      Teal        #16B3A6
      Light teal  #7FE3D8
      Teal (text on cream) #0A5C68
-
-   New accent (WCAG AA)
-     Sunset gold        #E8B84A  — 9.13:1 on navy, 9.13:1 navy-on-gold
-     Sunset gold hover  #F3C96A  — 10.73:1 on navy
-     Sunset glow        rgba(232, 184, 74, 0.40)
-   Do not use sunset gold as small text on cream (#F7F5F0 fails AA).
+   Current accent (WCAG AA vs navy)
+     --sunset        #E8B84A  — 9.13:1 on navy, 9.13:1 navy-on-gold
+     --sunset-hover  #F3C96A  — 10.73:1 on navy
+   Do not use the accent as small text on cream (#F7F5F0 fails AA).
 */
 
 :root {
   --sunset: #E8B84A;
   --sunset-hover: #F3C96A;
-  --sunset-glow: rgba(232, 184, 74, 0.4);
-  --sunset-soft: rgba(232, 184, 74, 0.16);
   --sunset-ink: #0A1F2D;
+  --teal: #16B3A6;
+  --sunset-glow: rgb(from var(--sunset) r g b / 0.4);
+  --sunset-glow-strong: rgb(from var(--sunset) r g b / 0.55);
+  --sunset-soft: rgb(from var(--sunset) r g b / 0.16);
+  --sunset-ring: rgb(from var(--sunset) r g b / 0.7);
+  --sunset-border: rgb(from var(--sunset) r g b / 0.32);
+  --sunset-border-soft: rgb(from var(--sunset) r g b / 0.12);
+  --sunset-border-mid: rgb(from var(--sunset) r g b / 0.45);
+  --sunset-line: rgb(from var(--sunset) r g b / 0.28);
+  --sunset-icon-border: rgb(from var(--sunset) r g b / 0.35);
+  --sunset-wash: rgb(from var(--sunset) r g b / 0.16);
+  --sunset-wash-hero: rgb(from var(--sunset) r g b / 0.18);
+  --teal-line: rgb(from var(--teal) r g b / 0.14);
+  --teal-border: rgb(from var(--teal) r g b / 0.22);
 }
 
-/* ----- Primary CTAs: gold fill, navy text ----- */
+/* ----- Primary CTAs: accent fill, navy text ----- */
 .btn-gold,
 a.btn-gold,
 button.btn-gold {
@@ -42,7 +54,7 @@ button.btn-gold:hover {
   background: var(--sunset-hover) !important;
   background-color: var(--sunset-hover) !important;
   color: var(--sunset-ink) !important;
-  box-shadow: 0 10px 32px rgba(232, 184, 74, 0.55) !important;
+  box-shadow: 0 10px 32px var(--sunset-glow-strong) !important;
 }
 
 .btn-gold:focus-visible,
@@ -54,7 +66,7 @@ button.btn-gold:focus-visible,
   outline-offset: 3px;
 }
 
-/* Outline CTAs on dark navy: gold border and label */
+/* Outline CTAs on dark navy: accent border and label */
 .btn-outline-gold,
 a.btn-outline-gold {
   color: var(--sunset) !important;
@@ -85,12 +97,12 @@ span.vp-badge,
 }
 
 .gold-line {
-  background: linear-gradient(90deg, #16B3A6, #E8B84A, #16B3A6) !important;
+  background: linear-gradient(90deg, var(--teal), var(--sunset), var(--teal)) !important;
   background-color: transparent !important;
   height: 2px !important;
 }
 
-/* Labels on dark sections only (gold on cream would fail AA) */
+/* Labels on dark sections only (accent on cream would fail AA) */
 .hero .section-label,
 .final-cta .section-label,
 .credential-bar .section-label,
@@ -104,12 +116,12 @@ span.vp-badge,
   box-shadow: 0 0 0 6px var(--sunset-soft) !important;
 }
 
-/* ----- Talk to Mikey: keep the teal orb, add a gold glow and gold start button ----- */
+/* ----- Talk to Mikey: keep the teal orb, add an accent glow and start button ----- */
 #mikey-orb {
   box-shadow:
     0 16px 40px var(--sunset-glow),
     0 0 0 12px var(--sunset-soft),
-    0 0 0 1px rgba(232, 184, 74, 0.7) !important;
+    0 0 0 1px var(--sunset-ring) !important;
 }
 
 #mikey-talk {
@@ -124,8 +136,8 @@ span.vp-badge,
 }
 
 .mikey-stage {
-  border-color: rgba(232, 184, 74, 0.32) !important;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(232, 184, 74, 0.12) !important;
+  border-color: var(--sunset-border) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--sunset-border-soft) !important;
 }
 
 .mikey-close,
@@ -141,25 +153,25 @@ button.mikey-close,
 .footer-contact-item .icon,
 .use-case-card .icon {
   color: var(--sunset);
-  border-color: rgba(232, 184, 74, 0.45);
+  border-color: var(--sunset-border-mid);
 }
 
 .step-icon {
   background: var(--sunset-soft) !important;
-  box-shadow: 0 0 0 1px rgba(232, 184, 74, 0.35);
+  box-shadow: 0 0 0 1px var(--sunset-icon-border);
 }
 
-/* ----- Subtle gold/teal section dividers (does not replace section backgrounds) ----- */
+/* ----- Subtle accent/teal section dividers (does not replace section backgrounds) ----- */
 section:not(.hero):not([class*="hero"]) {
-  box-shadow: inset 0 1px 0 rgba(232, 184, 74, 0.28), inset 0 2px 0 rgba(22, 179, 166, 0.14);
+  box-shadow: inset 0 1px 0 var(--sunset-line), inset 0 2px 0 var(--teal-line);
 }
 
 .credential-bar {
-  border-top-color: rgba(232, 184, 74, 0.28) !important;
-  border-bottom-color: rgba(22, 179, 166, 0.22) !important;
+  border-top-color: var(--sunset-line) !important;
+  border-bottom-color: var(--teal-border) !important;
 }
 
-/* Soft sunset wash near homepage / service heroes, over the existing navy scrim */
+/* Soft accent wash near homepage / service heroes, over the existing navy scrim */
 .hero::after,
 .mikey-hero::after {
   content: "";
@@ -169,7 +181,7 @@ section:not(.hero):not([class*="hero"]) {
   transform: translateX(-50%);
   width: min(80%, 720px);
   height: 200px;
-  background: radial-gradient(ellipse at 50% 100%, rgba(232, 184, 74, 0.16), transparent 70%);
+  background: radial-gradient(ellipse at 50% 100%, var(--sunset-wash), transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -190,7 +202,7 @@ section:not(.hero):not([class*="hero"]) {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 55% at 50% 88%, rgba(232, 184, 74, 0.18), transparent 70%);
+  background: radial-gradient(60% 55% at 50% 88%, var(--sunset-wash-hero), transparent 70%);
   pointer-events: none;
 }
 
@@ -199,7 +211,7 @@ section:not(.hero):not([class*="hero"]) {
 .rx-plan,
 .pricing-card,
 .industry-card {
-  border-color: rgba(232, 184, 74, 0.28);
+  border-color: var(--sunset-border);
 }
 
 .plan-card.featured,
@@ -208,4 +220,3 @@ section:not(.hero):not([class*="hero"]) {
   border-color: var(--sunset) !important;
   box-shadow: 0 16px 40px var(--sunset-glow);
 }
-
