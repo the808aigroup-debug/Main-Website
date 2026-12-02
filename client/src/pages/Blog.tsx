@@ -94,21 +94,17 @@ export default function Blog() {
       color: "#F7F5F0",
       minHeight: "100vh",
     }}>
+      <style>{`
+        .blog-site-nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem 1rem; padding:1.15rem 2.5rem; background:rgba(10,31,45,0.95); border-bottom:1px solid rgba(22,179,166,0.15); position:sticky; top:0; z-index:100; backdrop-filter:blur(10px); width:100%; box-sizing:border-box; }
+        .blog-site-nav-links { display:flex; flex:1 1 auto; justify-content:space-evenly; align-items:center; gap:1rem; min-width:0; }
+        .blog-site-nav-cta { flex:0 0 auto; }
+        @media (max-width: 720px) {
+          .blog-site-nav { padding:1rem 1.15rem; }
+          .blog-site-nav-links { flex:1 1 100%; order:3; justify-content:space-evenly; }
+        }
+      `}</style>
       {/* Nav */}
-      <nav style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        flexWrap: "wrap",
-        rowGap: "0.75rem",
-        padding: "1.15rem 2.5rem",
-        background: "rgba(10, 31, 45,0.95)",
-        borderBottom: "1px solid rgba(22, 179, 166,0.15)",
-        position: "sticky",
-        top: 0,
-        zIndex: 100,
-        backdropFilter: "blur(10px)",
-      }}>
+      <nav className="blog-site-nav">
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}>
           <div style={{
             background: "#16B3A6",
@@ -124,11 +120,12 @@ export default function Blog() {
             <div style={{ color: "#16B3A6", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
           </div>
         </Link>
-        <div style={{ display: "flex", flex: 1, justifyContent: "flex-end", gap: "2rem", alignItems: "center", paddingLeft: "2rem" }}>
+        <div className="blog-site-nav-links">
           <Link href="/" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "17px", fontWeight: 600, letterSpacing: "0.04em" }}>Home</Link>
           <Link href="/hawaii-ai-faq" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "17px", fontWeight: 600, letterSpacing: "0.04em" }}>FAQ Hub</Link>
           <Link href="/ai-receptionist-challenge" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "17px", fontWeight: 600, letterSpacing: "0.04em" }}>Challenge</Link>
-          <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" style={{
+        </div>
+        <a className="blog-site-nav-cta" href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" style={{
             background: "#16B3A6",
             color: "#0A1F2D",
             padding: "0.45rem 1rem",
@@ -138,8 +135,8 @@ export default function Blog() {
             textDecoration: "none",
             letterSpacing: "0.06em",
             textTransform: "uppercase",
+            whiteSpace: "nowrap",
           }}>Book a Call</a>
-        </div>
       </nav>
 
       {/* Hero */}
