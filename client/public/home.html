@@ -51,7 +51,29 @@
     <script src="/booking-config.js"></script>
     <script src="/booking-links.js"></script>    <script type="module" crossorigin src="/assets/index-DwMmKvHg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-D4twp9yz.css">
-  </head>
+  
+<style id="header-spread">
+  nav.site-navbar .container {
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+  }
+  nav.site-navbar .nav-link {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+  }
+  @media (max-width: 1320px) {
+    nav.site-navbar .hidden.md\:flex { display: none !important; }
+    nav.site-navbar .md\:hidden { display: flex !important; }
+  }
+  @media (min-width: 1321px) {
+    nav.site-navbar .hidden.md\:flex { display: flex !important; }
+    nav.site-navbar .md\:hidden { display: none !important; }
+  }
+</style>
+</head>
 
   <body>
     <script>if(window.location.pathname==="/home.html"){var hash=window.location.hash;window.history.replaceState(null,"","/"+hash);(function jump(){if(!hash)return;var el=document.getElementById(hash.slice(1));if(el)el.scrollIntoView();else requestAnimationFrame(jump);})();}</script>

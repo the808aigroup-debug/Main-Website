@@ -431,7 +431,9 @@ export default function BlogArticle() {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "1rem 2rem",
+        flexWrap: "wrap",
+        rowGap: "0.75rem",
+        padding: "1.15rem 2.5rem",
         background: "rgba(10, 31, 45,0.95)",
         borderBottom: "1px solid rgba(22, 179, 166,0.15)",
         position: "sticky",
@@ -445,26 +447,26 @@ export default function BlogArticle() {
             color: "#0A1F2D",
             fontFamily: "'Anton', Impact, sans-serif",
             fontWeight: 400,
-            fontSize: "0.85rem",
-            padding: "0.35rem 0.55rem",
+            fontSize: "1.15rem",
+            padding: "0.55rem 0.7rem",
             borderRadius: "4px",
           }}>808</div>
           <div>
-            <div style={{ color: "#F7F5F0", fontFamily: "'Anton', Impact, sans-serif", fontWeight: 400, fontSize: "0.95rem", lineHeight: 1.1 }}>808 AI Group</div>
-            <div style={{ color: "#16B3A6", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
+            <div style={{ color: "#F7F5F0", fontFamily: "'Anton', Impact, sans-serif", fontWeight: 400, fontSize: "1.35rem", lineHeight: 1.1 }}>808 AI Group</div>
+            <div style={{ color: "#16B3A6", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
           </div>
         </Link>
-        <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-          <Link href="/blog" style={{ color: "#16B3A6", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>← Blog</Link>
+        <div style={{ display: "flex", flex: 1, justifyContent: "flex-end", gap: "2rem", alignItems: "center", paddingLeft: "2rem" }}>
+          <Link href="/blog" style={{ color: "#16B3A6", textDecoration: "none", fontSize: "17px", fontWeight: 600, letterSpacing: "0.04em" }}>← Blog</Link>
           <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" style={{
             background: "#16B3A6",
             color: "#0A1F2D",
             padding: "0.45rem 1rem",
             borderRadius: "4px",
-            fontSize: "0.7rem",
+            fontSize: "0.8rem",
             fontWeight: 700,
             textDecoration: "none",
-            letterSpacing: "0.08em",
+            letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}>Book a Call</a>
         </div>

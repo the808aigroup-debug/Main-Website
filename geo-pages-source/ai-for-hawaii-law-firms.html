@@ -1017,6 +1017,120 @@
             }
         });
     </script>
+  <style id="header-spread">
+        /* ===== HEADER SPREAD (roomier bar, larger nav) ===== */
+        .site-header {
+            padding: 18px 0 !important;
+        }
+        .site-header .container {
+            max-width: none !important;
+            width: 100%;
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+        .site-header .nav-inner,
+        .site-header .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            width: 100%;
+        }
+        @media (min-width: 1321px) {
+            .site-header .nav-links a[href="/free-ai-answer-snapshot"] {
+                display: none !important;
+            }
+        }
+        .site-header .logo-group,
+        .site-header .logo {
+            flex-shrink: 0;
+            gap: 12px;
+            margin-bottom: 0 !important;
+        }
+        .site-header .logo-box {
+            font-size: 20px !important;
+            padding: 10px 12px !important;
+        }
+        .site-header .logo-text strong {
+            font-size: 22px !important;
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+        }
+        .site-header .logo-text small {
+            font-size: 11px !important;
+            letter-spacing: 0.14em;
+            color: #16B3A6 !important;
+        }
+        .site-header .nav-links,
+        .site-header nav:not(.nav-inner) {
+            display: flex;
+            align-items: center;
+            flex: 1 1 auto;
+            justify-content: space-evenly;
+            gap: 10px;
+            min-width: 0;
+        }
+        .site-header .nav-links a,
+        .site-header nav a {
+            font-size: 16.5px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.06em !important;
+        }
+        .site-header .nav-buttons,
+        .site-header .nav-cta {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .site-header .nav-buttons a,
+        .site-header .nav-cta a,
+        .site-header .btn-gold,
+        .site-header .btn-outline-gold,
+        .site-header .btn-outline {
+            font-size: 13px !important;
+            padding: 11px 18px !important;
+            white-space: nowrap;
+        }
+        @media (max-width: 1320px) {
+            .site-header .nav-links,
+            .site-header nav:not(.nav-inner):not(.nav-toggle) {
+                display: none;
+            }
+            .site-header .nav-buttons,
+            .site-header .nav-cta {
+                display: none !important;
+            }
+            .site-header .nav-toggle {
+                display: block !important;
+            }
+            .site-header .nav-links.active,
+            .site-header nav.active,
+            .site-header .nav-links.open {
+                display: flex !important;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: stretch;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #0A1F2D !important;
+                padding: 16px 24px 28px;
+                gap: 4px;
+                border-top: 1px solid rgba(255,255,255,0.06);
+                z-index: 1001;
+            }
+            .site-header .nav-links.active a,
+            .site-header nav.active a,
+            .site-header .nav-links.open a {
+                font-size: 18px !important;
+                font-weight: 600 !important;
+                padding: 14px 8px;
+                letter-spacing: 0.06em !important;
+            }
+        }
+  </style>
 </head>
 <body>
     <!-- HEADER -->
@@ -1036,7 +1150,7 @@
                 <a href="/lead-generation">Lead Generation</a>
                 <a href="/hawaii-ai-faq">FAQ</a>
                 <a href="/blog">Blog</a>
-                    <a href="/free-ai-answer-snapshot" style="color: var(--gold); font-weight: 700;">Claim Your ChatGPT Business Profile</a>
+                    <a href="/free-ai-answer-snapshot" style="color: var(--gold); font-weight: 700;">Claim ChatGPT Profile</a>
                     <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
             </nav>
             <div class="nav-cta">
