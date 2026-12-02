@@ -1,0 +1,211 @@
+/* 808 AI Group — color-accent preview (CSS only).
+   Navy and teal stay. One sunset-gold accent directs attention to CTAs,
+   badges, icons, and subtle dividers. Headings, copy, links, schema, and
+   meta are unchanged.
+
+   Existing base
+     Navy        #0A1F2D
+     Navy 2      #123455
+     Cream       #F7F5F0
+     Teal        #16B3A6
+     Light teal  #7FE3D8
+     Teal (text on cream) #0A5C68
+
+   New accent (WCAG AA)
+     Sunset gold        #E8B84A  — 9.13:1 on navy, 9.13:1 navy-on-gold
+     Sunset gold hover  #F3C96A  — 10.73:1 on navy
+     Sunset glow        rgba(232, 184, 74, 0.40)
+   Do not use sunset gold as small text on cream (#F7F5F0 fails AA).
+*/
+
+:root {
+  --sunset: #E8B84A;
+  --sunset-hover: #F3C96A;
+  --sunset-glow: rgba(232, 184, 74, 0.4);
+  --sunset-soft: rgba(232, 184, 74, 0.16);
+  --sunset-ink: #0A1F2D;
+}
+
+/* ----- Primary CTAs: gold fill, navy text ----- */
+.btn-gold,
+a.btn-gold,
+button.btn-gold {
+  background: var(--sunset) !important;
+  background-color: var(--sunset) !important;
+  color: var(--sunset-ink) !important;
+  box-shadow: 0 8px 28px var(--sunset-glow) !important;
+}
+
+.btn-gold:hover,
+a.btn-gold:hover,
+button.btn-gold:hover {
+  background: var(--sunset-hover) !important;
+  background-color: var(--sunset-hover) !important;
+  color: var(--sunset-ink) !important;
+  box-shadow: 0 10px 32px rgba(232, 184, 74, 0.55) !important;
+}
+
+.btn-gold:focus-visible,
+a.btn-gold:focus-visible,
+button.btn-gold:focus-visible,
+#mikey-talk:focus-visible,
+#mikey-orb:focus-visible {
+  outline: 3px solid var(--sunset) !important;
+  outline-offset: 3px;
+}
+
+/* Outline CTAs on dark navy: gold border and label */
+.btn-outline-gold,
+a.btn-outline-gold {
+  color: var(--sunset) !important;
+  border-color: var(--sunset) !important;
+}
+
+.btn-outline-gold:hover,
+a.btn-outline-gold:hover {
+  background-color: var(--sunset) !important;
+  color: var(--sunset-ink) !important;
+  border-color: var(--sunset) !important;
+}
+
+.btn-outline:hover,
+a.btn-outline:hover {
+  border-color: var(--sunset) !important;
+  color: var(--sunset) !important;
+}
+
+/* ----- Badges and decorative lines ----- */
+.vp-badge,
+span.vp-badge,
+.badge,
+.pill {
+  background: var(--sunset) !important;
+  background-color: var(--sunset) !important;
+  color: var(--sunset-ink) !important;
+}
+
+.gold-line {
+  background: linear-gradient(90deg, #16B3A6, #E8B84A, #16B3A6) !important;
+  background-color: transparent !important;
+  height: 2px !important;
+}
+
+/* Labels on dark sections only (gold on cream would fail AA) */
+.hero .section-label,
+.final-cta .section-label,
+.credential-bar .section-label,
+.mikey-hero .section-label,
+.mikey-kicker {
+  color: var(--sunset) !important;
+}
+
+.mikey-kicker i {
+  background: var(--sunset) !important;
+  box-shadow: 0 0 0 6px var(--sunset-soft) !important;
+}
+
+/* ----- Talk to Mikey: keep the teal orb, add a gold glow and gold start button ----- */
+#mikey-orb {
+  box-shadow:
+    0 16px 40px var(--sunset-glow),
+    0 0 0 12px var(--sunset-soft),
+    0 0 0 1px rgba(232, 184, 74, 0.7) !important;
+}
+
+#mikey-talk {
+  background: var(--sunset) !important;
+  color: var(--sunset-ink) !important;
+  box-shadow: 0 10px 24px var(--sunset-glow) !important;
+}
+
+#mikey-talk:hover {
+  background: var(--sunset-hover) !important;
+  filter: none;
+}
+
+.mikey-stage {
+  border-color: rgba(232, 184, 74, 0.32) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(232, 184, 74, 0.12) !important;
+}
+
+.mikey-close,
+button.mikey-close,
+[data-mikey-close] {
+  /* keep the required large close control visible; tint only the ring */
+  box-shadow: 0 0 0 2px var(--sunset);
+}
+
+/* ----- Icons and step markers ----- */
+.step-icon,
+.process-icon,
+.footer-contact-item .icon,
+.use-case-card .icon {
+  color: var(--sunset);
+  border-color: rgba(232, 184, 74, 0.45);
+}
+
+.step-icon {
+  background: var(--sunset-soft) !important;
+  box-shadow: 0 0 0 1px rgba(232, 184, 74, 0.35);
+}
+
+/* ----- Subtle gold/teal section dividers (does not replace section backgrounds) ----- */
+section:not(.hero):not([class*="hero"]) {
+  box-shadow: inset 0 1px 0 rgba(232, 184, 74, 0.28), inset 0 2px 0 rgba(22, 179, 166, 0.14);
+}
+
+.credential-bar {
+  border-top-color: rgba(232, 184, 74, 0.28) !important;
+  border-bottom-color: rgba(22, 179, 166, 0.22) !important;
+}
+
+/* Soft sunset wash near homepage / service heroes, over the existing navy scrim */
+.hero::after,
+.mikey-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(80%, 720px);
+  height: 200px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(232, 184, 74, 0.16), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero,
+.mikey-hero {
+  position: relative;
+}
+
+.hero > *,
+.mikey-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Homepage overlay (Home.tsx hero scrim) */
+[data-loc="client/src/pages/Home.tsx:174"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 50% 88%, rgba(232, 184, 74, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* Plan / feature cards on dark sections */
+.plan-card,
+.rx-plan,
+.pricing-card,
+.industry-card {
+  border-color: rgba(232, 184, 74, 0.28);
+}
+
+.plan-card.featured,
+.rx-plan.is-featured,
+.pricing-card.featured {
+  border-color: var(--sunset) !important;
+  box-shadow: 0 16px 40px var(--sunset-glow);
+}
+
