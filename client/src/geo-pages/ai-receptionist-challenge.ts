@@ -275,7 +275,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
             width: 100%;
         }
         @media (min-width: 1321px) {
-            .site-header .nav-links a[href="/free-ai-answer-snapshot"] {
+            .site-header .nav-links a[href='/free-ai-answer-snapshot'] {
                 display: none !important;
             }
         }
