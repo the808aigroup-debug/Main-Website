@@ -77,6 +77,19 @@ export default function GeoPage({ page }: GeoPageProps) {
     frame.insertBefore(video, frame.firstChild);
   }, [page]);
 
+
+  // Load Talk to Mikey on the AI Receptionist page (inline scripts in bodyHtml do not run in React).
+  useEffect(() => {
+    if (!containerRef.current) return;
+    if (!containerRef.current.querySelector("#mikey-hero")) return;
+    if (document.querySelector('script[data-talk-to-mikey]')) return;
+    const s = document.createElement("script");
+    s.src = "/talk-to-mikey.js";
+    s.defer = true;
+    s.setAttribute("data-talk-to-mikey", "1");
+    document.body.appendChild(s);
+  }, [page]);
+
   // Handle FAQ accordion if present
   useEffect(() => {
     if (!containerRef.current) return;
