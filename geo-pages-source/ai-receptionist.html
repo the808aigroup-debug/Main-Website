@@ -993,12 +993,12 @@
 h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo-text strong,.credential-number,.quote-text,.faq-item h2,.step-card h3,.process-step h3,.use-case-card h3,.day-num,.process-number,.step-number,.footer-col h4{font-family:Anton,Impact,'Arial Narrow',sans-serif !important;font-weight:400 !important;font-style:normal !important;font-synthesis:none !important;letter-spacing:.01em}h1,h2,.section-heading,.hero h1,.video-heading,.quote-text{text-transform:uppercase !important;line-height:1.05}.section-heading em,.hero h1 em,.logo em{font-style:normal !important}.hero .breadcrumbs a{opacity:1 !important}
 
 /* ===== Talk-to-Mikey hero + receptionist sections (preview) ===== */
-.mikey-hero{background:radial-gradient(1200px 600px at 50% -10%,#1A4A5C 0%,#0A1F2D 55%,#07151E 100%);padding:48px 0 72px;color:#F7F5F0}
+.mikey-hero{background:#0A1F2D;padding:8px 0 56px;color:#F7F5F0}
 .mikey-hero .container{max-width:1120px}
 .mikey-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7FE3D8;margin:0 0 16px}
 .mikey-kicker i{width:8px;height:8px;border-radius:50%;background:#16B3A6;display:inline-block;box-shadow:0 0 0 6px rgba(22,179,166,.18)}
-.mikey-hero h1{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;font-size:clamp(36px,6vw,64px);color:#F7F5F0;margin:0 0 16px;text-align:center}
-.mikey-lead{max-width:38em;margin:0 auto 40px;text-align:center;color:#CDEFEA;font-size:18px;line-height:1.6}
+.mikey-demo-title{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;font-size:clamp(22px,3vw,32px);color:#F7F5F0;margin:0 0 8px;text-align:center}
+.mikey-lead{max-width:36em;margin:0 auto 24px;text-align:center;color:#CDEFEA;font-size:16px;line-height:1.6}
 .mikey-stage{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(127,227,216,.16);border-radius:28px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
 .mikey-orb-col{text-align:center}
 #mikey-orb{width:168px;height:168px;margin:0 auto 18px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#7FE3D8,#16B3A6 55%,#0A5C68);box-shadow:0 16px 40px rgba(22,179,166,.35),0 0 0 12px rgba(22,179,166,.12);display:grid;place-items:center;transition:transform .2s ease}
@@ -1057,7 +1057,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
 .rx-draft{text-align:center;margin:18px 0 0;font-size:13px;color:rgba(247,245,240,.55)}
 @media(max-width:900px){
   .mikey-stage,.rx-grid,.rx-split,.rx-price{grid-template-columns:1fr}
-  .mikey-hero{padding:36px 0 56px}
+  .mikey-hero{padding:8px 0 40px}
   #mikey-close{width:56px;height:56px;font-size:36px}
 }
 </style>
@@ -1225,13 +1225,30 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
     </div>
 
 
-    <!-- ===== TALK TO MIKEY HERO ===== -->
+    <!-- ===== HERO SECTION (Step 3: The 150-Word ChatGPT Window) ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="section-label">Most Popular Service</span>
+                <hr class="gold-line">
+                <h1>AI Receptionist for <em>Hawaii</em> Businesses</h1>
+                <div class="hero-body">
+                    <p>An AI Receptionist is a voice-powered AI agent that answers every incoming call to your business, qualifies the caller, answers common questions, and books appointments — automatically, 24 hours a day, 7 days a week, without hiring additional staff. The 808 AI Group deploys AI Receptionist systems for Hawaii restaurants, law firms, medical offices, and contractors across Oahu, Maui, the Big Island, and Kauai. Hawaii businesses using our AI Receptionist report an average 40% reduction in missed calls and a 3x increase in after-hours bookings within the first 30 days. Whether you run a single-location restaurant in Lahaina or a multi-office law firm in Honolulu, an AI Receptionist ensures that every caller is greeted, qualified, and guided to the right next step — even at 2 a.m.</p>
+                </div>
+                <div class="hero-buttons">
+                    <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-gold">Book a Free Demo</a>
+                    <a href="tel:+18084906238" class="btn-outline">Call (808) 490-6238</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TALK TO MIKEY DEMO (additive; original hero is above) ===== -->
     <section class="mikey-hero" id="mikey-hero">
         <div class="container">
             <div style="text-align:center">
-                <p class="mikey-kicker"><i></i> AI receptionist for Hawaii businesses</p>
-                <h1>Never Miss The Call That Books The Job</h1>
-                <p class="mikey-lead">Press Talk to Mikey and hear our AI receptionist. He answers common questions, takes a caller’s details, and helps get the next appointment on the calendar — so you can keep working.</p>
+                <p class="mikey-demo-title">Talk to Mikey</p>
+                <p class="mikey-lead">Press Talk to Mikey and hear our AI receptionist. He answers common questions and can take a caller’s details. You can hang up anytime with the ✕.</p>
             </div>
             <div class="mikey-stage">
                 <div class="mikey-orb-col">
@@ -1253,9 +1270,63 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
                     </div>
                 </div>
             </div>
-            <div class="mikey-hero-cta">
-                <a href="#pricing" class="btn-gold">See 6- and 12-month plans</a>
-                <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-outline">Book a Strategy Call</a>
+        </div>
+    </section>
+
+    <!-- ===== AI RECEPTIONIST VIDEO ===== -->
+<section class="hero-video-section" id="receptionist-video">
+        <div class="container">
+            <div class="section-label">Watch how it works</div>
+            <h2 class="video-heading">See the AI Receptionist in action</h2>
+            <p class="video-lead">A 16:9 clip of the receptionist on a call. This card stays until a video URL is set.</p>
+            <div class="video-frame" data-ai-receptionist-video-url="">
+                <div class="video-placeholder">
+                    <span class="vp-badge">Placeholder</span>
+                    <div class="vp-play" aria-hidden="true">&#9658;</div>
+                    <div class="vp-title">See the AI Receptionist in action</div>
+                    <div class="vp-sub">No video file yet. Set data-ai-receptionist-video-url on this frame to an mp4 or webm address and the player replaces this card.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+      var frame = document.querySelector("#receptionist-video [data-ai-receptionist-video-url]");
+      if (!frame || frame.querySelector("video")) return;
+      var url = (frame.getAttribute("data-ai-receptionist-video-url") || "").trim();
+      if (!url) return;
+      var video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.src = url;
+      frame.classList.add("is-ready");
+      frame.insertBefore(video, frame.firstChild);
+    })();
+    </script>
+
+    
+
+    <!-- ===== CREDENTIAL BAR (Step 4A) ===== -->
+    <section class="credential-bar">
+        <div class="container">
+            <div class="credential-grid">
+                <div class="credential-item">
+                    <div class="credential-number">50+</div>
+                    <div class="credential-label">Hawaii Businesses Served</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-number">Est. 2024</div>
+                    <div class="credential-label">Founded</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-number">40%</div>
+                    <div class="credential-label">Avg. Reduction in Missed Calls</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-number">#1</div>
+                    <div class="credential-label">Hawaii's AI Agency</div>
+                </div>
             </div>
         </div>
     </section>
@@ -1466,7 +1537,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
 
                 <div class="faq-item">
                     <h2>How much does an AI Receptionist cost for a small Hawaii business?</h2>
-                    <p>Our current draft plans are a one-time setup of $2,800, then $500 per month on a 12-month agreement, or $750 per month on a 6-month agreement. Setup covers connecting your phone line, training the AI on your FAQs, services, hours, and booking rules, and connecting your calendar. These figures are confirmed on a free strategy call, where we will walk through which plan fits your call volume.</p>
+                    <p>$297 to $497 per month is the typical range for an AI Receptionist for Hawaii small businesses, depending on call volume and customization. The 808 AI Group offers a free 14-day trial so you can see the results before committing. Most clients see the system pay for itself within the first week through recovered after-hours bookings.</p>
                 </div>
 
                 <div class="faq-item">
