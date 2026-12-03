@@ -117,7 +117,7 @@
       var mod = await import(sdkUrl);
       conv = await mod.Conversation.startSession({
         agentId: AGENT_ID,
-        connectionType: 'webrtc',
+        connectionType: 'websocket',
         onConnect: function () { setBtn(true); setState('Connected', 'Go ahead and say Aloha.', 'listening'); },
         onDisconnect: function () { conv = null; setBtn(false); setState('Conversation ended', 'Mahalo! Tap Start talking to go again.'); },
         onError: function (m) { console.warn('[808 voice]', m); },

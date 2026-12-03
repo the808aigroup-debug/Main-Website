@@ -18,12 +18,13 @@
   var timerEl = document.getElementById("mikey-timer");
   var logEl = document.getElementById("mikey-log");
   var orb = document.getElementById("mikey-orb");
-  var conv = null, starting = false, timer = null, startedAt = 0;
+  var conv = null, starting = false, live = false, timer = null, startedAt = 0;
 
   function setStatus(text, mode) {
     if (statusEl) statusEl.textContent = text;
     root.classList.remove("is-connecting", "is-listening", "is-speaking", "is-live");
-    if (mode) root.classList.add(mode);
+    // classList.add throws on a string with spaces, so add each class on its own.
+    if (mode) mode.split(/\s+/).forEach(function (c) { if (c) root.classList.add(c); });
   }
   function addLine(who, text) {
     if (!logEl || !text) return;
@@ -58,7 +59,7 @@
   }
 
   async function stop() {
-    var c = conv; conv = null;
+    var c = conv; conv = null; live = false;
     stopTimer();
     root.classList.remove("is-live", "is-listening", "is-speaking", "is-connecting");
     if (talkBtn) { talkBtn.disabled = false; talkBtn.setAttribute("aria-pressed", "false"); }
@@ -76,21 +77,22 @@
       var mod = await import("/voice-widget-sdk.js");
       conv = await mod.Conversation.startSession({
         agentId: AGENT_ID,
-        connectionType: "webrtc",
+        connectionType: "websocket",
         onConnect: function () {
+          live = true;
           startTimer();
           if (talkBtn) talkBtn.setAttribute("aria-pressed", "true");
           setStatus("Connected — say aloha", "is-live is-listening");
         },
         onDisconnect: function () {
-          conv = null;
+          conv = null; live = false;
           stopTimer();
           setStatus("Call ended", "");
           if (talkBtn) { talkBtn.disabled = false; talkBtn.setAttribute("aria-pressed", "false"); }
         },
         onError: function (m) { console.warn("[Talk to Mikey]", m); },
         onModeChange: function (p) {
-          if (!conv) return;
+          if (!live) return;
           if (p.mode === "speaking") setStatus("Mikey is talking…", "is-live is-speaking");
           else setStatus("Listening…", "is-live is-listening");
         },
