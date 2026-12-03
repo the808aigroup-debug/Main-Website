@@ -71,6 +71,14 @@ for (const [slug, sourcePath] of Object.entries(geoPages)) {
 
     const destPath = path.join(subDir, 'index.html');
     fs.copyFileSync(sourcePath, destPath);
+    // Keep the CSS-only color-accent preview stylesheet on fallback GEO pages.
+    const destHtml = fs.readFileSync(destPath, 'utf8');
+    if (!destHtml.includes('color-accent.css')) {
+      const link = '<link rel="stylesheet" href="/assets/color-accent.css">\n';
+      const bodyIdx = destHtml.lastIndexOf('</body>');
+      const patched = bodyIdx === -1 ? destHtml + link : destHtml.slice(0, bodyIdx) + link + destHtml.slice(bodyIdx);
+      fs.writeFileSync(destPath, patched);
+    }
 
     const sizeKB = Math.round(fs.statSync(destPath).size / 1024);
     console.log(`✅ /${slug}/index.html (${sizeKB} KB)`);

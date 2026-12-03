@@ -106,13 +106,14 @@ a.btn-gold[href*="widget"]:focus-visible,
   color: var(--azure) !important;
 }
 
-/* Azure links on dark sections only. Leave cream-section links as existing teal. */
+/* Azure links on dark sections only. Leave cream-section links as existing teal.
+   Never recolor button CTAs. */
 .hero a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):not(.nav-link),
 .final-cta a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold),
 .final-cta-phone a,
-footer a,
-.footer a,
-.footer-bottom a,
+footer a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold),
+.footer a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold),
+.footer-bottom a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold),
 .footer-contact-item a,
 .breadcrumbs a {
   color: var(--azure) !important;
@@ -121,9 +122,9 @@ footer a,
 .hero a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):not(.nav-link):hover,
 .final-cta a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):hover,
 .final-cta-phone a:hover,
-footer a:hover,
-.footer a:hover,
-.footer-bottom a:hover,
+footer a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):hover,
+.footer a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):hover,
+.footer-bottom a:not(.btn-gold):not(.btn-outline):not(.btn-outline-gold):hover,
 .footer-contact-item a:hover,
 .breadcrumbs a:hover {
   color: var(--azure-hover) !important;
