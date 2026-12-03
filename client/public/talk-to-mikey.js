@@ -77,7 +77,7 @@
       var mod = await import("/voice-widget-sdk.js");
       conv = await mod.Conversation.startSession({
         agentId: AGENT_ID,
-        connectionType: "webrtc",
+        connectionType: "websocket",
         onConnect: function () {
           live = true;
           startTimer();
