@@ -74,7 +74,7 @@ var SNAPSHOT_DEFAULTS = {
   heroHeadline: "Made to be found, and to last.",
   heroAccent: "",
   heroBody: "Custom websites, an AI voice receptionist, and a ChatGPT business profile you can claim. The free check puts the public Google listing next to one dated reply. No ranking promises.",
-  footerNote: "Demo rebrand of a snapshot site for a fictional agency. No client logos, no invented results, and no live phone line on this page.",
+  footerNote: "Demo rebrand of a snapshot site for a fictional agency. No client logos and no invented results. The phone number on this page is the demo line.",
   marquee: [
     "Custom websites",
     "AI voice receptionist",
@@ -108,7 +108,7 @@ var SNAPSHOT_DEFAULTS = {
       points: [
         "Answers common questions and offers a next step, including a booking handoff when a calendar is connected.",
         "The words come from the business, not a generic script with the city name swapped.",
-        "No phone number is published here. A live line is a later install, not part of this preview."
+        "The number on this site is a person line for the demo. The AI receptionist itself is not connected to a phone."
       ],
       aside: "The offer is the build. There is nothing to dial on this demo."
     },
