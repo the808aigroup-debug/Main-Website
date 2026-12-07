@@ -3,6 +3,11 @@
   "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist/public",
+  "functions": {
+    "api/ai-visibility-config.ts": { "includeFiles": "api/bundles/**" },
+    "api/ai-visibility.ts": { "includeFiles": "api/bundles/**", "maxDuration": 60 },
+    "api/report-page.ts": { "includeFiles": "api/bundles/**" }
+  },
   "rewrites": [
     {
       "source": "/report/:id",
