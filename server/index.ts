@@ -3,6 +3,7 @@ import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs";
+import { postVisibility, publicConfig, reportPage } from "./ai-visibility/http";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,6 +29,24 @@ const GEO_ROUTES = [
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  app.use("/api", express.json({ limit: "1mb" }));
+
+  app.get("/api/ai-visibility-config", (_req, res) => {
+    res.set("Cache-Control", "no-store").json(publicConfig());
+  });
+  app.post("/api/ai-visibility", async (req, res) => {
+    const host = req.headers.host || "";
+    const proto = req.headers["x-forwarded-proto"] || "http";
+    const result = await postVisibility(req.body, {
+      origin: `${proto}://${host}`,
+      rateLimitKey: String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "local"),
+    });
+    res.status(result.status).json(result.json);
+  });
+  app.get("/report/:id", async (req, res) => {
+    const page = await reportPage(req.params.id);
+    res.status(page.status).type("html").send(page.html);
+  });
 
   const staticPath =
     process.env.NODE_ENV === "production"
