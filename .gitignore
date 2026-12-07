@@ -5,6 +5,8 @@ dist/public
 *.local
 .env
 .env.*
+!.env.example
+data/
 .DS_Store
 .vite
 *.log
