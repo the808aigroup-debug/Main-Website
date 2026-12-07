@@ -7,17 +7,18 @@ describe("snapshot brand", () => {
     const brand = getBrand({});
     expect(brand.name).toBe("Salty Trades Media");
     expect(brand.legalName).toBe("Salty Trades Media");
-    expect(brand.color).toBe("#0B0B0B");
-    expect(brand.accent).toBe("#FFD400");
-    expect(brand.salt).toBe("#F5F3EE");
-    expect(brand.heroHeadline).toBe("Come in loud.");
+    expect(brand.color).toBe("#1A2C30");
+    expect(brand.accent).toBe("#3F5C49");
+    expect(brand.salt).toBe("#F4EFE6");
+    expect(brand.heroHeadline).toBe("Made to be found, and to last.");
+    expect(brand.heroAccent).toBe("");
+    expect(brand.phone).toBe("(808) 201-6575");
     expect(brand.offers.map((offer) => offer.slug)).toEqual(["websites", "voice", "chatgpt-profile"]);
     expect(brand.offers.map((offer) => offer.index)).toEqual(["01", "02", "03"]);
     expect(brand.heroBody).not.toMatch(/holiday email/i);
     expect(brand.marquee.join(" ")).not.toMatch(/holiday/i);
     expect(brand.voiceWidget).toBe(false);
     expect(brand.bookingUrl).toBe("");
-    expect(brand.phone).toBe("");
   });
 
   it("lets env override the name and colors without forking the page", () => {
@@ -32,7 +33,7 @@ describe("snapshot brand", () => {
     expect(brand.color).toBe("#111111");
     expect(brand.accent).toBe("#FFE14A");
     expect(brand.heroHeadline).toBe("Hold the line.");
-    expect(brand.heroAccent).toBe("Leave a mark.");
+    expect(brand.heroAccent).toBe("");
   });
 
   it("publishes the brand, the region list, and a consent line with the agency name", () => {

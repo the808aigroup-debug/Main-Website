@@ -13,10 +13,7 @@ export default function OfferPage() {
   return (
     <SiteFrame title={offer.name}>
       <section className="stm-offer-hero">
-        <div className="stm-honey" aria-hidden="true" />
-        <p className="stm-index-ghost" aria-hidden="true">
-          {offer.index}
-        </p>
+        <div className="stm-grain" aria-hidden="true" />
         <div className="stm-wrap">
           <p className="stm-kicker">
             <i />
@@ -25,11 +22,11 @@ export default function OfferPage() {
           <h1>{offer.headline}</h1>
           <p className="stm-lede">{offer.lede}</p>
           <div className="stm-actions">
-            <button type="button" className="stm-cta stm-cta-yellow" data-ai-visibility-open>
+            <button type="button" className="stm-cta stm-cta-fill" data-ai-visibility-open>
               See your AI Visibility Report
             </button>
             <Link href="/" className="stm-cta stm-cta-ghost">
-              All three trades
+              Back to the work
             </Link>
           </div>
         </div>
@@ -37,7 +34,7 @@ export default function OfferPage() {
       <section className="stm-section">
         <div className="stm-wrap stm-spec">
           <div className="stm-rise">
-            <h2>On the ticket.</h2>
+            <h2>What is included.</h2>
             <ul>
               {offer.points.map((point) => (
                 <li key={point}>{point}</li>
@@ -47,7 +44,7 @@ export default function OfferPage() {
           <aside className="stm-aside stm-rise">
             <p className="stm-kicker">
               <i />
-              Shop note
+              A note
             </p>
             <h2 style={{ fontSize: "48px" }}>{offer.name}</h2>
             <p>{offer.aside}</p>
@@ -62,7 +59,7 @@ export default function OfferPage() {
             The free check is Google or ChatGPT, your pick. The report stays on a link. This page does not send it.
           </p>
           <div className="stm-actions">
-            <button type="button" className="stm-cta stm-cta-black" data-ai-visibility-open>
+            <button type="button" className="stm-cta stm-cta-fill" data-ai-visibility-open>
               See your AI Visibility Report
             </button>
           </div>

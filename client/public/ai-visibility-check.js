@@ -9,10 +9,10 @@
     privacyUrl: "/privacy-policy",
     smsTermsUrl: "/sms-terms",
     consentText: "I agree to receive text messages from Salty Trades Media at the mobile number above, including updates about my request, appointment reminders, and occasional offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time or HELP for help. Consent is not a condition of any purchase. Checking this box does not send a text from this website.",
-    accent: "#FFD400",
-    ink: "#0B0B0B",
-    color: "#0B0B0B",
-    salt: "#F5F3EE",
+    accent: "#3F5C49",
+    ink: "#1C2421",
+    color: "#1A2C30",
+    salt: "#F4EFE6",
     agencyName: "Salty Trades Media",
   };
   var variant = "";
@@ -97,12 +97,12 @@
     bar.appendChild(button);
     var fixed = window.getComputedStyle(header).position === "fixed";
     if (!fixed) {
-      bar.style.cssText = "background:var(--aiv-color,#0B0B0B);padding:12px 16px;";
+      bar.style.cssText = "background:var(--aiv-color,#1A2C30);padding:12px 16px;";
       header.insertAdjacentElement("afterend", bar);
       return;
     }
     var top = Math.round(header.getBoundingClientRect().bottom);
-    bar.style.cssText = "position:fixed;left:0;right:0;z-index:1001;background:var(--aiv-color,#0B0B0B);padding:8px 16px;box-sizing:border-box;top:" + top + "px;";
+    bar.style.cssText = "position:fixed;left:0;right:0;z-index:1001;background:var(--aiv-color,#1A2C30);padding:8px 16px;box-sizing:border-box;top:" + top + "px;";
     document.body.appendChild(bar);
   }
 
@@ -120,31 +120,30 @@
     if (document.getElementById("aiv-styles")) return;
     var style = el("style", { id: "aiv-styles" });
     style.textContent = [
-      ".aiv-cta{font-family:\"Schibsted Grotesk\",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--aiv-accent,#FFD400);color:var(--aiv-ink,#0B0B0B);border:0;padding:12px 14px;cursor:pointer;max-width:100%;white-space:normal;text-align:center !important;line-height:1.3;font-size:13px;display:inline-flex;align-items:center;justify-content:center}",
+      ".aiv-cta{font-family:\"Source Sans 3\",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--aiv-accent,#3F5C49);color:#F7F3EB;border:0;padding:12px 14px;cursor:pointer;max-width:100%;white-space:normal;text-align:center !important;line-height:1.3;font-size:13px;display:inline-flex;align-items:center;justify-content:center}",
       ".aiv-cta:hover{filter:brightness(.96)}",
-      ".aiv-cta:focus-visible{outline:3px solid var(--aiv-salt,#F5F3EE);outline-offset:3px}",
-      ".aiv-root{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto;background:rgba(11,11,11,.78)}",
+      ".aiv-cta:focus-visible{outline:3px solid var(--aiv-salt,#F4EFE6);outline-offset:3px}",
+      ".aiv-root{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto;background:rgba(26,44,48,.72)}",
       "html.aiv-lock #v808-root{display:none !important}",
-      ".aiv-dialog{width:min(560px,100%);max-width:100%;margin:auto;background:var(--aiv-salt,#F5F3EE);color:var(--aiv-ink,#0B0B0B);padding:22px 18px 18px;box-shadow:0 24px 70px rgba(0,0,0,.45);max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;font-family:\"Schibsted Grotesk\",Inter,system-ui,sans-serif}",
-      ".aiv-dialog::before{content:\"\";display:block;height:12px;margin:-22px -18px 16px;background:repeating-linear-gradient(-45deg,var(--aiv-color,#0B0B0B) 0 10px,var(--aiv-accent,#FFD400) 10px 20px)}",
+      ".aiv-dialog{width:min(560px,100%);max-width:100%;margin:auto;background:var(--aiv-salt,#F4EFE6);color:var(--aiv-ink,#1C2421);padding:22px 18px 18px;box-shadow:0 24px 70px rgba(26,44,48,.28);max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;font-family:\"Source Sans 3\",Inter,system-ui,sans-serif;border-top:4px solid var(--aiv-accent,#3F5C49)}",
       ".aiv-dialog *{box-sizing:border-box;max-width:100%}",
-      ".aiv-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 6px}",
-      ".aiv-dialog h2{font-family:\"Bebas Neue\",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(34px,7vw,52px);line-height:.92;margin:0 0 8px}",
+      ".aiv-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 6px;color:var(--aiv-accent,#3F5C49)}",
+      ".aiv-dialog h2{font-family:\"Fraunces\",Georgia,serif;font-weight:560;text-transform:none;letter-spacing:-.02em;font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 8px}",
       ".aiv-dialog p{margin:0 0 12px;line-height:1.5}",
       ".aiv-choice{display:flex;flex-direction:column;gap:10px}",
-      ".aiv-choice button,.aiv-submit{width:100%;text-align:left;background:var(--aiv-color,#0B0B0B);color:var(--aiv-salt,#F5F3EE);border:0;border-left:4px solid var(--aiv-accent,#FFD400);padding:14px;font:inherit;font-weight:700;cursor:pointer}",
-      ".aiv-choice button:hover,.aiv-choice button:focus-visible{background:var(--aiv-accent,#FFD400);color:var(--aiv-ink,#0B0B0B)}",
+      ".aiv-choice button,.aiv-submit{width:100%;text-align:left;background:var(--aiv-color,#1A2C30);color:#F7F3EB;border:0;border-left:4px solid var(--aiv-accent,#3F5C49);padding:14px;font:inherit;font-weight:700;cursor:pointer}",
+      ".aiv-choice button:hover,.aiv-choice button:focus-visible{background:var(--aiv-accent,#3F5C49);color:#F7F3EB}",
       ".aiv-choice button small{display:block;font-weight:400;opacity:.85;margin-top:4px}",
-      ".aiv-submit{text-align:center;text-transform:uppercase;letter-spacing:.06em;background:var(--aiv-accent,#FFD400);color:var(--aiv-ink,#0B0B0B);border-left:0}",
-      ".aiv-submit:focus-visible,.aiv-choice button:focus-visible,.aiv-x:focus-visible,.aiv-back:focus-visible{outline:3px solid var(--aiv-color,#0B0B0B);outline-offset:2px}",
+      ".aiv-submit{text-align:center;text-transform:uppercase;letter-spacing:.06em;background:var(--aiv-accent,#3F5C49);color:#F7F3EB;border-left:0}",
+      ".aiv-submit:focus-visible,.aiv-choice button:focus-visible,.aiv-x:focus-visible,.aiv-back:focus-visible{outline:3px solid var(--aiv-color,#1A2C30);outline-offset:2px}",
       ".aiv-field{display:block;margin:0 0 12px}",
       ".aiv-field span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}",
-      ".aiv-field input,.aiv-field select{width:100%;font:inherit;padding:12px;border:2px solid var(--aiv-ink,#0B0B0B);background:#fff;color:var(--aiv-ink,#0B0B0B)}",
-      ".aiv-field input:focus-visible,.aiv-field select:focus-visible{outline:3px solid var(--aiv-accent,#FFD400);outline-offset:1px}",
+      ".aiv-field input,.aiv-field select{width:100%;font:inherit;padding:12px;border:1px solid #C9C1B4;background:#fff;color:var(--aiv-ink,#1C2421)}",
+      ".aiv-field input:focus-visible,.aiv-field select:focus-visible{outline:3px solid var(--aiv-accent,#3F5C49);outline-offset:1px}",
       ".aiv-consent{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #DDD8CE;padding:12px;margin:0 0 14px}",
-      ".aiv-consent input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--aiv-ink,#0B0B0B)}",
+      ".aiv-consent input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--aiv-ink,#1C2421)}",
       ".aiv-consent label{font-size:14px;line-height:1.45}",
-      ".aiv-back,.aiv-x{background:transparent;border:0;color:var(--aiv-ink,#0B0B0B);font:inherit;cursor:pointer;padding:0}",
+      ".aiv-back,.aiv-x{background:transparent;border:0;color:var(--aiv-ink,#1C2421);font:inherit;cursor:pointer;padding:0}",
       ".aiv-x{float:right;font-size:28px;line-height:1}",
       ".aiv-error{background:#F3E4E1;color:#3A1212;padding:10px;margin:0 0 12px}",
       ".aiv-hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
@@ -407,10 +406,10 @@
 
   function applyTheme() {
     var rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--aiv-accent", config.accent || "#FFD400");
-    rootStyle.setProperty("--aiv-ink", config.ink || "#0B0B0B");
-    rootStyle.setProperty("--aiv-color", config.color || "#0B0B0B");
-    rootStyle.setProperty("--aiv-salt", config.salt || "#F5F3EE");
+    rootStyle.setProperty("--aiv-accent", config.accent || "#3F5C49");
+    rootStyle.setProperty("--aiv-ink", config.ink || "#1C2421");
+    rootStyle.setProperty("--aiv-color", config.color || "#1A2C30");
+    rootStyle.setProperty("--aiv-salt", config.salt || "#F4EFE6");
   }
 
   function boot() {

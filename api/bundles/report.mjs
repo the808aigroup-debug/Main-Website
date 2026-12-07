@@ -60,20 +60,20 @@ var SNAPSHOT_DEFAULTS = {
   wordmark: "Salty Trades",
   wordmarkSub: "Media",
   logoUrl: "",
-  color: "#0B0B0B",
-  accent: "#FFD400",
-  ink: "#0B0B0B",
-  salt: "#F5F3EE",
-  signal: "#9BB0B0",
+  color: "#1A2C30",
+  accent: "#3F5C49",
+  ink: "#1C2421",
+  salt: "#F4EFE6",
+  signal: "#C4785A",
   bookingUrl: "",
   siteUrl: "",
   email: "hello@saltytrades.example",
-  phone: "",
-  tagline: "Sharp work for businesses that are done whispering.",
+  phone: "(808) 201-6575",
+  tagline: "Three trades, done with care.",
   heroKicker: "Salty Trades Media",
-  heroHeadline: "Come in loud.",
-  heroAccent: "Leave a mark.",
-  heroBody: "A black-and-yellow shop for three trades: custom websites, an AI voice receptionist, and a ChatGPT business profile you can actually claim. The free check puts the public Google listing next to one ChatGPT reply. No ranking promises. No borrowed trophies.",
+  heroHeadline: "Made to be found, and to last.",
+  heroAccent: "",
+  heroBody: "Custom websites, an AI voice receptionist, and a ChatGPT business profile you can claim. The free check puts the public Google listing next to one dated reply. No ranking promises.",
   footerNote: "Demo rebrand of a snapshot site for a fictional agency. No client logos, no invented results, and no live phone line on this page.",
   marquee: [
     "Custom websites",
@@ -193,7 +193,7 @@ function brandFromEnv(env) {
     bookingUrl: pick(env, "BOOKING_URL", "NEXT_PUBLIC_BOOKING_URL"),
     siteUrl: pick(env, "AGENCY_URL", "NEXT_PUBLIC_AGENCY_URL", "APP_BASE_URL"),
     email: pick(env, "AGENCY_EMAIL") || base.email,
-    phone: pick(env, "AGENCY_PHONE"),
+    phone: pick(env, "AGENCY_PHONE") || base.phone,
     tagline: pick(env, "TAGLINE") || base.tagline,
     heroKicker: pick(env, "HERO_KICKER") || base.heroKicker,
     heroHeadline: pick(env, "HERO_HEADLINE") || base.heroHeadline,
@@ -1182,10 +1182,10 @@ function sampleChatGpt(env) {
 function renderReportHtml(report, env = process.env) {
   const brand = getBrand(env);
   const name = brand.name || report.agencyName || "AI Visibility Check";
-  const navy = cssColor(brand.color, "#0B0B0B");
-  const teal = cssColor(brand.accent, "#FFD400");
-  const ink = cssColor(brand.ink, "#0B0B0B");
-  const salt = cssColor(brand.salt, "#F5F3EE");
+  const navy = cssColor(brand.color, "#1A2C30");
+  const teal = cssColor(brand.accent, "#3F5C49");
+  const ink = cssColor(brand.ink, "#1C2421");
+  const salt = cssColor(brand.salt, "#F4EFE6");
   const title = report.variant === "B" ? `What ChatGPT says about ${report.business.name}` : `How Google sees ${report.business.name}`;
   const jsonLd = reportJsonLd(report, title);
   const body = report.variant === "B" ? renderChatGpt(report) : renderGoogle(report);
@@ -1198,31 +1198,30 @@ function renderReportHtml(report, env = process.env) {
 <meta name="description" content="${esc(metaDescription(report))}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>
   :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --salt:${salt}; --cream:${salt}; --line:#DDD8CE; --muted:#3A3834; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; overflow-x: clip; background: var(--salt); color: var(--ink); font-family: "Schibsted Grotesk", Inter, system-ui, sans-serif; }
+  html, body { margin: 0; overflow-x: clip; background: var(--salt); color: var(--ink); font-family: "Source Sans 3", Inter, system-ui, sans-serif; }
   a { color: inherit; }
-  .tape { height: 12px; background: repeating-linear-gradient(-45deg, var(--navy) 0 10px, var(--teal) 10px 20px); }
   header.bar { background: var(--navy); color: var(--salt); }
   header.bar .in, main { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
   header.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; flex-wrap: wrap; }
   header.bar button { max-width: 100%; white-space: normal; line-height: 1.2; }
-  .brand { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--salt); font-size: 28px; }
-  h1, h2 { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: .92; margin: 0; }
+  .brand { font-family: "Fraunces", Georgia, serif; letter-spacing: -.02em; text-decoration: none; color: var(--salt); font-size: 26px; }
+  h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 560; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
   h1 { font-size: clamp(40px, 8vw, 76px); }
   h2 { font-size: clamp(26px, 4vw, 40px); margin: 28px 0 8px; }
   .hero { background: var(--navy); color: var(--salt); padding: 28px 0 40px; position: relative; }
   .hero p { color: #E7E2D8; max-width: 640px; }
   .banner { background: var(--salt); color: var(--ink); border-top: 4px solid var(--teal); border-bottom: 4px solid var(--navy); padding: 12px 16px; }
-  .score { display: inline-block; font-family: "Bebas Neue", Impact, sans-serif; font-size: 84px; line-height: .85; background: var(--teal); color: var(--ink); padding: 8px 14px 2px; }
+  .score { display: inline-block; font-family: "Fraunces", Georgia, serif; font-size: 72px; line-height: .9; background: #E7EFE6; color: var(--ink); padding: 8px 14px 2px; border-top: 4px solid var(--teal); }
   .grid { display: grid; gap: 12px; }
   .facts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .card, .fact { background: #fff; border: 1px solid var(--line); padding: 14px; overflow-wrap: anywhere; }
   .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .hero .eyebrow { color: var(--teal); }
+  .hero .eyebrow { color: #D5E3D8; }
   .pass { color: #14532D; } .fail { color: #7F1D1D; }
   .heat { display: grid; gap: 4px; width: min(100%, 320px); margin: 12px auto; }
   .cell { aspect-ratio: 1; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink); }
@@ -1234,10 +1233,9 @@ function renderReportHtml(report, env = process.env) {
 </style>
 </head>
 <body>
-<div class="tape" aria-hidden="true"></div>
 <header class="bar"><div class="in">
   <a class="brand" href="/">${esc(name)}</a>
-  <button type="button" data-ai-visibility-open style="background:var(--teal);color:var(--ink);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;font-family:inherit;">See your AI Visibility Report</button>
+  <button type="button" data-ai-visibility-open style="background:var(--teal);color:#F7F3EB;border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;font-family:inherit;">See your AI Visibility Report</button>
 </div></header>
 <section class="hero"><div class="in" style="width:min(960px, calc(100% - 32px));margin:0 auto;">
   <p class="eyebrow">${report.variant === "B" ? "ChatGPT report" : "Google listing report"} \xB7 ${esc(report.mode === "sample" ? "Sample" : "Live")}</p>
@@ -1313,7 +1311,7 @@ function checkCard(item) {
 function keywordBlock(item, size) {
   const competitors = item.competitors.map((competitor) => `<li><strong>${esc(competitor.name)}</strong> \u2014 ${competitor.rating == null ? "no rating" : `${competitor.rating.toFixed(1)} stars`}</li>`).join("");
   const cells = item.grid.map((point) => {
-    const tone = point.displayRank === "20+" || point.displayRank === "\u2014" ? "#E7E2D8" : "#FFD400";
+    const tone = point.displayRank === "20+" || point.displayRank === "\u2014" ? "#E7E2D8" : "#D5E3D8";
     return `<div class="cell" style="background:${tone}">${esc(point.displayRank)}</div>`;
   }).join("");
   return `
