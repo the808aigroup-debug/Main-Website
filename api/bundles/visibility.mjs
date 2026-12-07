@@ -333,12 +333,11 @@ var SNAPSHOT_DEFAULTS = {
   heroKicker: "Salty Trades Media",
   heroHeadline: "Come in loud.",
   heroAccent: "Leave a mark.",
-  heroBody: "A black-and-yellow shop for four trades: custom websites, an AI voice receptionist, holiday email with a pulse, and a ChatGPT business profile you can actually claim. The free check puts the public Google listing next to one ChatGPT reply. No ranking promises. No borrowed trophies.",
+  heroBody: "A black-and-yellow shop for three trades: custom websites, an AI voice receptionist, and a ChatGPT business profile you can actually claim. The free check puts the public Google listing next to one ChatGPT reply. No ranking promises. No borrowed trophies.",
   footerNote: "Demo rebrand of a snapshot site for a fictional agency. No client logos, no invented results, and no live phone line on this page.",
   marquee: [
     "Custom websites",
     "AI voice receptionist",
-    "Holiday email",
     "ChatGPT business profile",
     "Google vs ChatGPT"
   ],
@@ -374,23 +373,8 @@ var SNAPSHOT_DEFAULTS = {
       aside: "The offer is the build. There is nothing to dial on this demo."
     },
     {
-      slug: "holiday-email",
-      index: "03",
-      name: "Holiday email campaigns",
-      nav: "Holiday email",
-      summary: "Seasonal mail in the brand\u2019s voice. A sequence, not one blast with tinsel on it.",
-      headline: "Holiday mail with bite.",
-      lede: "Holiday email campaigns written like the shop talks. A short run for the season: the announcement, the reminder, the last call. No fake open rate and no borrowed list on this page.",
-      points: [
-        "Copy in the brand voice, for the holiday the business actually runs.",
-        "A sequence with a job for each send, not a single newsletter wearing a costume.",
-        "This demo does not upload a list or send a message."
-      ],
-      aside: "Seasonal, specific, and unwilling to sound like a template."
-    },
-    {
       slug: "chatgpt-profile",
-      index: "04",
+      index: "03",
       name: "Claim your ChatGPT business profile",
       nav: "ChatGPT profile",
       summary: "See the Google listing next to one dated ChatGPT reply. Then claim the profile.",

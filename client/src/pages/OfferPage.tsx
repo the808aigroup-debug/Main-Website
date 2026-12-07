@@ -29,7 +29,7 @@ export default function OfferPage() {
               See your AI Visibility Report
             </button>
             <Link href="/" className="stm-cta stm-cta-ghost">
-              All four trades
+              All three trades
             </Link>
           </div>
         </div>

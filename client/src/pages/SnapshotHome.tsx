@@ -28,14 +28,14 @@ export default function SnapshotHome() {
                 See your AI Visibility Report
               </button>
               <a className="stm-cta stm-cta-ghost" href="#offers">
-                Four trades
+                Three trades
               </a>
             </div>
           </div>
           <aside className="stm-ticket" aria-label="Work order">
             <header>
               <span>Work order</span>
-              <span>STM-04</span>
+              <span>STM-03</span>
             </header>
             <ol>
               {brand.offers.map((offer) => (
@@ -72,8 +72,8 @@ export default function SnapshotHome() {
       <section className="stm-section" id="offers">
         <div className="stm-wrap">
           <div className="stm-section-head stm-rise">
-            <h2>Four trades. No filler.</h2>
-            <p className="stm-note">The same four offers, wearing this shop’s colors. Nothing else is hiding in the menu.</p>
+            <h2>Three trades. No filler.</h2>
+            <p className="stm-note">The same three offers, wearing this shop’s colors. Nothing else is hiding in the menu.</p>
           </div>
           <div className="stm-offers">
             {brand.offers.map((offer) => (

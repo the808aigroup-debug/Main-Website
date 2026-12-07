@@ -11,7 +11,10 @@ describe("snapshot brand", () => {
     expect(brand.accent).toBe("#FFD400");
     expect(brand.salt).toBe("#F5F3EE");
     expect(brand.heroHeadline).toBe("Come in loud.");
-    expect(brand.offers.map((offer) => offer.slug)).toEqual(["websites", "voice", "holiday-email", "chatgpt-profile"]);
+    expect(brand.offers.map((offer) => offer.slug)).toEqual(["websites", "voice", "chatgpt-profile"]);
+    expect(brand.offers.map((offer) => offer.index)).toEqual(["01", "02", "03"]);
+    expect(brand.heroBody).not.toMatch(/holiday email/i);
+    expect(brand.marquee.join(" ")).not.toMatch(/holiday/i);
     expect(brand.voiceWidget).toBe(false);
     expect(brand.bookingUrl).toBe("");
     expect(brand.phone).toBe("");
