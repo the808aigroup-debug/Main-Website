@@ -4,13 +4,16 @@
 
   var LABEL = "See your AI Visibility Report";
   var config = {
-    areaLabel: "Island",
-    areas: ["Oahu", "Maui", "Hawaii Island", "Kauai", "Molokai", "Lanai"],
+    areaLabel: "Region",
+    areas: ["Coast", "Harbor", "Inland", "Metro", "Not sure yet"],
     privacyUrl: "/privacy-policy",
     smsTermsUrl: "/sms-terms",
-    consentText: "I agree to receive text messages about my request at the mobile number above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. Checking this box does not send a text from this website.",
-    accent: "#16B3A6",
-    ink: "#0A1F2D",
+    consentText: "I agree to receive text messages from Salty Trades Media at the mobile number above, including updates about my request, appointment reminders, and occasional offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time or HELP for help. Consent is not a condition of any purchase. Checking this box does not send a text from this website.",
+    accent: "#FFD400",
+    ink: "#0B0B0B",
+    color: "#0B0B0B",
+    salt: "#F5F3EE",
+    agencyName: "Salty Trades Media",
   };
   var variant = "";
   var lastFocus = null;
@@ -94,12 +97,12 @@
     bar.appendChild(button);
     var fixed = window.getComputedStyle(header).position === "fixed";
     if (!fixed) {
-      bar.style.cssText = "background:#0A1F2D;padding:12px 16px;";
+      bar.style.cssText = "background:var(--aiv-color,#0B0B0B);padding:12px 16px;";
       header.insertAdjacentElement("afterend", bar);
       return;
     }
     var top = Math.round(header.getBoundingClientRect().bottom);
-    bar.style.cssText = "position:fixed;left:0;right:0;z-index:1001;background:#0A1F2D;padding:8px 16px;box-sizing:border-box;top:" + top + "px;";
+    bar.style.cssText = "position:fixed;left:0;right:0;z-index:1001;background:var(--aiv-color,#0B0B0B);padding:8px 16px;box-sizing:border-box;top:" + top + "px;";
     document.body.appendChild(bar);
   }
 
@@ -117,28 +120,36 @@
     if (document.getElementById("aiv-styles")) return;
     var style = el("style", { id: "aiv-styles" });
     style.textContent = [
-      ".aiv-cta{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#16B3A6;color:#0A1F2D;border:0;padding:12px 14px;cursor:pointer;max-width:100%;white-space:normal;text-align:center !important;line-height:1.3;font-size:13px;display:inline-flex;align-items:center;justify-content:center}",
-      ".aiv-root{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto;background:rgba(10,31,45,.72)}",
+      ".aiv-cta{font-family:\"Schibsted Grotesk\",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--aiv-accent,#FFD400);color:var(--aiv-ink,#0B0B0B);border:0;padding:12px 14px;cursor:pointer;max-width:100%;white-space:normal;text-align:center !important;line-height:1.3;font-size:13px;display:inline-flex;align-items:center;justify-content:center}",
+      ".aiv-cta:hover{filter:brightness(.96)}",
+      ".aiv-cta:focus-visible{outline:3px solid var(--aiv-salt,#F5F3EE);outline-offset:3px}",
+      ".aiv-root{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto;background:rgba(11,11,11,.78)}",
       "html.aiv-lock #v808-root{display:none !important}",
-      ".aiv-dialog{width:min(520px,100%);max-width:100%;margin:auto;background:#fff;color:#0A1F2D;padding:22px 18px 18px;box-shadow:0 16px 50px rgba(0,0,0,.28);max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden}",
+      ".aiv-dialog{width:min(560px,100%);max-width:100%;margin:auto;background:var(--aiv-salt,#F5F3EE);color:var(--aiv-ink,#0B0B0B);padding:22px 18px 18px;box-shadow:0 24px 70px rgba(0,0,0,.45);max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;font-family:\"Schibsted Grotesk\",Inter,system-ui,sans-serif}",
+      ".aiv-dialog::before{content:\"\";display:block;height:12px;margin:-22px -18px 16px;background:repeating-linear-gradient(-45deg,var(--aiv-color,#0B0B0B) 0 10px,var(--aiv-accent,#FFD400) 10px 20px)}",
       ".aiv-dialog *{box-sizing:border-box;max-width:100%}",
-      ".aiv-dialog h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 8px}",
+      ".aiv-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 6px}",
+      ".aiv-dialog h2{font-family:\"Bebas Neue\",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(34px,7vw,52px);line-height:.92;margin:0 0 8px}",
       ".aiv-dialog p{margin:0 0 12px;line-height:1.5}",
       ".aiv-choice{display:flex;flex-direction:column;gap:10px}",
-      ".aiv-choice button,.aiv-submit{width:100%;text-align:left;background:#0A1F2D;color:#fff;border:0;padding:14px;font:inherit;font-weight:700;cursor:pointer}",
-      ".aiv-choice button small{display:block;font-weight:400;opacity:.8;margin-top:4px}",
-      ".aiv-submit{text-align:center;text-transform:uppercase;letter-spacing:.06em;background:#16B3A6;color:#0A1F2D}",
+      ".aiv-choice button,.aiv-submit{width:100%;text-align:left;background:var(--aiv-color,#0B0B0B);color:var(--aiv-salt,#F5F3EE);border:0;border-left:4px solid var(--aiv-accent,#FFD400);padding:14px;font:inherit;font-weight:700;cursor:pointer}",
+      ".aiv-choice button:hover,.aiv-choice button:focus-visible{background:var(--aiv-accent,#FFD400);color:var(--aiv-ink,#0B0B0B)}",
+      ".aiv-choice button small{display:block;font-weight:400;opacity:.85;margin-top:4px}",
+      ".aiv-submit{text-align:center;text-transform:uppercase;letter-spacing:.06em;background:var(--aiv-accent,#FFD400);color:var(--aiv-ink,#0B0B0B);border-left:0}",
+      ".aiv-submit:focus-visible,.aiv-choice button:focus-visible,.aiv-x:focus-visible,.aiv-back:focus-visible{outline:3px solid var(--aiv-color,#0B0B0B);outline-offset:2px}",
       ".aiv-field{display:block;margin:0 0 12px}",
       ".aiv-field span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}",
-      ".aiv-field input,.aiv-field select{width:100%;font:inherit;padding:12px;border:2px solid #0A1F2D;background:#fff;color:#0A1F2D}",
-      ".aiv-consent{display:flex;gap:10px;align-items:flex-start;background:#F4F8F9;padding:12px;margin:0 0 14px}",
-      ".aiv-consent input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}",
+      ".aiv-field input,.aiv-field select{width:100%;font:inherit;padding:12px;border:2px solid var(--aiv-ink,#0B0B0B);background:#fff;color:var(--aiv-ink,#0B0B0B)}",
+      ".aiv-field input:focus-visible,.aiv-field select:focus-visible{outline:3px solid var(--aiv-accent,#FFD400);outline-offset:1px}",
+      ".aiv-consent{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #DDD8CE;padding:12px;margin:0 0 14px}",
+      ".aiv-consent input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--aiv-ink,#0B0B0B)}",
       ".aiv-consent label{font-size:14px;line-height:1.45}",
-      ".aiv-back,.aiv-x{background:transparent;border:0;color:#0A1F2D;font:inherit;cursor:pointer;padding:0}",
+      ".aiv-back,.aiv-x{background:transparent;border:0;color:var(--aiv-ink,#0B0B0B);font:inherit;cursor:pointer;padding:0}",
       ".aiv-x{float:right;font-size:28px;line-height:1}",
-      ".aiv-error{background:#F8EEEE;padding:10px;margin:0 0 12px}",
+      ".aiv-error{background:#F3E4E1;color:#3A1212;padding:10px;margin:0 0 12px}",
       ".aiv-hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
       "html.aiv-lock,html.aiv-lock body{overflow:hidden;max-width:100%}",
+      "@media (prefers-reduced-motion: reduce){.aiv-choice button,.aiv-submit,.aiv-cta{transition:none}}",
     ].join("");
     document.head.appendChild(style);
   }
@@ -179,6 +190,8 @@
     var close = el("button", { type: "button", class: "aiv-x", "aria-label": "Close" });
     close.textContent = "×";
     close.addEventListener("click", closeModal);
+    var kicker = el("p", { class: "aiv-kicker", "data-aiv-kicker": "1" });
+    kicker.textContent = config.agencyName || "AI Visibility Check";
     var title = el("h2", { id: "aiv-title" });
     title.textContent = "See your AI Visibility Report";
     var choose = el("div", { "data-aiv-step": "choose" });
@@ -218,6 +231,7 @@
     formStep.appendChild(picked);
     formStep.appendChild(form);
     dialog.appendChild(close);
+    dialog.appendChild(kicker);
     dialog.appendChild(title);
     dialog.appendChild(choose);
     dialog.appendChild(formStep);
@@ -391,7 +405,16 @@
     return node ? String(node.value || "").trim() : "";
   }
 
+  function applyTheme() {
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--aiv-accent", config.accent || "#FFD400");
+    rootStyle.setProperty("--aiv-ink", config.ink || "#0B0B0B");
+    rootStyle.setProperty("--aiv-color", config.color || "#0B0B0B");
+    rootStyle.setProperty("--aiv-salt", config.salt || "#F5F3EE");
+  }
+
   function boot() {
+    applyTheme();
     inject();
     var observer = new MutationObserver(function () { inject(); });
     observer.observe(document.documentElement, { childList: true, subtree: true });
@@ -404,6 +427,14 @@
         if (json.consentText) config.consentText = json.consentText;
         if (json.privacyUrl) config.privacyUrl = json.privacyUrl;
         if (json.smsTermsUrl) config.smsTermsUrl = json.smsTermsUrl;
+        if (json.accent) config.accent = json.accent;
+        if (json.ink) config.ink = json.ink;
+        if (json.color) config.color = json.color;
+        if (json.salt) config.salt = json.salt;
+        if (json.agencyName) config.agencyName = json.agencyName;
+        applyTheme();
+        var kickerNode = document.querySelector("[data-aiv-kicker]");
+        if (kickerNode) kickerNode.textContent = config.agencyName;
         if (root) {
           fillAreas();
           fillConsent();

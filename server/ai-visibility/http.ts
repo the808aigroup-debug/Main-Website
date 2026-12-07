@@ -22,25 +22,18 @@ function loadLocalEnv() {
     }
   }
 }
-import { areaLabel, getBrand, isDemoMode, serviceAreas } from "./config";
+import { isDemoMode } from "./config";
+import { publicBrand } from "../../shared/snapshot-brand";
 import { smsConsentText } from "./sms-consent";
 import { getStore } from "./store";
 import { handleVisibilityCheck } from "./visibility-check";
 import { loadReport, renderReportHtml } from "./render-report";
 
 export function publicConfig(env: NodeJS.ProcessEnv = process.env) {
-  const brand = getBrand(env);
+  const config = publicBrand(env, { demo: isDemoMode(env), consentText: smsConsentText(env) });
   return {
-    agencyName: brand.name,
-    accent: brand.accent,
-    ink: brand.ink,
-    color: brand.color,
-    areaLabel: areaLabel(env),
-    areas: serviceAreas(env),
-    privacyUrl: env.PRIVACY_URL?.trim() || "/privacy-policy",
-    smsTermsUrl: env.SMS_TERMS_URL?.trim() || "/sms-terms",
-    consentText: smsConsentText(env),
-    demo: isDemoMode(env),
+    ...config,
+    agencyName: config.name,
   };
 }
 

@@ -339,11 +339,11 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
             <a href="/ai-receptionist">Services</a>
             <a href="/#process">Process</a>
             <a href="/ai-receptionist-challenge" class="active">Challenge</a>
-            <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
+            <a href="#booking">Contact</a>
           </div>
           <div class="nav-buttons">
             <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11.5px; padding:10px 22px;">Claim Your ChatGPT Business Profile</a>
-            <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-outline-gold">Book a Call</a>
+            <a href="#booking" class="btn-outline-gold">Book a Call</a>
           </div>
           <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
             <span></span><span></span><span></span>
@@ -619,7 +619,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
             <button type="submit" class="btn-gold" style="width: 100%; font-size: 13px; padding: 16px 32px;">Reserve My Free Spot →</button>
           </form>
           <div class="optin-divider"><hr><span>Or Book Directly</span><hr></div>
-          <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">Book a Call</a>
+          <a href="#booking" class="btn-outline-gold" style="width: 100%; text-align: center; display: block; padding: 16px 32px;">Book a Call</a>
         </div>
       </div>
     </section>
@@ -705,9 +705,9 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
         <p class="final-cta-body">Every day you wait is another day of missed calls, lost leads, and revenue going to a competitor who picks up the phone. Join the free 5-Day AI Receptionist Challenge and build your 24/7 AI phone agent this week.</p>
         <div class="final-cta-buttons">
           <a href="#register" class="btn-gold">Claim Your Free Spot →</a>
-          <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-outline">Book a Call</a>
+          <a href="#booking" class="btn-outline">Book a Call</a>
         </div>
-        <p class="final-cta-phone">Questions? Call us directly: <a href="tel:+18084906238">+1 (808) 490-6238</a></p>
+        <p class="final-cta-phone">Questions? Call us directly: <a href="#phone">(000) 555-0199</a></p>
       </div>
     </section>
 
@@ -723,7 +723,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
             <p>Helping 1,000 Hawaii business owners implement AI in a way that actually makes sense for their business. Based in Maui, serving all of Hawaii.</p>
             <div class="footer-brand-buttons">
               <a href="/free-ai-answer-snapshot" class="btn-gold" style="font-size:11px; padding:11px 24px;">Claim Your ChatGPT Business Profile</a>
-              <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-outline-gold">Book a Call</a>
+              <a href="#booking" class="btn-outline-gold">Book a Call</a>
             </div>
           </div>
           <div>
@@ -742,10 +742,10 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
           <div>
             <div class="footer-col-title">Contact</div>
             <div class="footer-contact-item"><span class="icon">&#128205;</span><span>Maui, Hawaii</span></div>
-            <div class="footer-contact-item"><span class="icon">&#128222;</span><a href="tel:+18084906238">+1 (808) 490-6238</a></div>
+            <div class="footer-contact-item"><span class="icon">&#128222;</span><a href="#phone">(000) 555-0199</a></div>
             <div style="margin-top: 24px;">
               <div class="footer-col-title">AI Demo</div>
-              <div class="footer-contact-item"><span class="icon">&#129302;</span><a href="tel:+18084906238">+1 (808) 490-6238</a></div>
+              <div class="footer-contact-item"><span class="icon">&#129302;</span><a href="#phone">(000) 555-0199</a></div>
               <p style="font-size: 12px; color: var(--white-50); margin-top: 4px;">Call to hear our AI Receptionist live</p>
             </div>
           </div>
@@ -776,7 +776,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
         if (form) {
           form.addEventListener('submit', function(e) {
             e.preventDefault();
-            window.location.href = "https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW";
+            window.location.href = "#booking";
           });
         }
       })();

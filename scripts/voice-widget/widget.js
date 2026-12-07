@@ -5,14 +5,15 @@
  * The SDK is loaded only when the visitor presses "Start talking".
  */
 (function () {
+  if (window.VOICE_WIDGET_ENABLED !== true) return;
   if (window.__808VoiceWidget) return;
   window.__808VoiceWidget = true;
 
   var script = document.currentScript || document.querySelector('script[data-808-voice]');
   var AGENT_ID = (script && script.getAttribute('data-agent-id')) || window.VOICE_AGENT_ID || '';
-  var BOOKING = window.BOOKING_URL || 'https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW';
-  var PHONE = '+18084906238';
-  var PHONE_LABEL = '(808) 490-6238';
+  var BOOKING = window.BOOKING_URL || '#booking';
+  var PHONE = '';
+  var PHONE_LABEL = 'Phone not connected';
 
   var css = `
   #v808-root{--navy:#0A1F2D;--ocean:#123455;--aqua:#16B3A6;--aqua2:#7FE3D8;font-family:Inter,'Helvetica Neue',Arial,sans-serif;}

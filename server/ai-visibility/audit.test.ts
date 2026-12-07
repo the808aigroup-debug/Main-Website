@@ -258,6 +258,27 @@ describe("GoHighLevel and email stay off", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
     expect(JSON.stringify(spy.mock.calls)).toContain("offer-ai-visibility");
     spy.mockRestore();
+    const blocked = vi.fn(async () => new Response("nope", { status: 500 }));
+    const held = await pushAiVisibilityContact({
+      lead: { firstName: "Jacob", email: "dareinvestor808@gmail.com", phone: "", businessName: "808 Test Co", smsConsent: false },
+      reportUrl: "https://example.com/report/abc",
+      score: 73,
+      variant: "A",
+      env: env({ GHL_API_TOKEN: "token-not-logged", GHL_LOCATION_ID: "loc_from_env", GHL_DRY_RUN: "true" }),
+      fetchImpl: blocked as unknown as typeof fetch,
+    });
+    expect(held.status).toBe("dry-run");
+    expect(blocked).not.toHaveBeenCalled();
+    const alsoHeld = await pushAiVisibilityContact({
+      lead: { firstName: "Jacob", email: "dareinvestor808@gmail.com", phone: "", businessName: "808 Test Co", smsConsent: false },
+      reportUrl: "https://example.com/report/abc",
+      score: 73,
+      variant: "A",
+      env: env({ GHL_API_TOKEN: "token-not-logged", GHL_LOCATION_ID: "loc_from_env" }),
+      fetchImpl: blocked as unknown as typeof fetch,
+    });
+    expect(alsoHeld.status).toBe("dry-run");
+    expect(blocked).not.toHaveBeenCalled();
     const liveFetch = vi.fn(async (url: string) => {
       if (String(url).endsWith("/contacts/upsert")) {
         return new Response(JSON.stringify({ contact: { id: "contact_existing" } }), { status: 200 });
@@ -270,6 +291,7 @@ describe("GoHighLevel and email stay off", () => {
       score: 73,
       variant: "B",
       env: env({
+        GHL_LIVE_UPSERT: "true",
         GHL_API_TOKEN: "token-not-logged",
         GHL_LOCATION_ID: "loc_from_env",
         GHL_FIELD_REPORT_URL: "cf_report_url",
@@ -306,7 +328,7 @@ describe("GoHighLevel and email stay off", () => {
       score: 40,
       variant: "A",
       island: "Maui",
-      env: env({ GHL_API_TOKEN: "token-not-logged", GHL_LOCATION_ID: "loc_from_env" }),
+      env: env({ GHL_LIVE_UPSERT: "true", GHL_API_TOKEN: "token-not-logged", GHL_LOCATION_ID: "loc_from_env" }),
       fetchImpl: fetchImpl as unknown as typeof fetch,
     });
     expect(sent.status).toBe("created");

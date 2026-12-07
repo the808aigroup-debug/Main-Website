@@ -77,10 +77,21 @@ export function ghlToken(env: NodeJS.ProcessEnv): string {
 }
 
 /**
- * Upsert the contact when a token and GHL_LOCATION_ID are both set.
+ * Live upsert is off unless GHL_LIVE_UPSERT=true.
+ * GHL_DRY_RUN=true always wins. This demo branch does not call GoHighLevel
+ * just because a token happens to be in the environment.
+ * This never sends email or text.
+ */
+export function ghlUpsertEnabled(env: NodeJS.ProcessEnv): boolean {
+  if (env.GHL_DRY_RUN === "true" || env.GHL_DRY_RUN === "1") return false;
+  if (env.GHL_LIVE_UPSERT !== "true") return false;
+  return Boolean(ghlToken(env) && env.GHL_LOCATION_ID?.trim());
+}
+
+/**
+ * Upsert the contact only when ghlUpsertEnabled is true.
  * Tags are added with POST /contacts/{id}/tags so existing tags stay.
- * If the token or location is missing, log the payload and do not call the network.
- * This never sends email or text. GoHighLevel workflows do that.
+ * Otherwise log the payload and do not call the network.
  */
 export async function pushAiVisibilityContact(args: {
   lead: AiVisibilityContact;
@@ -104,9 +115,12 @@ export async function pushAiVisibilityContact(args: {
     variant: args.variant,
     variantFieldKey: args.env.GHL_FIELD_VARIANT?.trim(),
   });
-  if (!token || !locationId) {
+  if (!ghlUpsertEnabled(args.env)) {
     console.info("[ghl] dry-run", JSON.stringify({ upsert: payload, tags }));
-    return { status: "dry-run", detail: "GHL_API_TOKEN or GHL_LOCATION_ID is not set, so the contact was not sent." };
+    const detail = token && locationId
+      ? "GHL live upsert is off on this demo. Set GHL_LIVE_UPSERT=true to send, and do not set GHL_DRY_RUN."
+      : "GHL_API_TOKEN or GHL_LOCATION_ID is not set, so the contact was not sent.";
+    return { status: "dry-run", detail };
   }
   const fetchImpl = args.fetchImpl ?? fetch;
   try {
@@ -144,7 +158,7 @@ function contactNote(args: {
     "AI Visibility Check",
     `Variant: ${args.variant}`,
     `Business: ${args.lead.businessName}`,
-    args.island ? `Island: ${args.island}` : "",
+    args.island ? `Area: ${args.island}` : "",
     `Score: ${args.score}`,
     `Report: ${args.reportUrl}`,
     `Texting consent: ${args.lead.smsConsent ? "YES, box checked by the person" : "NO, box not checked"}`,

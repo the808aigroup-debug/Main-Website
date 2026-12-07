@@ -1,13 +1,7 @@
 // Free AI Answer Snapshot form handler.
-// Creates or updates a contact in the 808 AI GoHighLevel account, tags it, and saves a note.
-// The GoHighLevel token lives only in the Vercel env var GHL_PRIVATE_TOKEN (never in client code).
+// This demo logs the payload and does not call GoHighLevel.
 
-const GHL_BASE = "https://services.leadconnectorhq.com";
-const GHL_VERSION = "2021-07-28";
-const DEFAULT_LOCATION_ID = "fuWhnQxnkjsbQF5Sx2Ip"; // The 808 AI Group sub-account (not Sayles Team)
-const LEAD_TAG = "808-snapshot-lead";
-const CONSENT_TAG = "sms-consent";
-const SOURCE = "the808aigroup.com/free-ai-answer-snapshot";
+const SOURCE = "snapshot-demo/free-ai-answer-snapshot";
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, max) : "");
 
@@ -16,27 +10,6 @@ function toE164(raw) {
   if (digits.length === 10) return "+1" + digits;
   if (digits.length === 11 && digits.startsWith("1")) return "+" + digits;
   return null;
-}
-
-async function ghl(path, token, body) {
-  const res = await fetch(GHL_BASE + path, {
-    method: "POST",
-    headers: {
-      Authorization: "Bearer " + token,
-      Version: GHL_VERSION,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(body),
-  });
-  let data = null;
-  try { data = await res.json(); } catch (_) {}
-  if (!res.ok) {
-    const err = new Error("GHL " + path.replace(/[0-9a-zA-Z]{20}/g, ":id") + " failed with " + res.status);
-    err.status = res.status;
-    throw err;
-  }
-  return data;
 }
 
 export default async function handler(req, res) {
@@ -82,47 +55,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: "missing_consent_text" });
   }
 
-  const token = process.env.GHL_PRIVATE_TOKEN;
-  const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION_ID;
-  if (!token) {
-    console.error("GHL_PRIVATE_TOKEN is not set");
-    return res.status(503).json({ ok: false, error: "not_configured", message: "This form isn't switched on yet. Please call 808-269-0990." });
-  }
-
-  const now = new Date().toISOString();
-  const ip = clean(String(req.headers["x-forwarded-for"] || "").split(",")[0], 60);
-
-  try {
-    // 1. Create or update the contact (no tags here: the upsert would overwrite existing tags).
-    const contactBody = { locationId, firstName, companyName: businessName, email, source: SOURCE };
-    if (phone) contactBody.phone = phone;
-    const up = await ghl("/contacts/upsert", token, contactBody);
-    const contactId = up && up.contact && up.contact.id;
-    if (!contactId) throw new Error("GHL upsert returned no contact id");
-
-    // 2. Add tags (adds to whatever the contact already has).
-    const tags = [LEAD_TAG];
-    if (consent) tags.push(CONSENT_TAG);
-    await ghl("/contacts/" + contactId + "/tags", token, { tags });
-
-    // 3. Save a note: every submission, plus the consent record when the box was checked.
-    const lines = [
-      "Free AI Answer Snapshot form submitted " + now + " (UTC)",
-      "Page: " + (pageUrl || SOURCE),
-      "Texting consent: " + (consent ? "YES, box checked by the person" : "NO, box not checked"),
-    ];
-    if (consent) {
-      lines.push("Consent timestamp (UTC): " + now);
-      lines.push("Consent text shown: " + consentText);
-      if (ip) lines.push("IP address: " + ip);
-    }
-    await ghl("/contacts/" + contactId + "/notes", token, { body: lines.join("\n") });
-
-    return res.status(200).json({ ok: true });
-  } catch (e) {
-    console.error(String(e && e.message));
-    return res.status(502).json({ ok: false, error: "upstream", message: "Something went wrong on our end. Please call 808-269-0990 or try again in a minute." });
-  }
+  // This demo never calls GoHighLevel, even when a token is present in the environment.
+  console.info("[snapshot-lead] dry-run", JSON.stringify({
+    source: SOURCE,
+    firstName,
+    businessName,
+    email,
+    phone: phone ? "present" : "",
+    consent,
+    pageUrl,
+  }));
+  return res.status(200).json({ ok: true, dryRun: true });
 }
 
 function safeParse(s) { try { return JSON.parse(s); } catch (_) { return {}; } }

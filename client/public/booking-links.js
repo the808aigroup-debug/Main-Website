@@ -12,6 +12,7 @@
       a.rel = "noopener";
     }
   }
+  window.applyBookingLinks = apply;
   apply();
   document.addEventListener("DOMContentLoaded", apply);
   window.addEventListener("load", apply);

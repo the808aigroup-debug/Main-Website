@@ -112,7 +112,7 @@ const articles: Record<string, ArticleContent> = {
       <div class="article-cta">
         <h3>Want to See How AI Can Impact Your Hawaii Business?</h3>
         <p>Book a free, no-obligation strategy call with the 808 AI Group. We'll analyze your specific business, identify the highest-ROI AI opportunities, and give you a clear implementation roadmap — whether you work with us or not.</p>
-        <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" class="btn-gold">Book a Call</a>
+        <a href="#booking" rel="noopener noreferrer" class="btn-gold">Book a Call</a>
       </div>
     `,
   },
@@ -196,7 +196,7 @@ const articles: Record<string, ArticleContent> = {
       <div class="article-cta">
         <h3>See an AI Receptionist in Action</h3>
         <p>Book a free demo and we'll show you exactly how an AI receptionist would handle calls for your specific Hawaii business — using your services, your pricing, and your booking system.</p>
-        <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" class="btn-gold">Book Your Free Demo</a>
+        <a href="#booking" rel="noopener noreferrer" class="btn-gold">Book Your Free Demo</a>
       </div>
     `,
   },
@@ -275,7 +275,7 @@ const articles: Record<string, ArticleContent> = {
       <div class="article-cta">
         <h3>Get Your Free GEO Audit</h3>
         <p>We'll analyze how your Hawaii business currently appears across ChatGPT, Perplexity, Claude, and Google AI Overviews — and give you a specific action plan to increase your AI citations.</p>
-        <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" class="btn-gold">Book Your Free GEO Audit</a>
+        <a href="#booking" rel="noopener noreferrer" class="btn-gold">Book Your Free GEO Audit</a>
       </div>
     `,
   },
@@ -357,7 +357,7 @@ const articles: Record<string, ArticleContent> = {
       <div class="article-cta">
         <h3>Not Sure Where to Start? Let's Figure It Out Together.</h3>
         <p>Book a free strategy call and we'll analyze your specific Hawaii business, identify the highest-ROI AI opportunity, and give you a clear implementation plan — whether you work with us or not.</p>
-        <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" class="btn-gold">Book a Call</a>
+        <a href="#booking" rel="noopener noreferrer" class="btn-gold">Book a Call</a>
       </div>
     `,
   },
@@ -456,7 +456,7 @@ export default function BlogArticle() {
         </Link>
         <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
           <Link href="/blog" style={{ color: "#16B3A6", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>← Blog</Link>
-          <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" style={{
+          <a href="#booking" rel="noopener noreferrer" style={{
             background: "#16B3A6",
             color: "#0A1F2D",
             padding: "0.45rem 1rem",

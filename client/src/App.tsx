@@ -5,9 +5,10 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import OfferPage from "./pages/OfferPage";
 import GeoPage from "./components/GeoPage";
-import VoiceBotWidget from "./components/VoiceBotWidget";
 import StructuredData from "./components/StructuredData";
+import { BrandProvider } from "./brand/BrandProvider";
 import { geoPageMap } from "./geo-pages";
 import Blog from "./pages/Blog";
 import BlogArticle from "./pages/BlogArticle";
@@ -22,6 +23,7 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/offers/:slug"} component={OfferPage} />
       <Route path={"/ai-receptionist"}>{() => <GeoRoute route="/ai-receptionist" />}</Route>
       <Route path={"/ai-automation"}>{() => <GeoRoute route="/ai-automation" />}</Route>
       <Route path={"/geo-ai-ranking"}>{() => <GeoRoute route="/geo-ai-ranking" />}</Route>
@@ -50,12 +52,13 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-          <StructuredData />
-          <VoiceBotWidget />
-        </TooltipProvider>
+        <BrandProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+            <StructuredData />
+          </TooltipProvider>
+        </BrandProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

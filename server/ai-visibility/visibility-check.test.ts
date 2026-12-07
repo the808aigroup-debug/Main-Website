@@ -36,7 +36,7 @@ const form = {
   email: "ada@example.com",
   phone: "8085550100",
   businessName: "Test Cafe",
-  island: "Maui",
+  island: "Coast",
   smsConsent: false,
   companyWebsite: "",
 };

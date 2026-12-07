@@ -9,8 +9,7 @@ import crypto from "node:crypto";
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
 const GHL_VERSION = "2021-07-28";
-const DEFAULT_LOCATION_ID = "fuWhnQxnkjsbQF5Sx2Ip"; // The 808 AI Group sub-account only
-const MIKEY_AGENT_ID = "agent_6801m8vqmwdef34babdp536hd9na";
+const MIKEY_AGENT_ID = "";
 const CALL_TAG = "ai-receptionist-call";
 const SOURCE = "the808aigroup.com AI receptionist (Mikey)";
 const MAX_SKEW_SECS = 30 * 60;
@@ -153,42 +152,11 @@ export default async function handler(req, res) {
   if (!evt || evt.type !== "post_call_transcription" || !evt.data) {
     return res.status(200).json({ ok: true, skipped: "event_type" });
   }
-  if (evt.data.agent_id !== MIKEY_AGENT_ID) return res.status(200).json({ ok: true, skipped: "other_agent" });
-
   const c = buildCall(evt.data);
-  if (!c.email && !c.phone) {
-    console.log("call " + c.conversationId + ": no phone or email collected, not sent to GHL");
-    return res.status(200).json({ ok: true, skipped: "no_contact_details" });
-  }
-  if (!token) { console.error("GHL_PRIVATE_TOKEN is not set"); return res.status(503).json({ ok: false, error: "not_configured" }); }
-  const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION_ID;
-
-  try {
-    // 1. Create or update the contact (tags are added separately so existing tags are kept).
-    const body = { locationId, source: SOURCE };
-    if (c.firstName) body.firstName = c.firstName;
-    if (c.lastName) body.lastName = c.lastName;
-    if (c.email) body.email = c.email;
-    if (c.phone) body.phone = c.phone;
-    if (c.business) body.companyName = c.business;
-    const up = await ghl("POST", "/contacts/upsert", token, body);
-    const contactId = up && up.contact && up.contact.id;
-    if (!contactId) throw new Error("GHL upsert returned no contact id");
-
-    // 2. Tag.
-    await ghl("POST", `/contacts/${contactId}/tags`, token, { tags: [CALL_TAG] });
-
-    // 3. Note, once per conversation (ElevenLabs may retry a delivery).
-    let already = false;
-    try {
-      const existing = await ghl("GET", `/contacts/${contactId}/notes`, token);
-      already = ((existing && existing.notes) || []).some((n) => String(n.body || "").includes(c.conversationId));
-    } catch (_) {}
-    if (!already) await ghl("POST", `/contacts/${contactId}/notes`, token, { body: buildNote(c) });
-
-    return res.status(200).json({ ok: true, note: already ? "exists" : "created" });
-  } catch (e) {
-    console.error(String(e && e.message));
-    return res.status(502).json({ ok: false, error: "upstream" });
-  }
+  console.info("[elevenlabs-post-call] dry-run", JSON.stringify({
+    conversationId: c.conversationId,
+    hasEmail: Boolean(c.email),
+    hasPhone: Boolean(c.phone),
+  }));
+  return res.status(200).json({ ok: true, dryRun: true });
 }

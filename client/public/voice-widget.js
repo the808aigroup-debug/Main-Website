@@ -1,4 +1,4 @@
-(function(){if(window.__808VoiceWidget)return;window.__808VoiceWidget=!0;var s=document.currentScript||document.querySelector("script[data-808-voice]"),p=s&&s.getAttribute("data-agent-id")||window.VOICE_AGENT_ID||"",f=window.BOOKING_URL||"https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW",b="+18084906238",h="(808) 490-6238",m=`
+(function(){if(window.VOICE_WIDGET_ENABLED!==!0)return;if(window.__808VoiceWidget)return;window.__808VoiceWidget=!0;var s=document.currentScript||document.querySelector("script[data-808-voice]"),p=s&&s.getAttribute("data-agent-id")||window.VOICE_AGENT_ID||"",f=window.BOOKING_URL||"#booking",b="",h="Phone not connected",m=`
   #v808-root{--navy:#0A1F2D;--ocean:#123455;--aqua:#16B3A6;--aqua2:#7FE3D8;font-family:Inter,'Helvetica Neue',Arial,sans-serif;}
   #v808-root *{box-sizing:border-box;}
   #v808-btn{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:2147483000;

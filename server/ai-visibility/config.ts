@@ -1,4 +1,5 @@
 import { getBrand, type Brand } from "./brand";
+import { areaLabelFromEnv, areasFromEnv } from "../../shared/snapshot-brand";
 
 export { getBrand };
 export type { Brand };
@@ -35,13 +36,11 @@ export function auditSettings(env: NodeJS.ProcessEnv = process.env): AuditSettin
 }
 
 export function serviceAreas(env: NodeJS.ProcessEnv = process.env): string[] {
-  const raw = env.SERVICE_AREAS?.trim();
-  if (!raw) return ["Oahu", "Maui", "Hawaii Island", "Kauai", "Molokai", "Lanai"];
-  return raw.split(",").map((item) => item.trim()).filter(Boolean).slice(0, 40);
+  return areasFromEnv(env);
 }
 
 export function areaLabel(env: NodeJS.ProcessEnv = process.env): string {
-  return env.AREA_LABEL?.trim() || "Island";
+  return areaLabelFromEnv(env);
 }
 
 export function getPublicConfig(env: NodeJS.ProcessEnv = process.env): PublicConfig {

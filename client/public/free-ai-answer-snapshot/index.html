@@ -120,16 +120,16 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok&&j.ok,j:j};});})
       .then(function(x){
         if(x.ok){ f.reset(); say('Thanks! We got your info and will be in touch within one business day.'); }
-        else { btn.disabled=false; say((x.j&&x.j.message)||'Something went wrong. Please call 808-269-0990.'); }
+        else { btn.disabled=false; say((x.j&&x.j.message)||'Something went wrong. Please call 000-555-0199.'); }
       })
-      .catch(function(){ btn.disabled=false; say('Something went wrong. Please call 808-269-0990.'); });
+      .catch(function(){ btn.disabled=false; say('Something went wrong. Please call 000-555-0199.'); });
   });
 })();
 </script>
 </main>
 <footer><div class="in">
 <a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/sms-terms">SMS Terms</a><a href="/free-ai-answer-snapshot">Free AI Answer Snapshot</a>
-<p>THE 808 AI GROUP LLC, doing business as The 808 AI Group<br>530 Kailana Street, Wailuku, HI 96793<br>808-269-0990 &middot; <a style="margin:0" href="mailto:the808aigroup@gmail.com">the808aigroup@gmail.com</a></p>
+<p>THE 808 AI GROUP LLC, doing business as The 808 AI Group<br>530 Kailana Street, Wailuku, HI 96793<br>000-555-0199 &middot; <a style="margin:0" href="mailto:the808aigroup@gmail.com">the808aigroup@gmail.com</a></p>
 </div></footer>
 <script src="/ai-visibility-check.js" defer></script>
 </body>

@@ -43,9 +43,10 @@ function sampleChatGpt(env: NodeJS.ProcessEnv): AuditReport {
 export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = process.env): string {
   const brand = getBrand(env);
   const name = brand.name || report.agencyName || "AI Visibility Check";
-  const navy = cssColor(brand.color, "#0A1F2D");
-  const teal = cssColor(brand.accent, "#16B3A6");
-  const ink = cssColor(brand.ink, "#0A1F2D");
+  const navy = cssColor(brand.color, "#0B0B0B");
+  const teal = cssColor(brand.accent, "#FFD400");
+  const ink = cssColor(brand.ink, "#0B0B0B");
+  const salt = cssColor(brand.salt, "#F5F3EE");
   const title = report.variant === "B" ? `What ChatGPT says about ${report.business.name}` : `How Google sees ${report.business.name}`;
   const jsonLd = reportJsonLd(report, title);
   const body = report.variant === "B" ? renderChatGpt(report) : renderGoogle(report);
@@ -58,43 +59,49 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
 <meta name="description" content="${esc(metaDescription(report))}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>
-  :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --cream:#F7F5F0; --line:#D5E2E8; --muted:#3E5260; }
+  :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --salt:${salt}; --cream:${salt}; --line:#DDD8CE; --muted:#3A3834; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; overflow-x: hidden; background: var(--cream); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  html, body { margin: 0; overflow-x: clip; background: var(--salt); color: var(--ink); font-family: "Schibsted Grotesk", Inter, system-ui, sans-serif; }
   a { color: inherit; }
-  header.bar { background: var(--navy); color: #fff; }
+  .tape { height: 12px; background: repeating-linear-gradient(-45deg, var(--navy) 0 10px, var(--teal) 10px 20px); }
+  header.bar { background: var(--navy); color: var(--salt); }
   header.bar .in, main { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
   header.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; flex-wrap: wrap; }
-  .brand { font-family: Anton, Impact, sans-serif; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: #fff; font-size: 22px; }
-  h1, h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; margin: 0; }
-  h1 { font-size: clamp(32px, 6vw, 58px); }
-  h2 { font-size: clamp(24px, 4vw, 36px); margin: 28px 0 8px; }
-  .hero { background: var(--navy); color: #fff; padding: 28px 0 36px; }
-  .hero p { color: #E7EEF2; max-width: 640px; }
-  .banner { background: #fff; border-top: 4px solid var(--teal); border-bottom: 4px solid var(--teal); padding: 12px 16px; }
-  .score { font-family: Anton, Impact, sans-serif; font-size: 72px; line-height: 1; }
+  header.bar button { max-width: 100%; white-space: normal; line-height: 1.2; }
+  .brand { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--salt); font-size: 28px; }
+  h1, h2 { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: .92; margin: 0; }
+  h1 { font-size: clamp(40px, 8vw, 76px); }
+  h2 { font-size: clamp(26px, 4vw, 40px); margin: 28px 0 8px; }
+  .hero { background: var(--navy); color: var(--salt); padding: 28px 0 40px; position: relative; }
+  .hero p { color: #E7E2D8; max-width: 640px; }
+  .banner { background: var(--salt); color: var(--ink); border-top: 4px solid var(--teal); border-bottom: 4px solid var(--navy); padding: 12px 16px; }
+  .score { display: inline-block; font-family: "Bebas Neue", Impact, sans-serif; font-size: 84px; line-height: .85; background: var(--teal); color: var(--ink); padding: 8px 14px 2px; }
   .grid { display: grid; gap: 12px; }
   .facts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .card, .fact { background: #fff; border: 1px solid var(--line); padding: 14px; overflow-wrap: anywhere; }
-  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .pass { color: #0A5C68; } .fail { color: #8C3A3A; }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .hero .eyebrow { color: var(--teal); }
+  .pass { color: #14532D; } .fail { color: #7F1D1D; }
   .heat { display: grid; gap: 4px; width: min(100%, 320px); margin: 12px auto; }
-  .cell { aspect-ratio: 1; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--navy); }
+  .cell { aspect-ratio: 1; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink); }
   ol { padding-left: 18px; }
-  footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 640px) { header.bar .in, main { width: min(960px, calc(100% - 24px)); } .score { font-size: 56px; } }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  @media (max-width: 640px) { header.bar .in, main { width: min(960px, calc(100% - 24px)); } .score { font-size: 64px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
+<div class="tape" aria-hidden="true"></div>
 <header class="bar"><div class="in">
   <a class="brand" href="/">${esc(name)}</a>
-  <button type="button" class="btn-gold" data-ai-visibility-open style="background:var(--teal);color:var(--navy);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;">See your AI Visibility Report</button>
+  <button type="button" data-ai-visibility-open style="background:var(--teal);color:var(--ink);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;font-family:inherit;">See your AI Visibility Report</button>
 </div></header>
 <section class="hero"><div class="in" style="width:min(960px, calc(100% - 32px));margin:0 auto;">
-  <p class="eyebrow" style="color:var(--teal)">${report.variant === "B" ? "ChatGPT report" : "Google listing report"} · ${esc(report.mode === "sample" ? "Sample" : "Live")}</p>
+  <p class="eyebrow">${report.variant === "B" ? "ChatGPT report" : "Google listing report"} · ${esc(report.mode === "sample" ? "Sample" : "Live")}</p>
   <h1>${esc(report.business.name)}</h1>
   <p>${esc(report.business.formattedAddress || report.business.town || "")}</p>
 </div></section>
@@ -177,7 +184,7 @@ function keywordBlock(item: KeywordReport, size: number): string {
   const competitors = item.competitors.map((competitor) => `<li><strong>${esc(competitor.name)}</strong> — ${competitor.rating == null ? "no rating" : `${competitor.rating.toFixed(1)} stars`}</li>`).join("");
   const cells = item.grid
     .map((point) => {
-      const tone = point.displayRank === "20+" || point.displayRank === "—" ? "#F8EEEE" : "#E7F6F4";
+      const tone = point.displayRank === "20+" || point.displayRank === "—" ? "#E7E2D8" : "#FFD400";
       return `<div class="cell" style="background:${tone}">${esc(point.displayRank)}</div>`;
     })
     .join("");
