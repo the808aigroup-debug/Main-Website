@@ -251,7 +251,7 @@ export default function Blog() {
             letterSpacing: "0.08em",
             textTransform: "uppercase",
           }}>Book a Free Strategy Call</a>
-          <Link href="/ai-receptionist-challenge" style={{
+          <Link href="/chatgpt-business" style={{
             border: "1px solid #16B3A6",
             color: "#16B3A6",
             padding: "0.75rem 2rem",

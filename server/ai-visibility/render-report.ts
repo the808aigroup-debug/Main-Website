@@ -104,6 +104,7 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
   <footer>
     <p>${esc(name)} did not email or text this report. ${esc(report.score.disclaimer)}</p>
     ${brand.bookingUrl ? `<p><a href="${esc(brand.bookingUrl)}">Book a call</a></p>` : ""}
+    <p><a href="/chatgpt-business">Want help fixing what this report shows? Learn about Claim Your ChatGPT Business Profile →</a></p>
   </footer>
 </main>
 <script src="/ai-visibility-check.js" defer></script>

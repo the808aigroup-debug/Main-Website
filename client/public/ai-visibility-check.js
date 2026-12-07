@@ -53,26 +53,20 @@
       return;
     }
     ensureStyles();
-    var links = document.querySelectorAll('a[href="/free-ai-answer-snapshot"]');
-    if (isNarrow()) {
-      document.querySelectorAll(".nav-cta > [data-ai-visibility-cta]").forEach(function (node) { node.remove(); });
-      placeNextToLinks(links);
-      ensureMobileBar();
-      return;
-    }
+    // Keep a single header CTA (Claim / Book). Do not inject into .nav-buttons or a mobile header bar.
     document.querySelectorAll("[data-ai-visibility-bar]").forEach(function (node) { node.remove(); });
+    document.querySelectorAll("header [data-ai-visibility-cta], .site-header [data-ai-visibility-cta], .nav-buttons > [data-ai-visibility-cta], .nav-cta > [data-ai-visibility-cta]").forEach(function (node) {
+      node.remove();
+    });
+    var links = document.querySelectorAll('a[href="/free-ai-answer-snapshot"]');
     placeNextToLinks(links);
-    if (!document.querySelector("header [data-ai-visibility-cta], .site-header [data-ai-visibility-cta], .bar [data-ai-visibility-cta]")) {
-      var headerSlot = document.querySelector("header .nav-buttons, header .nav-cta, header .nav-inner, .site-header .nav-buttons, .site-header .nav-inner");
-      if (headerSlot && !headerSlot.querySelector("[data-ai-visibility-cta]")) headerSlot.appendChild(makeButton());
-    }
     ensureHero();
   }
 
   function placeNextToLinks(links) {
     var placed = 0;
     links.forEach(function (anchor) {
-      if (placed >= 4 || anchor.closest("footer") || anchor.closest(".nav-cta")) return;
+      if (placed >= 4 || anchor.closest("footer") || anchor.closest(".nav-cta") || anchor.closest(".nav-buttons") || anchor.closest("header") || anchor.closest(".site-header")) return;
       var parent = anchor.parentElement;
       if (!parent || parent.querySelector("[data-ai-visibility-cta]")) return;
       var button = makeButton();
@@ -80,27 +74,6 @@
       parent.insertBefore(button, anchor);
       placed += 1;
     });
-  }
-
-  function ensureMobileBar() {
-    if (document.querySelector("[data-ai-visibility-bar]")) return;
-    if (document.querySelector("header [data-ai-visibility-cta]")) return;
-    var header = document.querySelector("header.site-header, header");
-    if (!header) return;
-    var bar = document.createElement("div");
-    bar.setAttribute("data-ai-visibility-bar", "1");
-    var button = makeButton();
-    button.style.width = "100%";
-    bar.appendChild(button);
-    var fixed = window.getComputedStyle(header).position === "fixed";
-    if (!fixed) {
-      bar.style.cssText = "background:#0A1F2D;padding:12px 16px;";
-      header.insertAdjacentElement("afterend", bar);
-      return;
-    }
-    var top = Math.round(header.getBoundingClientRect().bottom);
-    bar.style.cssText = "position:fixed;left:0;right:0;z-index:1001;background:#0A1F2D;padding:8px 16px;box-sizing:border-box;top:" + top + "px;";
-    document.body.appendChild(bar);
   }
 
   function ensureHero() {
