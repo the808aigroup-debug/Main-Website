@@ -13,62 +13,49 @@ export default function OfferPage() {
   return (
     <SiteFrame title={offer.name}>
       <section className="stm-offer-hero">
-        <div className="stm-grain" aria-hidden="true" />
         <div className="stm-wrap">
-          <p className="stm-kicker">
-            <i />
-            {brand.name} · Trade {offer.index}
-          </p>
+          <p className="eyebrow">{brand.name} · Trade {offer.index}</p>
           <h1>{offer.headline}</h1>
-          <p className="stm-lede">{offer.lede}</p>
-          <div className="stm-actions">
-            <button type="button" className="stm-cta stm-cta-fill" data-ai-visibility-open>
+          <p>{offer.lede}</p>
+          <div className="stm-hero-actions" style={{ justifyContent: "flex-start" }}>
+            <button type="button" className="btn-gold" data-ai-visibility-open>
               See your AI Visibility Report
             </button>
-            <Link href="/" className="stm-cta stm-cta-ghost">
+            <Link href="/" className="btn-ghost-white">
               Back to the work
             </Link>
           </div>
         </div>
       </section>
-      <section className="stm-section">
-        <div className="stm-wrap stm-spec">
-          <div className="stm-rise">
-            <h2>What is included.</h2>
+      <section className="stm-page">
+        <div className="stm-wrap stm-split">
+          <div>
+            <h2>What is included</h2>
             <ul>
               {offer.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
           </div>
-          <aside className="stm-aside stm-rise">
-            <p className="stm-kicker">
-              <i />
-              A note
-            </p>
-            <h2 style={{ fontSize: "48px" }}>{offer.name}</h2>
+          <aside className="stm-note">
+            <p className="eyebrow">A note</p>
+            <h2 style={{ fontSize: "40px", color: "#fff" }}>{offer.name}</h2>
             <p>{offer.aside}</p>
             <p>No client list on this page. No score we did not earn. The work is the offer.</p>
           </aside>
         </div>
       </section>
-      <section className="stm-band">
-        <div className="stm-wrap">
-          <h2>Claim the profile before you guess.</h2>
-          <p>
-            The free check is Google or ChatGPT, your pick. The report stays on a link. This page does not send it.
-          </p>
-          <div className="stm-actions">
-            <button type="button" className="stm-cta stm-cta-fill" data-ai-visibility-open>
-              See your AI Visibility Report
-            </button>
-          </div>
-        </div>
+      <section className="stm-close">
+        <h2>Claim the profile before you guess.</h2>
+        <p>The free check is Google or ChatGPT, your pick. The report stays on a link. This page does not send it.</p>
+        <button type="button" className="btn-gold" data-ai-visibility-open>
+          See your AI Visibility Report
+        </button>
       </section>
-      <section className="stm-section">
+      <section className="stm-page">
         <div className="stm-wrap">
-          <h2 className="stm-rise">The other trades.</h2>
-          <div className="stm-more stm-rise">
+          <h2>The other trades</h2>
+          <div className="stm-more">
             {others.map((item) => (
               <Link key={item.slug} href={`/offers/${item.slug}`}>
                 <span>{item.index}</span>

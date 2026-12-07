@@ -7,10 +7,10 @@ describe("snapshot brand", () => {
     const brand = getBrand({});
     expect(brand.name).toBe("Salty Trades Media");
     expect(brand.legalName).toBe("Salty Trades Media");
-    expect(brand.color).toBe("#1A2C30");
-    expect(brand.accent).toBe("#3F5C49");
-    expect(brand.salt).toBe("#F4EFE6");
-    expect(brand.heroHeadline).toBe("Made to be found, and to last.");
+    expect(brand.color).toBe("#0A1F2D");
+    expect(brand.accent).toBe("#F2C230");
+    expect(brand.salt).toBe("#F7F3E6");
+    expect(brand.heroHeadline).toBe("The work that gets you found");
     expect(brand.heroAccent).toBe("");
     expect(brand.phone).toBe("(808) 201-6575");
     expect(brand.offers.map((offer) => offer.slug)).toEqual(["websites", "voice", "chatgpt-profile"]);

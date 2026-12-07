@@ -43,10 +43,10 @@ function sampleChatGpt(env: NodeJS.ProcessEnv): AuditReport {
 export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = process.env): string {
   const brand = getBrand(env);
   const name = brand.name || report.agencyName || "AI Visibility Check";
-  const navy = cssColor(brand.color, "#1A2C30");
-  const teal = cssColor(brand.accent, "#3F5C49");
-  const ink = cssColor(brand.ink, "#1C2421");
-  const salt = cssColor(brand.salt, "#F4EFE6");
+  const navy = cssColor(brand.color, "#0A1F2D");
+  const teal = cssColor(brand.accent, "#F2C230");
+  const ink = cssColor(brand.ink, "#0A1F2D");
+  const salt = cssColor(brand.salt, "#F7F3E6");
   const title = report.variant === "B" ? `What ChatGPT says about ${report.business.name}` : `How Google sees ${report.business.name}`;
   const jsonLd = reportJsonLd(report, title);
   const body = report.variant === "B" ? renderChatGpt(report) : renderGoogle(report);
@@ -59,30 +59,30 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
 <meta name="description" content="${esc(metaDescription(report))}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>
   :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --salt:${salt}; --cream:${salt}; --line:#DDD8CE; --muted:#3A3834; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; overflow-x: clip; background: var(--salt); color: var(--ink); font-family: "Source Sans 3", Inter, system-ui, sans-serif; }
+  html, body { margin: 0; overflow-x: clip; background: var(--salt); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
   a { color: inherit; }
   header.bar { background: var(--navy); color: var(--salt); }
   header.bar .in, main { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
   header.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; flex-wrap: wrap; }
   header.bar button { max-width: 100%; white-space: normal; line-height: 1.2; }
-  .brand { font-family: "Fraunces", Georgia, serif; letter-spacing: -.02em; text-decoration: none; color: var(--salt); font-size: 26px; }
-  h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 560; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+  .brand { font-family: Anton, Impact, sans-serif; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--salt); font-size: 26px; }
+  h1, h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; margin: 0; }
   h1 { font-size: clamp(40px, 8vw, 76px); }
   h2 { font-size: clamp(26px, 4vw, 40px); margin: 28px 0 8px; }
   .hero { background: var(--navy); color: var(--salt); padding: 28px 0 40px; position: relative; }
   .hero p { color: #E7E2D8; max-width: 640px; }
   .banner { background: var(--salt); color: var(--ink); border-top: 4px solid var(--teal); border-bottom: 4px solid var(--navy); padding: 12px 16px; }
-  .score { display: inline-block; font-family: "Fraunces", Georgia, serif; font-size: 72px; line-height: .9; background: #E7EFE6; color: var(--ink); padding: 8px 14px 2px; border-top: 4px solid var(--teal); }
+  .score { display: inline-block; font-family: Anton, Impact, sans-serif; font-size: 72px; line-height: .9; background: var(--teal); color: var(--ink); padding: 8px 14px 2px; }
   .grid { display: grid; gap: 12px; }
   .facts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .card, .fact { background: #fff; border: 1px solid var(--line); padding: 14px; overflow-wrap: anywhere; }
   .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .hero .eyebrow { color: #D5E3D8; }
+  .hero .eyebrow { color: var(--teal); }
   .pass { color: #14532D; } .fail { color: #7F1D1D; }
   .heat { display: grid; gap: 4px; width: min(100%, 320px); margin: 12px auto; }
   .cell { aspect-ratio: 1; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink); }
@@ -96,7 +96,7 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
 <body>
 <header class="bar"><div class="in">
   <a class="brand" href="/">${esc(name)}</a>
-  <button type="button" data-ai-visibility-open style="background:var(--teal);color:#F7F3EB;border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;font-family:inherit;">See your AI Visibility Report</button>
+  <button type="button" data-ai-visibility-open style="background:var(--teal);color:var(--ink);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;font-family:inherit;">See your AI Visibility Report</button>
 </div></header>
 <section class="hero"><div class="in" style="width:min(960px, calc(100% - 32px));margin:0 auto;">
   <p class="eyebrow">${report.variant === "B" ? "ChatGPT report" : "Google listing report"} · ${esc(report.mode === "sample" ? "Sample" : "Live")}</p>
@@ -182,7 +182,7 @@ function keywordBlock(item: KeywordReport, size: number): string {
   const competitors = item.competitors.map((competitor) => `<li><strong>${esc(competitor.name)}</strong> — ${competitor.rating == null ? "no rating" : `${competitor.rating.toFixed(1)} stars`}</li>`).join("");
   const cells = item.grid
     .map((point) => {
-      const tone = point.displayRank === "20+" || point.displayRank === "—" ? "#E7E2D8" : "#D5E3D8";
+      const tone = point.displayRank === "20+" || point.displayRank === "—" ? "#E7E2D8" : "#F2C230";
       return `<div class="cell" style="background:${tone}">${esc(point.displayRank)}</div>`;
     })
     .join("");

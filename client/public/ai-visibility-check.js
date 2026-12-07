@@ -9,10 +9,10 @@
     privacyUrl: "/privacy-policy",
     smsTermsUrl: "/sms-terms",
     consentText: "I agree to receive text messages from Salty Trades Media at the mobile number above, including updates about my request, appointment reminders, and occasional offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time or HELP for help. Consent is not a condition of any purchase. Checking this box does not send a text from this website.",
-    accent: "#3F5C49",
-    ink: "#1C2421",
-    color: "#1A2C30",
-    salt: "#F4EFE6",
+    accent: "#F2C230",
+    ink: "#0A1F2D",
+    color: "#0A1F2D",
+    salt: "#F7F3E6",
     agencyName: "Salty Trades Media",
   };
   var variant = "";
@@ -120,21 +120,21 @@
     if (document.getElementById("aiv-styles")) return;
     var style = el("style", { id: "aiv-styles" });
     style.textContent = [
-      ".aiv-cta{font-family:\"Source Sans 3\",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--aiv-accent,#3F5C49);color:#F7F3EB;border:0;padding:12px 14px;cursor:pointer;max-width:100%;white-space:normal;text-align:center !important;line-height:1.3;font-size:13px;display:inline-flex;align-items:center;justify-content:center}",
+      ".aiv-cta{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--aiv-accent,#F2C230);color:#0A1F2D;border:0;padding:12px 14px;cursor:pointer;max-width:100%;white-space:normal;text-align:center !important;line-height:1.3;font-size:13px;display:inline-flex;align-items:center;justify-content:center}",
       ".aiv-cta:hover{filter:brightness(.96)}",
       ".aiv-cta:focus-visible{outline:3px solid var(--aiv-salt,#F4EFE6);outline-offset:3px}",
       ".aiv-root{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto;background:rgba(26,44,48,.72)}",
       "html.aiv-lock #v808-root{display:none !important}",
-      ".aiv-dialog{width:min(560px,100%);max-width:100%;margin:auto;background:var(--aiv-salt,#F4EFE6);color:var(--aiv-ink,#1C2421);padding:22px 18px 18px;box-shadow:0 24px 70px rgba(26,44,48,.28);max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;font-family:\"Source Sans 3\",Inter,system-ui,sans-serif;border-top:4px solid var(--aiv-accent,#3F5C49)}",
+      ".aiv-dialog{width:min(560px,100%);max-width:100%;margin:auto;background:#fff;color:var(--aiv-ink,#0A1F2D);padding:22px 18px 18px;box-shadow:0 24px 70px rgba(10,31,45,.28);max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;font-family:Inter,system-ui,sans-serif;border-top:4px solid var(--aiv-accent,#F2C230)}",
       ".aiv-dialog *{box-sizing:border-box;max-width:100%}",
       ".aiv-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 6px;color:var(--aiv-accent,#3F5C49)}",
-      ".aiv-dialog h2{font-family:\"Fraunces\",Georgia,serif;font-weight:560;text-transform:none;letter-spacing:-.02em;font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 8px}",
+      ".aiv-dialog h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 8px}",
       ".aiv-dialog p{margin:0 0 12px;line-height:1.5}",
       ".aiv-choice{display:flex;flex-direction:column;gap:10px}",
       ".aiv-choice button,.aiv-submit{width:100%;text-align:left;background:var(--aiv-color,#1A2C30);color:#F7F3EB;border:0;border-left:4px solid var(--aiv-accent,#3F5C49);padding:14px;font:inherit;font-weight:700;cursor:pointer}",
-      ".aiv-choice button:hover,.aiv-choice button:focus-visible{background:var(--aiv-accent,#3F5C49);color:#F7F3EB}",
+      ".aiv-choice button:hover,.aiv-choice button:focus-visible{background:var(--aiv-accent,#F2C230);color:#0A1F2D}",
       ".aiv-choice button small{display:block;font-weight:400;opacity:.85;margin-top:4px}",
-      ".aiv-submit{text-align:center;text-transform:uppercase;letter-spacing:.06em;background:var(--aiv-accent,#3F5C49);color:#F7F3EB;border-left:0}",
+      ".aiv-submit{text-align:center;text-transform:uppercase;letter-spacing:.08em;background:var(--aiv-accent,#F2C230);color:#0A1F2D;border-left:0}",
       ".aiv-submit:focus-visible,.aiv-choice button:focus-visible,.aiv-x:focus-visible,.aiv-back:focus-visible{outline:3px solid var(--aiv-color,#1A2C30);outline-offset:2px}",
       ".aiv-field{display:block;margin:0 0 12px}",
       ".aiv-field span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}",
@@ -406,10 +406,10 @@
 
   function applyTheme() {
     var rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--aiv-accent", config.accent || "#3F5C49");
-    rootStyle.setProperty("--aiv-ink", config.ink || "#1C2421");
-    rootStyle.setProperty("--aiv-color", config.color || "#1A2C30");
-    rootStyle.setProperty("--aiv-salt", config.salt || "#F4EFE6");
+    rootStyle.setProperty("--aiv-accent", config.accent || "#F2C230");
+    rootStyle.setProperty("--aiv-ink", config.ink || "#0A1F2D");
+    rootStyle.setProperty("--aiv-color", config.color || "#0A1F2D");
+    rootStyle.setProperty("--aiv-salt", config.salt || "#F7F3E6");
   }
 
   function boot() {
