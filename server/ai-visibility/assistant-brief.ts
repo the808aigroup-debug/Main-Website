@@ -103,7 +103,10 @@ export async function runAssistantBrief(args: {
 }): Promise<AssistantBrief> {
   const town = args.place.town || "Hawaii";
   const questions = assistantQuestions(args.place.name, town, args.service);
-  if (args.sample) return sampleAssistantBrief(args.place, args.service, args.askedOn);
+  if (args.sample) {
+    console.info("[assistant-brief]", JSON.stringify({ provider: "sample", reason: "example report; OpenAI was not called" }));
+    return sampleAssistantBrief(args.place, args.service, args.askedOn);
+  }
   const provider = selectProvider(args.env, args.fetchImpl ?? fetch, args.openaiOnly === true);
   if (!provider) {
     const brief = sampleAssistantBrief(args.place, args.service, args.askedOn);

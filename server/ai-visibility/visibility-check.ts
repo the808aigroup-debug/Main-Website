@@ -210,7 +210,7 @@ async function finishChatGptReport(args: {
     keywords: [service],
     score,
     keywordReports: [],
-    locationNote: mode === "sample" ? "Google was not called for this ChatGPT report." : null,
+    locationNote: mode === "sample" ? "This example does not include a live Google lookup." : null,
     aiPrompt: `What do you know about ${place.name} in ${place.town || input.island}?`,
     ai: [],
     bookingUrl: args.brandUrl || null,
@@ -254,7 +254,7 @@ async function sampleGoogleReport(args: {
     ...report.business,
     name: args.businessName,
     town: args.island,
-    formattedAddress: `${args.island} · Sample listing. Google was not called.`,
+    formattedAddress: `${args.island} · Example listing`,
   };
   report.score = scorePlace(report.business, args.created, args.agencyName);
   const ai = await runAiChecks({
@@ -267,7 +267,7 @@ async function sampleGoogleReport(args: {
   });
   report.aiPrompt = ai.prompt;
   report.ai = ai.checks;
-  report.locationNote = "Sample mode. These figures illustrate the layout. They are not a live Google lookup.";
+  report.locationNote = "This is an example report. The figures show the layout, not a live Google lookup, and they do not promise a ranking.";
   return report;
 }
 
@@ -338,7 +338,7 @@ function namedPlace(name: string, island: string, now: Date): PublicPlace {
     id: "sample:submitted",
     name,
     town: island,
-    formattedAddress: `${island} · Not a live Google lookup`,
+    formattedAddress: `${island} · Example listing`,
     nationalPhoneNumber: null,
     internationalPhoneNumber: null,
     websiteUri: null,

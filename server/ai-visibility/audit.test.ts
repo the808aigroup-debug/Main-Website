@@ -7,7 +7,7 @@ import { businessNamedIn, buildAiPrompt } from "./ai";
 import { planUsage } from "./budget";
 import { buildGrid, positionOf, summarizeRanks } from "./grid";
 import { compareAnswerToListing, estimateGpt4oMiniUsd, sampleAssistantBrief, servicePhrase } from "./assistant-brief";
-import { buildAiVisibilityPayload, ghlTags, pushAiVisibilityContact, toE164 } from "./integrations";
+import { buildAiVisibilityPayload, DEFAULT_GHL_LOCATION_ID, ghlLocationId, ghlTags, pushAiVisibilityContact, toE164 } from "./integrations";
 import { samplePlace } from "./sample";
 import { COMPETITOR_FIELD_MASK, createPlacesClient, DETAILS_FIELD_MASK, parsePlace, RANK_FIELD_MASK } from "./places";
 import { scorePlace } from "./scoring";
@@ -317,6 +317,24 @@ describe("GoHighLevel and email stay off", () => {
     expect(calls[1].body.tags).toEqual(["offer-ai-visibility", "sms-consent"]);
     expect(calls[2].url).toContain("/notes");
     expect(JSON.stringify(calls)).not.toMatch(/token-not-logged/);
+  });
+
+  it("uses the 808 location when GHL_LOCATION_ID is unset, and the env value when it is set", async () => {
+    expect(ghlLocationId({})).toBe(DEFAULT_GHL_LOCATION_ID);
+    expect(ghlLocationId({ GHL_LOCATION_ID: "loc_reseller" })).toBe("loc_reseller");
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ contact: { id: "contact_default_loc" } }), { status: 200 }));
+    const sent = await pushAiVisibilityContact({
+      lead: { firstName: "Ada", email: "ada@example.com", phone: "", businessName: "Test Cafe", smsConsent: false },
+      reportUrl: "https://example.com/report/report-id1",
+      score: 10,
+      variant: "A",
+      env: env({ GHL_API_TOKEN: "token-not-logged" }),
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+    expect(sent.status).toBe("created");
+    const posted = JSON.parse(String((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(posted.locationId).toBe(DEFAULT_GHL_LOCATION_ID);
+    expect(posted).not.toHaveProperty("tags");
   });
 
   it("keeps email and text sending out of this integration", async () => {

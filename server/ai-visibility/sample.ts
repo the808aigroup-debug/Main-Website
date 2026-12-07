@@ -117,7 +117,7 @@ export function buildSampleReport(args: {
       textSearchEnterprise: 0,
       textSearchIdsOnly: 0,
       estimatedUsdAtListPrice: 0,
-      note: "Sample mode does not call Google. A live audit at this grid size is priced in the README.",
+      note: "Example report. Google was not asked.",
     },
     grid: { size: args.gridSize, radiusMiles: args.radiusMiles, searchRadiusMeters: args.searchRadiusMeters },
   };
@@ -138,7 +138,7 @@ function sampleCompetitors(business: PublicPlace, keywordIndex: number): Competi
   return seeds.map((seed, index) => ({
     id: `sample:competitor-${keywordIndex}-${index}`,
     name: seed.name,
-    address: "Kihei, HI · Sample",
+    address: "Kihei, HI · Example",
     rating: seed.rating,
     reviewCount: seed.reviewCount + keywordIndex * 3,
     latitude: Math.round((lat + seed.dLat) * 1e5) / 1e5,

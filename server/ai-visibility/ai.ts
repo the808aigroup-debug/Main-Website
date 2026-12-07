@@ -122,7 +122,7 @@ export function runAiChecks(args: {
   return Promise.all(
     PROVIDERS.map(async (provider) => {
       const apiKey = args.env[provider.envKey]?.trim();
-      if (!apiKey) return notChecked(provider, "Not checked. No API key is set for this platform.");
+      if (!apiKey) return notChecked(provider, "Not checked.");
       const model = args.env[provider.modelKey]?.trim() || provider.defaultModel;
       try {
         const answer = await provider.ask(prompt, apiKey, model, fetchImpl);
@@ -161,35 +161,35 @@ function sampleAiChecks(): AiCheck[] {
       label: "ChatGPT",
       status: "found",
       sample: true,
-      detail: "Sample illustration. No model was called. A live audit marks Found only when that reply names the business.",
+      detail: "Example only. A real report marks Found only when that reply names the business.",
     },
     {
       provider: "anthropic",
       label: "Claude",
       status: "not_found",
       sample: true,
-      detail: "Sample illustration. No model was called.",
+      detail: "Example only.",
     },
     {
       provider: "gemini",
       label: "Gemini",
       status: "not_checked",
       sample: true,
-      detail: "Sample illustration of the not-checked state. A live audit uses this when no API key is set.",
+      detail: "Example only. This assistant was not asked.",
     },
     {
       provider: "perplexity",
       label: "Perplexity",
       status: "not_found",
       sample: true,
-      detail: "Sample illustration. No model was called.",
+      detail: "Example only.",
     },
     {
       provider: "xai",
       label: "Grok",
       status: "found",
       sample: true,
-      detail: "Sample illustration. No model was called.",
+      detail: "Example only.",
     },
   ];
 }

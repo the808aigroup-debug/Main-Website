@@ -93,9 +93,9 @@ describe("visibility form", () => {
     const html = renderReportHtml(briefReport!, {});
     expect(html).toContain("Answers vary");
     expect(html).toContain("does not promise a ranking");
-    expect(html).toContain("ChatGPT was not called");
+    expect(html).toContain("This is an example report. Your real report shows ChatGPT's actual answer, dated.");
     expect(html).toContain("application/ld+json");
-    expect(html).not.toMatch(/you will rank|guarantee a ranking|will be recommended/i);
+    expect(html).not.toMatch(/OPENAI_API_KEY|API key|ChatGPT was not called|you will rank|guarantee a ranking|will be recommended/i);
     spy.mockRestore();
   });
 });

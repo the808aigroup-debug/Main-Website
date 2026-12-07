@@ -36,7 +36,7 @@ function sampleChatGpt(env: NodeJS.ProcessEnv): AuditReport {
   report.variant = "B";
   report.keywordReports = [];
   report.assistantBrief = sampleAssistantBrief(report.business, "plumber", report.createdAt);
-  report.locationNote = "Sample mode. ChatGPT was not called. The reply below is an illustration.";
+  report.locationNote = "This is an example report. Your real report shows ChatGPT's actual answer, dated.";
   return report;
 }
 
@@ -94,17 +94,16 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
   <button type="button" class="btn-gold" data-ai-visibility-open style="background:var(--teal);color:var(--navy);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;">See your AI Visibility Report</button>
 </div></header>
 <section class="hero"><div class="in" style="width:min(960px, calc(100% - 32px));margin:0 auto;">
-  <p class="eyebrow" style="color:var(--teal)">${report.variant === "B" ? "ChatGPT report" : "Google listing report"} · ${esc(report.mode === "sample" ? "Sample" : "Live")}</p>
+  <p class="eyebrow" style="color:var(--teal)">${report.variant === "B" ? "ChatGPT report" : "Google listing report"}${report.mode === "sample" ? " · Example" : ""}</p>
   <h1>${esc(report.business.name)}</h1>
   <p>${esc(report.business.formattedAddress || report.business.town || "")}</p>
 </div></section>
 <main>
-  ${report.mode === "sample" ? `<p class="banner"><strong>Sample.</strong> ${esc(report.locationNote || "This page is a preview layout. It is not a live lookup, and it does not promise a ranking.")}</p>` : ""}
+  ${report.mode === "sample" ? `<p class="banner">${esc(report.locationNote || "This is an example report. It is not a live lookup, and it does not promise a ranking.")}</p>` : ""}
   ${body}
   <footer>
     <p>${esc(name)} did not email or text this report. ${esc(report.score.disclaimer)}</p>
     ${brand.bookingUrl ? `<p><a href="${esc(brand.bookingUrl)}">Book a call</a></p>` : ""}
-    <p><a href="/llms.txt">llms.txt</a></p>
   </footer>
 </main>
 <script src="/ai-visibility-check.js" defer></script>
@@ -137,7 +136,7 @@ function renderGoogle(report: AuditReport): string {
 function renderChatGpt(report: AuditReport): string {
   const brief = report.assistantBrief;
   return `
-    ${brief ? chatBlock(brief, report.business.name) : `<p>No ChatGPT reply was stored on this report.</p>`}
+    ${brief ? chatBlock(brief, report.business.name) : `<p>This report does not include a ChatGPT answer.</p>`}
     <h2>Public listing, for comparison</h2>
     <p>This block is the public listing we could read. It is not a ranking.</p>
     <div class="grid facts">
@@ -151,7 +150,6 @@ function renderChatGpt(report: AuditReport): string {
 
 function chatBlock(brief: AssistantBrief, businessName: string): string {
   const asked = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "Pacific/Honolulu" }).format(new Date(brief.askedOn));
-  const who = brief.provider === "openai" && !brief.sample ? "ChatGPT" : "a sample illustration";
   const answers = brief.questions
     .map((item) => `<article class="card"><h2 style="font-size:22px">${esc(item.question)}</h2><p>${esc(item.answer)}</p></article>`)
     .join("");
@@ -159,10 +157,10 @@ function chatBlock(brief: AssistantBrief, businessName: string): string {
     .map((item) => `<div class="fact"><p class="eyebrow">${esc(item.label)}</p><p><strong>${esc(item.status)}</strong></p><p>${esc(item.listing || "Nothing public to compare.")}</p></div>`)
     .join("");
   return `
-    <p class="eyebrow">${brief.sample ? "Sample illustration" : "ChatGPT"}</p>
+    <p class="eyebrow">${brief.sample ? "Example" : "ChatGPT"}</p>
     <h2>What ChatGPT said about ${esc(businessName)}</h2>
-    <p>Asked ${esc(asked)} (Hawaii time) of ${esc(who)}. <strong>Answers vary.</strong> This is one reply. It does not promise a ranking, and it does not promise that ChatGPT will recommend the business.</p>
-    ${brief.sample ? `<p>ChatGPT was not called. Set OPENAI_API_KEY to store a real reply.</p>` : `<p>Model ${esc(brief.model || "ChatGPT")}.</p>`}
+    <p>Asked ${esc(asked)} (Hawaii time). <strong>Answers vary.</strong> This is one reply. It does not promise a ranking, and it does not promise that ChatGPT will recommend the business.</p>
+    ${brief.sample ? `<p>This is an example report. Your real report shows ChatGPT's actual answer, dated.</p>` : ""}
     <div class="grid">${answers}</div>
     <h2>Did the reply mention the public listing?</h2>
     <div class="grid facts">${compared}</div>

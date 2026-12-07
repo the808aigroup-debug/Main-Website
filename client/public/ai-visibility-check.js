@@ -182,7 +182,7 @@
     var title = el("h2", { id: "aiv-title" });
     title.textContent = "See your AI Visibility Report";
     var choose = el("div", { "data-aiv-step": "choose" });
-    choose.appendChild(el("p", { text: "Which report do you want? This is the version we will build and save with your request." }));
+    choose.appendChild(el("p", { text: "Pick one. It's free and takes about 60 seconds." }));
     var choices = el("div", { class: "aiv-choice" });
     choices.appendChild(choiceButton("A", "See how Google sees you", "A checklist of the public Google listing. Not a ranking."));
     choices.appendChild(choiceButton("B", "See what ChatGPT says about you", "One ChatGPT reply, dated. Answers vary."));

@@ -1,6 +1,9 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { get, put } from "@vercel/blob";
 import type { AuditReport, Lead } from "./types";
+
+export const BLOB_REPORT_PREFIX = "ai-visibility/reports/";
 
 export type LeadStore = {
   saveLead(lead: Lead): Promise<void>;
@@ -149,9 +152,67 @@ function safeId(id: string): string {
   return id;
 }
 
-let singleton: LeadStore | null = null;
+/** Reads and writes one report JSON object. Injected in tests. */
+export type ReportBlob = {
+  putReport(id: string, json: string): Promise<void>;
+  getReport(id: string): Promise<string | null>;
+};
 
-export function getStore(): LeadStore {
-  if (!singleton) singleton = createFileStore(dataDir());
-  return singleton;
+/**
+ * Reports go to Blob when a client is passed. Leads stay on the file store.
+ * A missing blob client is the DATA_DIR /tmp fallback.
+ */
+export function createDurableStore(files: LeadStore, blob: ReportBlob | null): LeadStore {
+  if (!blob) return files;
+  return {
+    saveLead: (lead) => files.saveLead(lead),
+    updateLead: (id, patch) => files.updateLead(id, patch),
+    listLeads: () => files.listLeads(),
+    async saveReport(report) {
+      await blob.putReport(safeId(report.id), JSON.stringify(report));
+    },
+    async getReport(id) {
+      const raw = await blob.getReport(safeId(id));
+      if (!raw) return null;
+      return JSON.parse(raw) as AuditReport;
+    },
+  };
+}
+
+/** Vercel Blob client. Private objects are read with the same token, so a cold start can still open /report/<id>. */
+export function vercelReportBlob(token: string): ReportBlob {
+  return {
+    async putReport(id, json) {
+      await put(`${BLOB_REPORT_PREFIX}${id}.json`, json, {
+        access: "private",
+        token,
+        addRandomSuffix: false,
+        allowOverwrite: true,
+        contentType: "application/json",
+      });
+    },
+    async getReport(id) {
+      const result = await get(`${BLOB_REPORT_PREFIX}${id}.json`, {
+        access: "private",
+        token,
+        useCache: false,
+      });
+      if (!result || result.statusCode !== 200 || !result.stream) return null;
+      return new Response(result.stream).text();
+    },
+  };
+}
+
+export function createReportStore(
+  env: NodeJS.ProcessEnv = process.env,
+  blobFromToken: (token: string) => ReportBlob = vercelReportBlob,
+): LeadStore {
+  const files = createFileStore(dataDir(env));
+  const token = env.BLOB_READ_WRITE_TOKEN?.trim() || "";
+  if (!token) return files;
+  return createDurableStore(files, blobFromToken(token));
+}
+
+export function getStore(env: NodeJS.ProcessEnv = process.env): LeadStore {
+  return createReportStore(env);
 }

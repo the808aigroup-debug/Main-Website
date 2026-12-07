@@ -72,14 +72,21 @@ export function reportPublicUrl(env: NodeJS.ProcessEnv, origin: string, reportId
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
 
+/** The 808 AI Group location. Override with GHL_LOCATION_ID when this snapshot is resold. */
+export const DEFAULT_GHL_LOCATION_ID = "fuWhnQxnkjsbQF5Sx2Ip";
+
 export function ghlToken(env: NodeJS.ProcessEnv): string {
   return env.GHL_API_TOKEN?.trim() || env.GHL_PRIVATE_TOKEN?.trim() || "";
 }
 
+export function ghlLocationId(env: NodeJS.ProcessEnv): string {
+  return env.GHL_LOCATION_ID?.trim() || DEFAULT_GHL_LOCATION_ID;
+}
+
 /**
- * Upsert the contact when a token and GHL_LOCATION_ID are both set.
+ * Upsert the contact when a token is set. Location defaults to the 808 sub-account.
  * Tags are added with POST /contacts/{id}/tags so existing tags stay.
- * If the token or location is missing, log the payload and do not call the network.
+ * If the token is missing, log the payload and do not call the network.
  * This never sends email or text. GoHighLevel workflows do that.
  */
 export async function pushAiVisibilityContact(args: {
@@ -92,7 +99,7 @@ export async function pushAiVisibilityContact(args: {
   fetchImpl?: typeof fetch;
 }): Promise<GhlResult> {
   const token = ghlToken(args.env);
-  const locationId = args.env.GHL_LOCATION_ID?.trim() || "";
+  const locationId = ghlLocationId(args.env);
   const tags = ghlTags(args.lead.smsConsent);
   const payload = buildAiVisibilityPayload({
     lead: args.lead,
@@ -104,9 +111,9 @@ export async function pushAiVisibilityContact(args: {
     variant: args.variant,
     variantFieldKey: args.env.GHL_FIELD_VARIANT?.trim(),
   });
-  if (!token || !locationId) {
+  if (!token) {
     console.info("[ghl] dry-run", JSON.stringify({ upsert: payload, tags }));
-    return { status: "dry-run", detail: "GHL_API_TOKEN or GHL_LOCATION_ID is not set, so the contact was not sent." };
+    return { status: "dry-run", detail: "GHL_API_TOKEN is not set, so the contact was not sent." };
   }
   const fetchImpl = args.fetchImpl ?? fetch;
   try {
