@@ -61,7 +61,7 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>
-  :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --cream:#F7F5F0; --line:#D5E2E8; --muted:#3E5260; --container:1200px; }
+  :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --cream:#F7F5F0; --line:#D5E2E8; --muted:#3E5260; --container:1320px; }
   * { box-sizing: border-box; }
   html, body { margin: 0; overflow-x: hidden; background: var(--cream); color: var(--ink); font-family: Inter, system-ui, sans-serif; width: 100%; }
   a { color: inherit; }
