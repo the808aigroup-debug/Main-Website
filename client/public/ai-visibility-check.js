@@ -2,7 +2,7 @@
   if (window.__aiVisibilityCheck) return;
   window.__aiVisibilityCheck = true;
 
-  var LABEL = "See your AI Visibility Report";
+  var LABEL = "Free listing media check";
   var config = {
     areaLabel: "Region",
     areas: ["Coast", "Harbor", "Inland", "Metro", "Not sure yet"],
@@ -192,12 +192,12 @@
     var kicker = el("p", { class: "aiv-kicker", "data-aiv-kicker": "1" });
     kicker.textContent = config.agencyName || "AI Visibility Check";
     var title = el("h2", { id: "aiv-title" });
-    title.textContent = "See your AI Visibility Report";
+    title.textContent = "See your listing media check";
     var choose = el("div", { "data-aiv-step": "choose" });
-    choose.appendChild(el("p", { text: "Which report do you want? This is the version we will build and save with your request." }));
+    choose.appendChild(el("p", { text: "Which sample do you want? This is the version we will save with your request. It is a labeled sample, not a live look at a listing." }));
     var choices = el("div", { class: "aiv-choice" });
-    choices.appendChild(choiceButton("A", "See how Google sees you", "A checklist of the public Google listing. Not a ranking."));
-    choices.appendChild(choiceButton("B", "See what ChatGPT says about you", "One ChatGPT reply, dated. Answers vary."));
+    choices.appendChild(choiceButton("A", "See how the photos read", "A labeled sample of a photo pass. Not a live listing."));
+    choices.appendChild(choiceButton("B", "See what the first cut shows", "A labeled sample of a tour pass. Not a promise of more showings."));
     choose.appendChild(choices);
     var formStep = el("div", { "data-aiv-step": "form", hidden: "" });
     var back = el("button", { type: "button", class: "aiv-back" });
@@ -253,7 +253,7 @@
     button.addEventListener("click", function () {
       variant = value;
       var picked = root.querySelector("[data-aiv-picked]");
-      picked.textContent = value === "A" ? "Google version. Same form either way." : "ChatGPT version. Same form either way.";
+      picked.textContent = value === "A" ? "Photo sample. Same form either way." : "Tour sample. Same form either way.";
       showStep("form");
       var name = document.getElementById("aiv-name");
       if (name) name.focus();
@@ -360,7 +360,7 @@
       smsConsent: document.getElementById("aiv-sms").checked,
       companyWebsite: valueOf("aiv-company"),
     };
-    if (!payload.variant) return say("Choose Google or ChatGPT first.");
+    if (!payload.variant) return say("Choose a photo pass or a tour pass first.");
     if (payload.firstName.length < 2 || !payload.email || payload.phone.replace(/\D/g, "").length < 10 || payload.businessName.length < 2 || !payload.island) {
       return say("Add your name, email, phone, business name, and " + config.areaLabel.toLowerCase() + ".");
     }
@@ -386,7 +386,7 @@
           closeModal();
           return;
         }
-        var next = result.json.reportUrl || "/report/" + result.json.reportId;
+        var next = variant === "B" ? "/listing-media/sample-tour" : "/listing-media/sample";
         try {
           (window.top || window).location.href = next;
         } catch (err) {

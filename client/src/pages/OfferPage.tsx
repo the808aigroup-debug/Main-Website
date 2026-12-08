@@ -19,10 +19,10 @@ export default function OfferPage() {
           <p>{offer.lede}</p>
           <div className="stm-hero-actions" style={{ justifyContent: "flex-start" }}>
             <button type="button" className="btn-gold" data-ai-visibility-open>
-              See your AI Visibility Report
+              Free listing media check
             </button>
-            <Link href="/" className="btn-ghost-white">
-              Back to the work
+            <Link href="/book" className="btn-ghost-white">
+              Book a Call
             </Link>
           </div>
         </div>
@@ -46,10 +46,10 @@ export default function OfferPage() {
         </div>
       </section>
       <section className="stm-close">
-        <h2>Claim the profile before you guess.</h2>
-        <p>The free check is Google or ChatGPT, your pick. The report stays on a link. This page does not send it.</p>
+        <h2>Open the free check first.</h2>
+        <p>The check is a labeled sample. It does not promise a sale, and this page does not send the report.</p>
         <button type="button" className="btn-gold" data-ai-visibility-open>
-          See your AI Visibility Report
+          Free listing media check
         </button>
       </section>
       <section className="stm-page">

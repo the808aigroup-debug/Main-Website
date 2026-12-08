@@ -1,94 +1,135 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { useBrand } from "@/brand/BrandProvider";
+import { MOTION_COLUMN, PHOTO_COLUMN } from "@/salty/catalog";
 
-function phoneHref(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length === 10) return `tel:+1${digits}`;
-  if (digits.length === 11) return `tel:+${digits}`;
-  return digits ? `tel:${digits}` : "";
+const PHONE_DISPLAY = "(808) 633-0482";
+const PHONE_HREF = "tel:+18086330482";
+
+function MegaList({ items }: { items: typeof PHOTO_COLUMN }) {
+  return (
+    <>
+      {items.map((item) => (
+        <Link key={item.slug} href={`/services/${item.slug}`} className="mega-item">
+          <span className="mega-ico" aria-hidden="true">{item.icon}</span>
+          <span>
+            <strong>
+              {item.name}
+              {item.badge ? <span className="badge">{item.badge}</span> : null}
+            </strong>
+            <span>{item.summary}</span>
+          </span>
+        </Link>
+      ))}
+    </>
+  );
 }
 
 export default function SiteFrame({ children, title }: { children: ReactNode; title?: string }) {
-  const brand = useBrand();
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
-  const call = phoneHref(brand.phone);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     setOpen(false);
-    document.title = title ? `${title} · ${brand.name}` : `${brand.name}`;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", brand.heroBody);
-  }, [brand, location, title]);
+    setServicesOpen(false);
+    document.title = title ? `${title} · Salty Trades Media` : "Salty Trades Media";
+  }, [location, title]);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 24);
+    const onScroll = () => setSolid(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <div className="stm">
-      <a className="stm-skip" href="#content">Skip to content</a>
-      <nav className={solid || open ? "stm-nav is-solid" : "stm-nav"} aria-label="Primary">
-        <div className="stm-nav-in">
-          <Link href="/" className="stm-logo" aria-label={brand.name}>
-            <span className="stm-logo-box">ST</span>
-            <span>
-              <strong>{brand.wordmark}</strong>
-              <small>{brand.wordmarkSub}</small>
+    <>
+      <a className="stm-skip" href="#content" style={{ position: "absolute", left: 12, top: -40 }}>Skip to content</a>
+      <header className={solid || open ? "site-header scrolled" : "site-header"} id="siteHeader">
+        <div className="container nav-inner" id="navInner">
+          <Link href="/" className="logo-group" aria-label="Salty Trades Media">
+            <span className="logo-box">ST</span>
+            <span className="logo-text">
+              <strong>Salty Trades</strong>
+              <small>Media</small>
             </span>
           </Link>
-          <button type="button" className="stm-menu" aria-expanded={open} aria-controls="stm-links" onClick={() => setOpen((v) => !v)}>
-            {open ? "Close" : "Menu"}
+          <button type="button" className="nav-toggle" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            <span /><span /><span />
           </button>
-          <div id="stm-links" className={open ? "stm-links is-open" : "stm-links"}>
-            <details className="stm-drop">
-              <summary>Services</summary>
-              <div className="stm-drop-panel">
-                {brand.offers.map((offer) => (
-                  <Link key={offer.slug} href={`/offers/${offer.slug}`}>{offer.name}</Link>
-                ))}
+          <nav className="nav-links" id="navLinks" aria-label="Primary">
+            <div className={servicesOpen ? "nav-item open" : "nav-item"} onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
+              <button type="button" className="nav-link" aria-expanded={servicesOpen} onClick={() => setServicesOpen((v) => !v)}>
+                Services <span className="nav-chevron">▾</span>
+              </button>
+              <div className="mega mega-board">
+                <div className="mega-top">
+                  <div>
+                    <p className="mega-eye">Salty Trades Media services</p>
+                    <h3>Eight ways we show a property</h3>
+                  </div>
+                  <Link href="/services" className="btn-ghost-gold">View all →</Link>
+                </div>
+                <div className="mega-cols">
+                  <div className="mega-col">
+                    <h4>Photography</h4>
+                    <MegaList items={PHOTO_COLUMN} />
+                  </div>
+                  <div className="mega-col">
+                    <h4>Video and tours</h4>
+                    <MegaList items={MOTION_COLUMN} />
+                  </div>
+                </div>
+                <div className="mega-foot">
+                  <p>Call the line on saltytrades.com: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a> [CONFIRM]</p>
+                  <div className="mega-actions">
+                    <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
+                    <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
+                  </div>
+                </div>
               </div>
-            </details>
-            <a href="/#process">Process</a>
-            <a href="/#check">Check</a>
-            <a href="/#contact">Contact</a>
-          </div>
-          <div className={open ? "stm-nav-ctas is-open" : "stm-nav-ctas"}>
-            <button type="button" className="btn-gold" data-ai-visibility-open>See your AI Visibility Report</button>
-            <button type="button" className="btn-gold" data-ai-visibility-open>Claim your ChatGPT profile</button>
-            {call ? <a className="btn-ghost-white" href={call}>Call</a> : null}
+            </div>
+            <a className="nav-link" href="/#process">Process</a>
+            <a className="nav-link" href="/listing-media/sample">Check</a>
+            <a className="nav-link" href="/#contact">Contact</a>
+          </nav>
+          <div className="nav-buttons" id="navButtons">
+            <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
+            <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
           </div>
         </div>
-      </nav>
+      </header>
+      <div className={open ? "mobile-panel open" : "mobile-panel"}>
+        <a className="nav-link" href="/services">Services</a>
+        {PHOTO_COLUMN.concat(MOTION_COLUMN).map((item) => (
+          <Link key={item.slug} className="nav-link" href={`/services/${item.slug}`}>{item.name}</Link>
+        ))}
+        <a className="nav-link" href="/#process">Process</a>
+        <a className="nav-link" href={PHONE_HREF}>{PHONE_DISPLAY} [CONFIRM]</a>
+        <div className="nav-buttons">
+          <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
+          <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
+        </div>
+      </div>
       <main id="content">{children}</main>
-      <footer className="stm-footer" id="contact">
-        <div className="stm-wrap stm-footer-grid">
+      <footer className="site-footer" id="contact">
+        <div className="container">
           <div>
-            <h2>{brand.name}</h2>
-            <p>{brand.tagline}</p>
-            {call ? <p><a href={call}>{brand.phone}</a></p> : null}
+            <strong style={{ color: "#fff", fontFamily: "Anton, Impact, sans-serif", letterSpacing: ".04em" }}>SALTY TRADES MEDIA</strong>
+            <p>Maui listing photography, property video, and architectural imagery. Phone {PHONE_DISPLAY} [CONFIRM]. Inbox SaltyTradesMedia@gmail.com [CONFIRM].</p>
           </div>
           <div>
-            <p className="stm-foot-label">Trades</p>
-            <ul>
-              {brand.offers.map((offer) => (
-                <li key={offer.slug}><Link href={`/offers/${offer.slug}`}>{offer.name}</Link></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="stm-foot-label">Desk</p>
-            <p>{brand.email}<br />Placeholder inbox. Not a live address.</p>
-            <p>{brand.bookingUrl ? <a href={brand.bookingUrl}>Book a call</a> : "Booking calendar is not connected on this demo."}</p>
+            <Link href="/services">All services</Link><br />
+            <Link href="/book">Book a Call</Link><br />
+            <Link href="/listing-media/sample">Sample media check</Link>
           </div>
         </div>
-        <div className="stm-wrap"><p className="stm-fine">{brand.footerNote}{brand.demo ? " Visibility checks run in sample mode until a Places key is set." : ""}</p></div>
       </footer>
-    </div>
+      <button type="button" className="talk" disabled aria-disabled="true" title="Demo only. No live agent is connected.">
+        <i aria-hidden="true">🎙</i>
+        Talk to AI
+      </button>
+    </>
   );
 }

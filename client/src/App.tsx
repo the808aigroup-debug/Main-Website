@@ -12,6 +12,9 @@ import { BrandProvider } from "./brand/BrandProvider";
 import { geoPageMap } from "./geo-pages";
 import Blog from "./pages/Blog";
 import BlogArticle from "./pages/BlogArticle";
+import ServicePage, { ServicesIndex } from "./pages/ServicePage";
+import BookPage, { ThanksPage } from "./pages/BookPage";
+import ListingSample from "./pages/ListingSample";
 
 function GeoRoute({ route }: { route: string }) {
   const page = geoPageMap[route];
@@ -23,6 +26,12 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/services"} component={ServicesIndex} />
+      <Route path={"/services/:slug"} component={ServicePage} />
+      <Route path={"/book"} component={BookPage} />
+      <Route path={"/thanks"} component={ThanksPage} />
+      <Route path={"/listing-media/sample"} component={ListingSample} />
+      <Route path={"/listing-media/sample-tour"} component={ListingSample} />
       <Route path={"/offers/:slug"} component={OfferPage} />
       <Route path={"/ai-receptionist"}>{() => <GeoRoute route="/ai-receptionist" />}</Route>
       <Route path={"/ai-automation"}>{() => <GeoRoute route="/ai-automation" />}</Route>
