@@ -57,57 +57,70 @@ h1,h2,h3,.display{font-family:var(--font-serif);font-weight:400;text-transform:u
 .sec-head p{margin:0;color:var(--muted);font-size:17.5px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-light)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--aqua)}
-.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--aqua);color:var(--dark-primary);font-family:var(--font-sans);font-size:12.8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:14px 28px;border:0;cursor:pointer;transition:background .2s,transform .2s}
-.btn-gold:hover{background:var(--gold-hover);transform:translateY(-1px)}
-.btn-outline-gold{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--aqua);font-family:var(--font-sans);font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;text-decoration:none;padding:10px 22px;border:1px solid var(--aqua);cursor:pointer;transition:background .2s,color .2s}
-.btn-outline-gold:hover{background:var(--aqua);color:var(--dark-primary)}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--aqua);color:var(--dark-primary);font-family:var(--font-sans);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:.9rem 2.2rem;border:none;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.btn-gold:hover{background:var(--gold-hover)}
+.btn-ghost-gold{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:transparent;color:var(--aqua);font-family:var(--font-sans);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:.9rem 2.2rem;border:1.5px solid var(--aqua);cursor:pointer;transition:all .3s}
+.btn-ghost-gold:hover{background:var(--aqua);color:var(--dark-primary)}
 .btn-block{width:100%}
-.btn-lg{padding:16px 32px;font-size:13.5px}
+.btn-lg{padding:1rem 2.4rem;font-size:.85rem}
 .soft-link{color:var(--aqua-2);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer;font-family:inherit;padding:0}
 .soft-link.dark{color:var(--gold-on-light)}
+.gold-rule{background:#0E8C82;width:60px;height:2px;display:block;margin:10px auto 0}
 
-/* ===== SITE HEADER (matches homepage freeze: 72px bar, 1320px grid) ===== */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--dark-green-nav);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:0;border-bottom:1px solid rgba(255,255,255,.06);width:100%;box-shadow:0 2px 30px rgba(0,0,0,.3)}
+/* ===== SITE HEADER — same as homepage Navbar ===== */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:0;width:100%;background:transparent;box-shadow:none;backdrop-filter:none;transition:background .4s ease,box-shadow .4s ease,backdrop-filter .4s ease}
+.site-header.scrolled{background:rgba(10,31,45,.97);box-shadow:0 2px 30px rgba(0,0,0,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .nav-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;height:72px}
-.logo-group{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white);flex-shrink:0}
-.logo-box{width:38px;height:38px;display:grid;place-items:center;background:var(--aqua);color:var(--dark-primary);font-family:var(--font-serif);font-weight:400;font-size:13.6px;line-height:1;padding:0}
+.logo-group{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--white);flex-shrink:0}
+.logo-box{width:38px;height:38px;display:grid;place-items:center;background:var(--aqua);color:var(--dark-primary);font-family:var(--font-serif);font-weight:400;font-size:.85rem;line-height:1;padding:0}
 .logo-text{display:flex;flex-direction:column;line-height:1.15}
-.logo-text strong{font-family:var(--font-serif);font-size:16px;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
-.logo-text small{font-family:var(--font-sans);font-size:9.3px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua)}
-.nav-links{display:flex;align-items:center;gap:24px;flex-wrap:nowrap}
-.nav-links a{font-family:var(--font-sans);font-size:12.8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none;white-space:nowrap;transition:color .2s}
-.nav-links a:hover{color:var(--aqua)}
-.nav-buttons{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.nav-buttons .btn-gold,.nav-buttons .btn-outline-gold{font-size:11.5px;padding:10.4px 22.4px;white-space:nowrap;letter-spacing:.08em}
-.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
-.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--aqua);margin:5px 0}
-@media (max-width:960px){
-  .nav-links,.nav-buttons{display:none}
-  .nav-toggle{display:block}
-  .nav-links.open,.nav-buttons.open{display:flex;flex-direction:column;align-items:flex-start;width:100%}
-  .nav-inner.open{flex-wrap:wrap}
-  .nav-inner.open .nav-links{order:3;padding-top:12px;gap:16px}
-  .nav-inner.open .nav-buttons{order:4;padding-top:8px;padding-bottom:8px}
-}
+.logo-text strong{font-family:var(--font-serif);font-size:1rem;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.logo-text small{font-family:var(--font-sans);font-size:.58rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua)}
+.nav-links{display:none;align-items:center;gap:1.5rem;flex-wrap:nowrap}
+@media (min-width:768px){.nav-links{display:flex}}
+.nav-link{font-family:var(--font-sans);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap;transition:color .2s;position:relative;background:none;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
+.nav-link:hover{color:var(--aqua)}
+.nav-link:after{content:"";background:var(--aqua);width:0;height:1px;transition:width .3s;position:absolute;bottom:-3px;left:0}
+.nav-link:hover:after{width:100%}
+.nav-chevron{width:12px;height:12px;display:inline-block;transition:transform .2s}
+.nav-item{position:relative}
+.nav-item:hover .nav-chevron,.nav-item.open .nav-chevron{transform:rotate(180deg)}
+.nav-buttons{display:none;align-items:center;gap:.75rem;flex-shrink:0}
+@media (min-width:768px){.nav-buttons{display:flex}}
+.nav-buttons .btn-gold,.nav-buttons .btn-ghost-gold{padding:.65rem 1.4rem;font-size:.72rem;white-space:nowrap}
+.nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;background:none;border:0;cursor:pointer;padding:8px;margin-left:auto}
+@media (min-width:768px){.nav-toggle{display:none}}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--aqua)}
+.mobile-panel{display:none;position:fixed;inset:72px 0 0 0;background:rgba(10,31,45,.98);padding:24px 20px 40px;overflow:auto;z-index:99}
+.mobile-panel.open{display:block}
+.mobile-panel a,.mobile-panel button.nav-link{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.85rem}
+.mobile-panel .nav-buttons{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:20px}
+.mobile-panel .nav-buttons .btn-gold,.mobile-panel .nav-buttons .btn-ghost-gold{width:100%;justify-content:center;padding:.9rem 1.4rem;font-size:.75rem}
+.mega{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);width:min(720px,70vw);background:rgba(10,31,45,.98);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.45);z-index:120}
+.nav-item:hover .mega,.nav-item.open .mega{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mega-col h4{margin:0 0 10px;font-family:var(--font-sans);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+.mega a{display:block;padding:10px 10px;border-radius:10px;text-decoration:none;color:#fff}
+.mega a:hover{background:rgba(22,179,166,.12)}
+.mega a strong{display:block;font-size:.85rem;font-weight:600;margin-bottom:2px}
+.mega a span{display:block;font-size:.72rem;color:rgba(255,255,255,.65);line-height:1.35;font-weight:400;letter-spacing:0;text-transform:none}
 
-/* ===== FULL-BLEED HERO ===== */
-.hero{position:relative;min-height:100vh;min-height:100svh;width:100%;display:flex;align-items:center;overflow:hidden;color:#fff;isolation:isolate}
+/* ===== FULL-BLEED CENTERED HERO (homepage composition) ===== */
+.hero{position:relative;min-height:100vh;min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;isolation:isolate;background:var(--dark-primary)}
 .hero-bg{position:absolute;inset:0;background:url(/chatgpt-business/img/hero-cliffs-16x9.webp) center 42%/cover no-repeat;filter:saturate(1.12) contrast(1.05)}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,31,45,.78) 0%,rgba(10,31,45,.62) 46%,rgba(10,31,45,.84) 100%),radial-gradient(90% 70% at 72% 58%,rgba(10,31,45,.05),rgba(10,31,45,.38))}
-.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--container);margin:0 auto;padding:7rem 20px 5rem;box-sizing:border-box}
-@media (min-width:640px){.hero-inner{padding-left:32px;padding-right:32px}}
-@media (min-width:1024px){.hero-inner{padding-left:48px;padding-right:48px}}
-.hero-copy{max-width:760px}
-.hero-kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua-2);margin:0 0 16px}
-.hero h1{font-size:clamp(36px,7.2vw,72px);color:#fff;max-width:14ch;margin:0 0 18px;overflow-wrap:anywhere}
-.hero .lead{font-size:clamp(16.5px,2vw,19px);color:rgba(255,255,255,.86);max-width:560px;margin:0 0 28px;line-height:1.55}
-.hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--container);margin:0 auto;padding:7rem 1.25rem 6rem;box-sizing:border-box;text-align:center}
+@media (min-width:640px){.hero-inner{padding-left:2rem;padding-right:2rem}}
+@media (min-width:1024px){.hero-inner{padding-left:3rem;padding-right:3rem}}
+.hero-copy{max-width:900px;margin:0 auto}
+.hero-kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin:0}
+.hero h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.1;color:#fff;max-width:900px;margin:1.1rem auto 1.5rem;text-transform:uppercase}
+.hero .lead{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,.8);max-width:640px;margin:0 auto 1.75rem;line-height:1.55}
+.hero-actions{display:flex;flex-direction:column;align-items:center;gap:14px}
 .hero .soft-link{color:rgba(255,255,255,.9)}
 @media (max-width:767px){
   .hero-bg{background-image:url(/chatgpt-business/img/hero-cliffs-9x16.webp);background-position:68% center}
   .hero-scrim{background:linear-gradient(180deg,rgba(10,31,45,.8) 0%,rgba(10,31,45,.68) 50%,rgba(10,31,45,.88) 100%)}
-  .hero-inner{padding:6.5rem 20px 4rem}
-  .hero h1{max-width:none;font-size:clamp(32px,11vw,44px)}
+  .hero-inner{padding:6.5rem 1.25rem 4rem}
 }
 
 /* ===== SECTIONS ===== */
@@ -210,7 +223,7 @@ footer.site-footer .container{display:grid;gap:14px}
 <!-- SHOW_STORY / SHOW_PRECALL_VIDEO / SHOW_TESTIMONIALS stay false until Devin supplies content -->
 <header class="site-header" id="siteHeader">
   <div class="container">
-    <nav class="nav-inner" id="navInner">
+    <nav class="nav-inner" id="navInner" aria-label="Primary">
       <a href="/" class="logo-group" aria-label="808 AI Group home">
         <div class="logo-box">808</div>
         <div class="logo-text">
@@ -219,21 +232,54 @@ footer.site-footer .container{display:grid;gap:14px}
         </div>
       </a>
       <div class="nav-links" id="navLinks">
-        <a href="/#services">Services</a>
-        <a href="/#process">Process</a>
-        <a href="/#challenge">Challenge</a>
-        <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
+        <div class="nav-item" id="servicesItem">
+          <button type="button" class="nav-link" id="servicesBtn" aria-expanded="false" aria-haspopup="true">
+            Services
+            <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="mega" role="menu">
+            <div class="mega-col">
+              <h4>AI-Powered Systems</h4>
+              <a href="/ai-receptionist"><strong>AI Receptionist</strong><span>24/7 AI phone agent that answers, qualifies, and books appointments</span></a>
+              <a href="/ai-automation"><strong>AI Automation</strong><span>End-to-end workflow automation for bookings, follow-up, and operations</span></a>
+              <a href="/geo-ai-ranking"><strong>GEO / AI Search Ranking</strong><span>Get cited by ChatGPT, Perplexity, Claude &amp; Google AI Overviews</span></a>
+              <a href="/app-development"><strong>App Build-Outs</strong><span>Custom web &amp; mobile apps that automate your business at scale</span></a>
+            </div>
+            <div class="mega-col">
+              <h4>Growth &amp; Marketing</h4>
+              <a href="/funnel-website-design"><strong>Funnel &amp; Website Design</strong><span>High-converting luxury funnels from free lead magnets to $30K offers</span></a>
+              <a href="/lead-generation"><strong>Lead Generation Systems</strong><span>Multi-channel AI-powered lead gen that fills your pipeline automatically</span></a>
+              <a href="/seo-local-search"><strong>SEO &amp; Local Search</strong><span>Dominate Google's local pack across every Hawaii market</span></a>
+              <a href="/youtube-content-strategy"><strong>YouTube &amp; Content Strategy</strong><span>Full-service channel management, thumbnails, scripting &amp; SEO</span></a>
+            </div>
+          </div>
+        </div>
+        <a class="nav-link" href="/#process">Process</a>
+        <a class="nav-link" href="/ai-receptionist-challenge">Challenge</a>
+        <a class="nav-link" href="/blog">Blog</a>
+        <a class="nav-link" href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
       </div>
       <div class="nav-buttons" id="navButtons">
         <a href="/chatgpt-business" class="btn-gold" aria-current="page">Claim Your ChatGPT Business Profile</a>
-        <a href="#apply" class="btn-outline-gold">Book My Free Call</a>
+        <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-ghost-gold">Book a Call</a>
       </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" type="button">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" type="button" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </nav>
   </div>
 </header>
+<div class="mobile-panel" id="mobilePanel" hidden>
+  <a class="nav-link" href="/#services">Services</a>
+  <a class="nav-link" href="/#process">Process</a>
+  <a class="nav-link" href="/ai-receptionist-challenge">Challenge</a>
+  <a class="nav-link" href="/blog">Blog</a>
+  <a class="nav-link" href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
+  <div class="nav-buttons">
+    <a href="/chatgpt-business" class="btn-gold">Claim Your ChatGPT Business Profile</a>
+    <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-ghost-gold">Book a Call</a>
+  </div>
+</div>
 
 <main>
   <!-- 1. HERO -->
@@ -243,10 +289,11 @@ footer.site-footer .container{display:grid;gap:14px}
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="hero-kicker" data-copy="hero-kicker">Local Hawaiʻi team</p>
+        <span class="gold-rule" aria-hidden="true"></span>
         <h1 data-copy="hero-h1">Ask ChatGPT About Your Business. Is What It Says Right?</h1>
         <p class="lead" data-copy="hero-sub">When customers ask AI who to call, it answers with whatever it can find about you. On a free 30-minute call, we'll look at it together and show you how to claim and correct your profile.</p>
         <div class="hero-actions">
-          <a class="btn-gold btn-lg" href="#apply">Book My Free Call</a>
+          <a class="btn-gold btn-lg" href="#apply">Book My Free 30-Min Call</a>
           <button type="button" class="soft-link" data-ai-visibility-open>Prefer to start smaller? Get the free AI Visibility Check</button>
         </div>
       </div>
@@ -259,13 +306,13 @@ footer.site-footer .container{display:grid;gap:14px}
       <div class="sec-head reveal">
         <span class="eyebrow">Try it yourself</span>
         <h2>See what ChatGPT already says</h2>
-        <p>Copy the prompt, swap in your business name and town, then bring a screenshot to the call.</p>
+        <p>Copy the prompt, add your business name and town, and see what comes back. Screenshot it for your call.</p>
       </div>
       <div class="prompt-box reveal">
         <p class="prompt-text" id="promptText">What do you know about [Business Name] in [Town], Hawaiʻi?</p>
         <div class="prompt-actions">
           <button type="button" class="btn-gold" id="copyPrompt">Copy prompt</button>
-          <p class="prompt-note">Bring a screenshot of the answer to your free call.</p>
+          <p class="prompt-note">Not sure if the answer is right? That's exactly what the call is for.</p>
         </div>
       </div>
     </div>
@@ -276,7 +323,7 @@ footer.site-footer .container{display:grid;gap:14px}
     <div class="container">
       <div class="sec-head">
         <span class="eyebrow">Story</span>
-        <h2 data-copy="story-h2">[PLACEHOLDER: story headline]</h2>
+        <h2 data-copy="story-h2">Why I Started Asking ChatGPT About Local Businesses</h2>
         <p data-copy="story-body">[PLACEHOLDER: Devin will supply a real story. Do not invent one.]</p>
       </div>
     </div>
@@ -305,7 +352,7 @@ footer.site-footer .container{display:grid;gap:14px}
       <div class="sec-head reveal">
         <span class="eyebrow">After your free call</span>
         <h2>If you want us to <span class="accent">handle it for you</span></h2>
-        <p>The call is free. If you’d like us to do the work afterward, here’s what Claim Your ChatGPT Business Profile includes.</p>
+        <p>The call is free. If you’d like us to handle it for you afterward, here’s what the setup includes.</p>
       </div>
       <ul class="deliverables reveal">
         <li><i>✓</i><span><strong>Eligibility check:</strong> we look for your business in OpenAI’s Business Hub and tell you honestly whether you can claim it. OpenAI decides eligibility.</span></li>
@@ -314,10 +361,10 @@ footer.site-footer .container{display:grid;gap:14px}
         <li><i>✓</i><span><strong>Website setup for AI and search:</strong> LocalBusiness structured data and an <code>llms.txt</code> on your site.</span></li>
         <li><i>✓</i><span><strong>Consistent listings:</strong> name, address and phone matched across your website, Google Business Profile and key directories.</span></li>
         <li><i>✓</i><span><strong>Your AI Visibility Check, walked through:</strong> what Google and ChatGPT show about you today, and what to fix first.</span></li>
-        <li><i>✓</i><span><strong>No website yet?</strong> We can build one as part of the package. You see it before you pay.</span></li>
+        <li id="noWebsiteItem" hidden data-flag="SHOW_NO_WEBSITE"><i>✓</i><span><strong>No website yet?</strong> We can build one as part of the setup, and you'll see it before you pay.</span></li>
         <li><i>✓</i><span><strong>Honest limits:</strong> we never promise that ChatGPT will show, list or recommend your business. OpenAI controls that.</span></li>
       </ul>
-      <p class="price-note reveal"><strong>Pricing covered on the call.</strong> No delivery-time promise until we scope your business.</p>
+      <p class="price-note reveal">Pricing and timeline are set on the call, once we see what your business needs.</p>
       <div class="center mt"><a class="btn-gold btn-lg" href="#apply">Book My Free Call</a></div>
     </div>
   </section>
@@ -359,11 +406,11 @@ footer.site-footer .container{display:grid;gap:14px}
       <div class="faq reveal">
         <details open>
           <summary>I already have a Google listing.</summary>
-          <p>Good — that helps. ChatGPT and Google are different systems. On the free call we look at both, and at whether OpenAI already has a listing you can claim. Local businesses generally search for an existing listing; adding a new local listing is generally unavailable.</p>
+          <p>Good — that helps. ChatGPT and Google are different systems. On the free call we look at both, and at whether OpenAI already has a listing for you that you can claim. If there isn't one yet, we'll tell you what your options are.</p>
         </details>
         <details>
           <summary>Can you guarantee ChatGPT recommends me?</summary>
-          <p><strong>No.</strong> No one can, including us. OpenAI says ChatGPT continues to make independent recommendations, and claiming does not guarantee higher placement or sales. We make sure it has the right information about you.</p>
+          <p><strong>No.</strong> No one can, including us. ChatGPT makes its own recommendations, and claiming a profile doesn't guarantee placement or sales. We make sure it has the right information about you.</p>
         </details>
         <details>
           <summary>How long does it take?</summary>
@@ -414,7 +461,7 @@ footer.site-footer .container{display:grid;gap:14px}
           <p class="note">Free call · No obligation. Texting is optional.</p>
         </form>
         <div id="calendarStep" hidden>
-          <p style="margin:0 0 12px;font-size:15px">Mahalo, <span id="hi"></span>. Pick a time below.</p>
+          <p style="margin:0 0 12px;font-size:15px" id="hiLine">Mahalo! Pick a time below.</p>
           <iframe class="booking-frame" id="cal" title="Book your free ChatGPT Business Strategy &amp; Setup Call"></iframe>
           <p class="note">Calendar not loading? <a href="https://api.leadconnectorhq.com/widget/booking/XGsxCvjIumZRsgBGU6eW" target="_blank" rel="noopener">Open it in a new tab</a> or call <a href="tel:+18082016575">(808) 201-6575</a>.</p>
           <p class="note"><a href="/chatgpt-business/thanks">I’ve booked my call — continue →</a></p>
@@ -451,18 +498,37 @@ footer.site-footer .container{display:grid;gap:14px}
   var SHOW_STORY=false;
   var SHOW_TESTIMONIALS=false;
   var SHOW_PRECALL_VIDEO=false;
+  var SHOW_NO_WEBSITE=false;
   if(SHOW_STORY){var s=document.getElementById('story'); if(s) s.hidden=false;}
   if(SHOW_TESTIMONIALS){var t=document.getElementById('testimonials'); if(t) t.hidden=false;}
+  if(SHOW_NO_WEBSITE){var nw=document.getElementById('noWebsiteItem'); if(nw) nw.hidden=false;}
+
+  var header=document.getElementById('siteHeader');
+  var onScroll=function(){ if(header) header.classList.toggle('scrolled', window.scrollY>60); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
 
   var toggle=document.getElementById('navToggle');
-  var inner=document.getElementById('navInner');
-  var links=document.getElementById('navLinks');
-  var buttons=document.getElementById('navButtons');
-  if(toggle){
+  var panel=document.getElementById('mobilePanel');
+  if(toggle && panel){
     toggle.addEventListener('click',function(){
-      inner.classList.toggle('open');
-      links.classList.toggle('open');
-      buttons.classList.toggle('open');
+      var open=panel.classList.toggle('open');
+      panel.hidden=!open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  var servicesItem=document.getElementById('servicesItem');
+  var servicesBtn=document.getElementById('servicesBtn');
+  if(servicesBtn && servicesItem){
+    servicesBtn.addEventListener('click',function(e){
+      e.preventDefault();
+      var open=servicesItem.classList.toggle('open');
+      servicesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click',function(e){
+      if(!servicesItem.contains(e.target)){
+        servicesItem.classList.remove('open');
+        servicesBtn.setAttribute('aria-expanded','false');
+      }
     });
   }
 
@@ -514,7 +580,9 @@ footer.site-footer .container{display:grid;gap:14px}
         u.searchParams.set('first_name',v('fn')); if(v('ln'))u.searchParams.set('last_name',v('ln'));
         u.searchParams.set('email',v('em')); if(v('ph'))u.searchParams.set('phone',v('ph'));
         u.searchParams.set('company_name',v('bn')); if(v('wu'))u.searchParams.set('website',v('wu'));
-        $('cal').src=u.toString(); $('hi').textContent=v('fn');
+        $('cal').src=u.toString();
+        var hiLine=$('hiLine');
+        if(hiLine) hiLine.textContent = v('fn') ? ('Mahalo, ' + v('fn') + '! Pick a time below.') : 'Mahalo! Pick a time below.';
         $('leadForm').hidden=true; $('calendarStep').hidden=false;
       })
       .catch(function(){btn.disabled=false;btn.innerHTML=lbl;err('Something went wrong. Please call (808) 201-6575.');});
