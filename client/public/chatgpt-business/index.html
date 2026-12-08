@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1F2D">
-<title>Claim Your Business on ChatGPT in Hawaii | The 808 AI Group</title>
+<title>Ask ChatGPT About Your Business | The 808 AI Group</title>
 <meta name="description" content="Free 30-minute ChatGPT Business Strategy &amp; Setup Call for Hawaiʻi businesses. We check if you're eligible to claim your profile and what to fix. Book today.">
 <link rel="canonical" href="https://www.the808aigroup.com/chatgpt-business">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.the808aigroup.com/chatgpt-business">
 <meta property="og:site_name" content="The 808 AI Group">
-<meta property="og:title" content="Ask ChatGPT About Your Business. Is What It Says Right?">
+<meta property="og:title" content="Ask ChatGPT About Your Business">
 <meta property="og:description" content="Free 30-minute call with a local Hawaiʻi team. Check eligibility, claim and correct your ChatGPT business profile.">
 <meta property="og:image" content="https://www.the808aigroup.com/chatgpt-business/img/hero-cliffs-16x9.webp">
 <link rel="icon" href="/chatgpt-business/brand/mark-808-appicon.svg" type="image/svg+xml">
@@ -97,12 +97,16 @@ h1,h2,h3,.display{font-family:var(--font-serif);font-weight:400;text-transform:u
 .mobile-panel .nav-buttons{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:20px}
 .mobile-panel .nav-buttons .btn-gold,.mobile-panel .nav-buttons .btn-ghost-gold{width:100%;justify-content:center;padding:.9rem 1.4rem;font-size:.75rem}
 .mega{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);width:min(720px,70vw);background:rgba(10,31,45,.98);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.45);z-index:120}
-.nav-item:hover .mega,.nav-item.open .mega{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nav-item:hover .mega,.nav-item.open .mega{display:block}
+.mega-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .mega-col h4{margin:0 0 10px;font-family:var(--font-sans);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
 .mega a{display:block;padding:10px 10px;border-radius:10px;text-decoration:none;color:#fff}
 .mega a:hover{background:rgba(22,179,166,.12)}
 .mega a strong{display:block;font-size:.85rem;font-weight:600;margin-bottom:2px}
 .mega a span{display:block;font-size:.72rem;color:rgba(255,255,255,.65);line-height:1.35;font-weight:400;letter-spacing:0;text-transform:none}
+.mega-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.8rem;color:rgba(255,255,255,.75)}
+.mega-foot a.tel{color:var(--aqua);font-weight:700;text-decoration:none}
+.mega-foot .btn-gold{padding:.5rem 1.2rem;font-size:.68rem}
 
 /* ===== FULL-BLEED CENTERED HERO (homepage composition) ===== */
 .hero{position:relative;min-height:100vh;min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;isolation:isolate;background:var(--dark-primary)}
@@ -116,6 +120,9 @@ h1,h2,h3,.display{font-family:var(--font-serif);font-weight:400;text-transform:u
 .hero h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.1;color:#fff;max-width:900px;margin:1.1rem auto 1.5rem;text-transform:uppercase}
 .hero .lead{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,.8);max-width:640px;margin:0 auto 1.75rem;line-height:1.55}
 .hero-actions{display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero-actions-row{flex-direction:column}
+@media (min-width:640px){.hero-actions-row{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1rem}}
+.hero .accent{color:var(--aqua)}
 .hero .soft-link{color:rgba(255,255,255,.9)}
 @media (max-width:767px){
   .hero-bg{background-image:url(/chatgpt-business/img/hero-cliffs-9x16.webp);background-position:68% center}
@@ -238,19 +245,25 @@ footer.site-footer .container{display:grid;gap:14px}
             <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="mega" role="menu">
-            <div class="mega-col">
-              <h4>AI-Powered Systems</h4>
-              <a href="/ai-receptionist"><strong>AI Receptionist</strong><span>24/7 AI phone agent that answers, qualifies, and books appointments</span></a>
-              <a href="/ai-automation"><strong>AI Automation</strong><span>End-to-end workflow automation for bookings, follow-up, and operations</span></a>
-              <a href="/geo-ai-ranking"><strong>GEO / AI Search Ranking</strong><span>Get cited by ChatGPT, Perplexity, Claude &amp; Google AI Overviews</span></a>
-              <a href="/app-development"><strong>App Build-Outs</strong><span>Custom web &amp; mobile apps that automate your business at scale</span></a>
+            <div class="mega-grid">
+              <div class="mega-col">
+                <h4>AI-Powered Systems</h4>
+                <a href="/ai-receptionist"><strong>AI Receptionist</strong><span>24/7 AI phone agent that answers, qualifies, and books appointments</span></a>
+                <a href="/ai-automation"><strong>AI Automation</strong><span>End-to-end workflow automation for bookings, follow-up, and operations</span></a>
+                <a href="/geo-ai-ranking"><strong>GEO / AI Search Ranking</strong><span>Get cited by ChatGPT, Perplexity, Claude &amp; Google AI Overviews</span></a>
+                <a href="/app-development"><strong>App Build-Outs</strong><span>Custom web &amp; mobile apps that automate your business at scale</span></a>
+              </div>
+              <div class="mega-col">
+                <h4>Growth &amp; Marketing</h4>
+                <a href="/funnel-website-design"><strong>Funnel &amp; Website Design</strong><span>High-converting luxury funnels from free lead magnets to $30K offers</span></a>
+                <a href="/lead-generation"><strong>Lead Generation Systems</strong><span>Multi-channel AI-powered lead gen that fills your pipeline automatically</span></a>
+                <a href="/seo-local-search"><strong>SEO &amp; Local Search</strong><span>Dominate Google's local pack across every Hawaii market</span></a>
+                <a href="/youtube-content-strategy"><strong>YouTube &amp; Content Strategy</strong><span>Full-service channel management, thumbnails, scripting &amp; SEO</span></a>
+              </div>
             </div>
-            <div class="mega-col">
-              <h4>Growth &amp; Marketing</h4>
-              <a href="/funnel-website-design"><strong>Funnel &amp; Website Design</strong><span>High-converting luxury funnels from free lead magnets to $30K offers</span></a>
-              <a href="/lead-generation"><strong>Lead Generation Systems</strong><span>Multi-channel AI-powered lead gen that fills your pipeline automatically</span></a>
-              <a href="/seo-local-search"><strong>SEO &amp; Local Search</strong><span>Dominate Google's local pack across every Hawaii market</span></a>
-              <a href="/youtube-content-strategy"><strong>YouTube &amp; Content Strategy</strong><span>Full-service channel management, thumbnails, scripting &amp; SEO</span></a>
+            <div class="mega-foot">
+              <span>📞 Call our AI demo line: <a class="tel" href="tel:+18084906238">+1 (808) 490-6238</a></span>
+              <button type="button" class="btn-gold" data-ai-visibility-open>Free AI Visibility Report</button>
             </div>
           </div>
         </div>
@@ -260,7 +273,7 @@ footer.site-footer .container{display:grid;gap:14px}
         <a class="nav-link" href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
       </div>
       <div class="nav-buttons" id="navButtons">
-        <a href="/chatgpt-business" class="btn-gold" aria-current="page">Claim Your ChatGPT Business Profile</a>
+        <button type="button" data-ai-visibility-open class="btn-gold">Free AI Visibility Report</button>
         <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-ghost-gold">Book a Call</a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" type="button" aria-expanded="false">
@@ -276,7 +289,7 @@ footer.site-footer .container{display:grid;gap:14px}
   <a class="nav-link" href="/blog">Blog</a>
   <a class="nav-link" href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
   <div class="nav-buttons">
-    <a href="/chatgpt-business" class="btn-gold">Claim Your ChatGPT Business Profile</a>
+    <button type="button" data-ai-visibility-open class="btn-gold">Free AI Visibility Report</button>
     <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-ghost-gold">Book a Call</a>
   </div>
 </div>
@@ -290,11 +303,11 @@ footer.site-footer .container{display:grid;gap:14px}
       <div class="hero-copy">
         <p class="hero-kicker" data-copy="hero-kicker">Local Hawaiʻi team</p>
         <span class="gold-rule" aria-hidden="true"></span>
-        <h1 data-copy="hero-h1">Ask ChatGPT About Your Business. Is What It Says Right?</h1>
+        <h1 data-copy="hero-h1">Ask <span class="accent">ChatGPT</span> About Your Business</h1>
         <p class="lead" data-copy="hero-sub">When customers ask AI who to call, it answers with whatever it can find about you. On a free 30-minute call, we'll look at it together and show you how to claim and correct your profile.</p>
-        <div class="hero-actions">
-          <a class="btn-gold btn-lg" href="#apply">Book My Free 30-Min Call</a>
-          <button type="button" class="soft-link" data-ai-visibility-open>Prefer to start smaller? Get the free AI Visibility Check</button>
+        <div class="hero-actions hero-actions-row">
+          <button type="button" class="btn-gold btn-lg" data-ai-visibility-open>Free AI Visibility Report</button>
+          <a class="btn-ghost-gold btn-lg" href="#apply">Book My Free 30-Min Call</a>
         </div>
       </div>
     </div>

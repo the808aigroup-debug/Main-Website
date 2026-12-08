@@ -118,7 +118,7 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
     <a class="nav-link" href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
   </div>
   <div class="nav-buttons">
-    <a href="/chatgpt-business" class="btn-gold">Claim Your ChatGPT Business Profile</a>
+    <button type="button" data-ai-visibility-open class="btn-gold">Free AI Visibility Report</button>
     <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-ghost-gold">Book a Call</a>
   </div>
 </div></header>
@@ -134,7 +134,8 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
   <footer>
     <p>${esc(name)} did not email or text this report. ${esc(report.score.disclaimer)}</p>
     ${brand.bookingUrl ? `<p><a href="${esc(brand.bookingUrl)}">Book a call</a></p>` : ""}
-    <p><a href="/chatgpt-business">Want help fixing what this report shows? Learn about Claim Your ChatGPT Business Profile →</a></p>
+    <p><button type="button" class="btn-gold" data-ai-visibility-open>Free AI Visibility Report</button></p>
+    <p><a href="/chatgpt-business">Want help fixing what this report shows? Book a free ChatGPT call →</a></p>
   </footer>
   </div>
 </main>

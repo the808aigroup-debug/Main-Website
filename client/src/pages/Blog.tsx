@@ -251,9 +251,10 @@ export default function Blog() {
             letterSpacing: "0.08em",
             textTransform: "uppercase",
           }}>Book a Free Strategy Call</a>
-          <Link href="/chatgpt-business" style={{
+          <button type="button" data-ai-visibility-open style={{
             border: "1px solid #16B3A6",
             color: "#16B3A6",
+            background: "transparent",
             padding: "0.75rem 2rem",
             borderRadius: "4px",
             fontWeight: 700,
@@ -261,7 +262,8 @@ export default function Blog() {
             textDecoration: "none",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-          }}>Claim Your ChatGPT Business Profile</Link>
+            cursor: "pointer",
+          }}>Free AI Visibility Report</button>
         </div>
       </section>
 

@@ -2,7 +2,7 @@
   if (window.__aiVisibilityCheck) return;
   window.__aiVisibilityCheck = true;
 
-  var LABEL = "See your AI Visibility Report";
+  var LABEL = "Free AI Visibility Report";
   var config = {
     areaLabel: "Island",
     areas: ["Oahu", "Maui", "Hawaii Island", "Kauai", "Molokai", "Lanai"],
