@@ -594,7 +594,7 @@ h1,h2,h3,h4,h5,h6,.section-heading,.hero h1,.video-heading,.logo,.logo-box,.logo
             </div>
             <div class="form-field">
               <label for="phone">Phone Number *</label>
-              <input type="tel" id="phone" name="phone" placeholder="(808) 555-0100" required>
+              <input type="tel" id="phone" name="phone" placeholder="Phone number" required>
             </div>
             <div class="form-field">
               <label for="business">Business Name *</label>

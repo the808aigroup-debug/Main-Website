@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { MOTION_COLUMN, PHOTO_COLUMN } from "@/salty/catalog";
 
@@ -30,6 +30,11 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
   const [solid, setSolid] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute("data-site", "salty");
+    return () => document.documentElement.removeAttribute("data-site");
+  }, []);
+
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
@@ -44,7 +49,7 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
   }, []);
 
   return (
-    <>
+    <div className="salty">
       <a className="stm-skip" href="#content" style={{ position: "absolute", left: 12, top: -40 }}>Skip to content</a>
       <header className={solid || open ? "site-header scrolled" : "site-header"} id="siteHeader">
         <div className="container nav-inner" id="navInner">
@@ -82,10 +87,10 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
                   </div>
                 </div>
                 <div className="mega-foot">
-                  <p>Call the line on saltytrades.com: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a> [CONFIRM]</p>
+                  <p>Call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a></p>
                   <div className="mega-actions">
-                    <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
                     <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
+                    <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
                   </div>
                 </div>
               </div>
@@ -95,8 +100,8 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
             <a className="nav-link" href="/#contact">Contact</a>
           </nav>
           <div className="nav-buttons" id="navButtons">
-            <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
             <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
+            <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
           </div>
         </div>
       </header>
@@ -106,7 +111,7 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
           <Link key={item.slug} className="nav-link" href={`/services/${item.slug}`}>{item.name}</Link>
         ))}
         <a className="nav-link" href="/#process">Process</a>
-        <a className="nav-link" href={PHONE_HREF}>{PHONE_DISPLAY} [CONFIRM]</a>
+        <a className="nav-link" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
         <div className="nav-buttons">
           <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
           <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
@@ -117,7 +122,7 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
         <div className="container">
           <div>
             <strong style={{ color: "#fff", fontFamily: "Anton, Impact, sans-serif", letterSpacing: ".04em" }}>SALTY TRADES MEDIA</strong>
-            <p>Maui listing photography, property video, and architectural imagery. Phone {PHONE_DISPLAY} [CONFIRM]. Inbox SaltyTradesMedia@gmail.com [CONFIRM].</p>
+            <p>Maui listing photography, property video, and architectural imagery. Phone {PHONE_DISPLAY}. Inbox SaltyTradesMedia@gmail.com.</p>
           </div>
           <div>
             <Link href="/services">All services</Link><br />
@@ -130,6 +135,6 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
         <i aria-hidden="true">🎙</i>
         Talk to AI
       </button>
-    </>
+    </div>
   );
 }

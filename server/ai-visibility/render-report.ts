@@ -96,7 +96,7 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
 <body>
 <header class="bar"><div class="in">
   <a class="brand" href="/">${esc(name)}</a>
-  <button type="button" data-ai-visibility-open style="background:var(--teal);color:var(--ink);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;font-family:inherit;">See your AI Visibility Report</button>
+  <button type="button" data-ai-visibility-open style="background:var(--teal);color:var(--ink);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;font-family:inherit;">Free listing media check</button>
 </div></header>
 <section class="hero"><div class="in" style="width:min(960px, calc(100% - 32px));margin:0 auto;">
   <p class="eyebrow">${report.variant === "B" ? "ChatGPT report" : "Google listing report"} · ${esc(report.mode === "sample" ? "Sample" : "Live")}</p>

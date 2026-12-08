@@ -47,7 +47,22 @@
     return window.matchMedia("(max-width: 800px)").matches;
   }
 
+  function saltyOn() {
+    return document.documentElement.getAttribute("data-site") === "salty";
+  }
+
+  function clearInjected() {
+    document.querySelectorAll("[data-ai-visibility-bar]").forEach(function (node) { node.remove(); });
+    document.querySelectorAll("[data-ai-visibility-cta]").forEach(function (node) {
+      if (!node.hasAttribute("data-ai-visibility-open")) node.remove();
+    });
+  }
+
   function inject() {
+    if (!saltyOn()) {
+      clearInjected();
+      return;
+    }
     if (document.querySelector("[data-ai-visibility-open]")) {
       document.querySelectorAll("[data-ai-visibility-bar]").forEach(function (node) { node.remove(); });
       document.querySelectorAll("[data-ai-visibility-cta]").forEach(function (node) {

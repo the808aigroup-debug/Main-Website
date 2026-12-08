@@ -5,7 +5,7 @@ import { SALTY_SERVICES } from "@/salty/catalog";
 const steps = [
   { n: "1", title: "Tell us the property", body: "Address, timing, and which media you need. Nothing is booked until that is confirmed." },
   { n: "2", title: "We shoot", body: "Photography, video, drone, or a tour, only for the services you asked for." },
-  { n: "3", title: "You get the files", body: "Delivery timing is [CONFIRM]. This page does not promise a same-day turnaround." },
+  { n: "3", title: "You get the files", body: "The delivery date is set when the shoot is booked." },
 ];
 
 export default function SnapshotHome() {
@@ -31,7 +31,7 @@ export default function SnapshotHome() {
         <div className="container sec-head">
           <p className="eyebrow">Our approach</p>
           <h2>Show the property. Do not invent the result.</h2>
-          <p>We photograph and film listings, rentals, interiors, and architecture. Prices, turnaround, and which tour product we deliver are marked [CONFIRM] until they are checked against the current rate card.</p>
+          <p>We photograph and film listings, rentals, interiors, and architecture. Pricing is covered on the call.</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ export default function SnapshotHome() {
           <div className="sec-head">
             <p className="eyebrow">What we shoot</p>
             <h2>Eight ways we show a property</h2>
-            <p>These names come from saltytrades.com and the company description. Anything still uncertain is marked [CONFIRM].</p>
+            <p>Photography, video, aerial work, and a walkthrough tour.</p>
           </div>
           <div className="include-grid">
             {SALTY_SERVICES.slice(0, 6).map((item) => (
