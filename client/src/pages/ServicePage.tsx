@@ -126,7 +126,7 @@ function Hero({ crumb, copy }: { crumb: string; copy: Copy }) {
         <p className="hero-subtext">{copy.intro}</p>
         <div className="hero-cta">
           <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
-          <Link href="/book" className="btn-outline">Book a Call</Link>
+          <Link href="/book" className="btn-outline">Book the Shoot</Link>
         </div>
       </div>
     </section>
@@ -162,7 +162,7 @@ function Body({ service, copy }: { service: SaltyService; copy: Copy }) {
       </section>
       <section className="quote-section">
         <div className="container">
-          <p>The pictures show the property. They are not a promise that it will sell.</p>
+          <p>The listing, the way a buyer walks through it.</p>
         </div>
       </section>
       <section className="use-cases">
@@ -182,7 +182,7 @@ function Body({ service, copy }: { service: SaltyService; copy: Copy }) {
       <section className="notes-section">
         <div className="container">
           <h2 className="section-heading">Client <em>notes</em></h2>
-          <p>This demo does not show client quotes, star ratings, or review counts.</p>
+          <p>Rooms, light, and the approach to the property.</p>
         </div>
       </section>
       <section className="faq-section">
@@ -191,15 +191,11 @@ function Body({ service, copy }: { service: SaltyService; copy: Copy }) {
           <div className="faq">
             <details open>
               <summary>What does it cost?</summary>
-              <p>Ask about pricing on the call. This page does not list a rate.</p>
-            </details>
-            <details>
-              <summary>When do the files come back?</summary>
-              <p>The delivery date is set when the shoot is booked.</p>
+              <p>Pricing depends on the property and the media you want. We'll quote it on the call.</p>
             </details>
             <details>
               <summary>Do you promise more showings?</summary>
-              <p>No. The media shows the property. It does not promise showings or a sale.</p>
+              <p>No. We will not promise the listing will sell faster.</p>
             </details>
           </div>
         </div>
@@ -207,10 +203,10 @@ function Body({ service, copy }: { service: SaltyService; copy: Copy }) {
       <section className="cta-section" id="contact">
         <div className="container">
           <h2 className="section-heading">Ready when you are</h2>
-          <p>Start with the free check, or book a call to talk through the shoot.</p>
+          <p>Start with the free check, or book the shoot.</p>
           <div className="hero-cta" style={{ marginTop: 24 }}>
             <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
-            <Link href="/book" className="btn-outline">Book a Call</Link>
+            <Link href="/book" className="btn-outline">Book the Shoot</Link>
           </div>
         </div>
       </section>
@@ -245,7 +241,7 @@ export function ServicesIndex() {
             <p className="hero-subtext">Photography, video, aerial work, and a walkthrough tour. Open any service for the same page layout.</p>
             <div className="hero-cta">
               <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
-              <Link href="/book" className="btn-outline">Book a Call</Link>
+              <Link href="/book" className="btn-outline">Book the Shoot</Link>
             </div>
           </div>
         </section>

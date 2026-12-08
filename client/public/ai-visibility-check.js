@@ -223,7 +223,7 @@
     form.appendChild(field("text", "aiv-name", "Name", "name"));
     form.appendChild(field("email", "aiv-email", "Email", "email"));
     form.appendChild(field("tel", "aiv-phone", "Phone", "tel"));
-    form.appendChild(field("text", "aiv-business", "Business name", "organization"));
+    form.appendChild(field("text", "aiv-business", "Property address", "street-address"));
     form.appendChild(areaField());
     var consent = el("div", { class: "aiv-consent" });
     var box = el("input", { type: "checkbox", id: "aiv-sms", name: "smsConsent" });
@@ -377,7 +377,7 @@
     };
     if (!payload.variant) return say("Choose a photo pass or a tour pass first.");
     if (payload.firstName.length < 2 || !payload.email || payload.phone.replace(/\D/g, "").length < 10 || payload.businessName.length < 2 || !payload.island) {
-      return say("Add your name, email, phone, business name, and " + config.areaLabel.toLowerCase() + ".");
+      return say("Add your name, email, phone, property address, and " + config.areaLabel.toLowerCase() + ".");
     }
     button.disabled = true;
     say("Building your report…");
@@ -397,16 +397,16 @@
           say((result.json && result.json.error) || "Something went wrong. Please try again.");
           return;
         }
-        if (!result.json.reportId) {
-          closeModal();
-          return;
+        var done = root.querySelector("[data-aiv-step='done']");
+        if (!done) {
+          done = el("div", { "data-aiv-step": "done" });
+          done.appendChild(el("p", { text: "We have your name, email, and property address. Your sample is a labeled example." }));
+          var book = el("a", { class: "aiv-submit", href: "/book", style: "display:block;text-align:center;text-decoration:none" });
+          book.textContent = "Book the Shoot";
+          done.appendChild(book);
+          root.querySelector(".aiv-dialog").appendChild(done);
         }
-        var next = variant === "B" ? "/listing-media/sample-tour" : "/listing-media/sample";
-        try {
-          (window.top || window).location.href = next;
-        } catch (err) {
-          window.location.href = next;
-        }
+        showStep("done");
       })
       .catch(function () {
         button.disabled = false;

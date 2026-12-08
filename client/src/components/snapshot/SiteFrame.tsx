@@ -90,7 +90,7 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
                   <p>Call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a></p>
                   <div className="mega-actions">
                     <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
-                    <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
+                    <Link href="/book" className="btn-ghost-gold">Book the Shoot</Link>
                   </div>
                 </div>
               </div>
@@ -101,7 +101,7 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
           </nav>
           <div className="nav-buttons" id="navButtons">
             <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
-            <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
+            <Link href="/book" className="btn-ghost-gold">Book the Shoot</Link>
           </div>
         </div>
       </header>
@@ -114,7 +114,7 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
         <a className="nav-link" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
         <div className="nav-buttons">
           <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
-          <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
+          <Link href="/book" className="btn-ghost-gold">Book the Shoot</Link>
         </div>
       </div>
       <main id="content">{children}</main>
@@ -126,12 +126,12 @@ export default function SiteFrame({ children, title }: { children: ReactNode; ti
           </div>
           <div>
             <Link href="/services">All services</Link><br />
-            <Link href="/book">Book a Call</Link><br />
+            <Link href="/book">Book the Shoot</Link><br />
             <Link href="/listing-media/sample">Sample media check</Link>
           </div>
         </div>
       </footer>
-      <button type="button" className="talk" disabled aria-disabled="true" title="Demo only. No live agent is connected.">
+      <button type="button" className="talk" disabled aria-disabled="true" title="Demo only. This assistant does not quote a price or a delivery date. Call (808) 633-0482.">
         <i aria-hidden="true">🎙</i>
         Talk to AI
       </button>

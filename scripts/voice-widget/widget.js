@@ -11,9 +11,10 @@
 
   var script = document.currentScript || document.querySelector('script[data-808-voice]');
   var AGENT_ID = (script && script.getAttribute('data-agent-id')) || window.VOICE_AGENT_ID || '';
-  var BOOKING = window.BOOKING_URL || '#booking';
-  var PHONE = '';
-  var PHONE_LABEL = 'Phone not connected';
+  var BOOKING = window.BOOKING_URL || '/book';
+  var PHONE = '+18086330482';
+  var PHONE_LABEL = '(808) 633-0482';
+  var LIMITS = 'This assistant does not quote a price or a delivery date. Call (808) 633-0482.';
 
   var css = `
   #v808-root{--navy:#0A1F2D;--ocean:#123455;--aqua:#16B3A6;--aqua2:#7FE3D8;font-family:Inter,'Helvetica Neue',Arial,sans-serif;}
@@ -81,10 +82,10 @@
       '<div id="v808-body">' +
         '<div id="v808-orb">' + mic + '</div>' +
         '<div id="v808-status">Talk with our AI receptionist</div>' +
-        '<div id="v808-sub">Ask what we do, or leave your info for a free strategy call.</div>' +
+        '<div id="v808-sub">' + LIMITS + '</div>' +
         '<button id="v808-go" type="button">Start talking</button>' +
-        '<div id="v808-alt"><a id="v808-book" href="#" target="_blank" rel="noopener">Book a Call</a><a href="tel:' + PHONE + '">Call ' + PHONE_LABEL + '</a></div>' +
-        '<div id="v808-fine">You\u2019re talking to an AI assistant. Your browser will ask to use your microphone. Conversations may be recorded to follow up with you.</div>' +
+        '<div id="v808-alt"><a id="v808-book" href="/book" rel="noopener">Book the Shoot</a><a href="tel:' + PHONE + '">Call ' + PHONE_LABEL + '</a></div>' +
+        '<div id="v808-fine">' + LIMITS + ' Your browser will ask to use your microphone.</div>' +
       '</div>' +
     '</div>';
   (document.body || document.documentElement).appendChild(root);
@@ -108,7 +109,7 @@
 
   async function start() {
     if (starting || conv) return;
-    if (!AGENT_ID) { setState('Not connected yet', 'Please use Book a Call or call us below.'); return; }
+    if (!AGENT_ID) { setState('Not connected yet', LIMITS); return; }
     starting = true;
     var b = $('v808-go'); b.disabled = true; b.textContent = 'Connecting\u2026';
     setState('Connecting\u2026', 'Allow microphone access when your browser asks.');
@@ -133,7 +134,7 @@
       conv = null; setBtn(false);
       var denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
       setState(denied ? 'Microphone is blocked' : 'Couldn\u2019t connect right now',
-        denied ? 'Allow the microphone in your browser settings, or use the buttons below.' : 'Please try again, or use Book a Call below.');
+        denied ? 'Allow the microphone in your browser settings, or call (808) 633-0482.' : LIMITS);
     } finally { starting = false; }
   }
   async function stop() {
@@ -143,7 +144,7 @@
   }
 
   $('v808-btn').addEventListener('click', function () { root.classList.add('open'); $('v808-close').focus(); });
-  $('v808-close').addEventListener('click', function () { root.classList.remove('open'); stop(); setState('Talk with our AI receptionist', 'Ask what we do, or leave your info for a free strategy call.'); });
+  $('v808-close').addEventListener('click', function () { root.classList.remove('open'); stop(); setState('Talk with our AI receptionist', LIMITS); });
   $('v808-go').addEventListener('click', function () { conv ? stop() : start(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open')) $('v808-close').click(); });
 })();

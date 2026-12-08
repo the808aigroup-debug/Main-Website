@@ -16,7 +16,6 @@ export const SALTY_SERVICES: SaltyService[] = [
     name: "Listing photography",
     column: "photo",
     summary: "Magazine-style photos for a real estate listing.",
-    badge: "MOST POPULAR",
     icon: "📷",
     source: "saltytrades.com/real-estate-1",
   },

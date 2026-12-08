@@ -22,7 +22,7 @@ export default function OfferPage() {
               Free listing media check
             </button>
             <Link href="/book" className="btn-ghost-white">
-              Book a Call
+              Book the Shoot
             </Link>
           </div>
         </div>

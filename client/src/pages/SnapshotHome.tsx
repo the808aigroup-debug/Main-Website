@@ -5,7 +5,7 @@ import { SALTY_SERVICES } from "@/salty/catalog";
 const steps = [
   { n: "1", title: "Tell us the property", body: "Address, timing, and which media you need. Nothing is booked until that is confirmed." },
   { n: "2", title: "We shoot", body: "Photography, video, drone, or a tour, only for the services you asked for." },
-  { n: "3", title: "You get the files", body: "The delivery date is set when the shoot is booked." },
+  { n: "3", title: "You get the files", body: "You get the files from the shoot." },
 ];
 
 export default function SnapshotHome() {
@@ -18,10 +18,10 @@ export default function SnapshotHome() {
           <div className="hero-copy">
             <p className="hero-kicker">Salty Trades Media</p>
             <h1>The work that gets a listing seen</h1>
-            <p className="lead">Maui listing photography, cinematic property video, and architectural imagery. A free listing media check shows a sample of how we look at what is already online. It is not a promise of a sale.</p>
+            <p className="lead">Maui listing photography, cinematic property video and architectural imagery. Not sure what your listing needs? Start with a free listing media check.</p>
             <div className="hero-actions">
               <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
-              <Link href="/book" className="btn-ghost-gold">Book a Call</Link>
+              <Link href="/book" className="btn-ghost-gold">Book the Shoot</Link>
             </div>
           </div>
         </div>
@@ -30,8 +30,8 @@ export default function SnapshotHome() {
       <section className="band band-navy band-pad" id="approach">
         <div className="container sec-head">
           <p className="eyebrow">Our approach</p>
-          <h2>Show the property. Do not invent the result.</h2>
-          <p>We photograph and film listings, rentals, interiors, and architecture. Pricing is covered on the call.</p>
+          <h2>Show the property as it really is.</h2>
+          <p>We photograph and film listings, rentals, interiors, and architecture.</p>
         </div>
       </section>
 
@@ -78,7 +78,7 @@ export default function SnapshotHome() {
           <div className="sec-head">
             <p className="eyebrow">Free listing media check</p>
             <h2>See a sample before you book</h2>
-            <p>The check is a labeled sample. It does not crawl a live listing and it does not promise more inquiries.</p>
+            <p>See how we review a listing's photos, video and tour, using a sample. Then book a call for yours.</p>
           </div>
           <div className="center">
             <button type="button" className="btn-gold" data-ai-visibility-open>Free listing media check</button>
