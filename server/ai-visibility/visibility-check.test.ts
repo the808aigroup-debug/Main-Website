@@ -95,6 +95,10 @@ describe("visibility form", () => {
     expect(html).toContain("does not promise a ranking");
     expect(html).toContain("This is an example report. Your real report shows ChatGPT's actual answer, dated.");
     expect(html).toContain("application/ld+json");
+    expect(html).toContain('href="/chatgpt-business"');
+    expect(html).toContain("Free AI Visibility Report");
+    expect(html).toContain('data-ai-visibility-open');
+    expect(html).toContain("Book a free ChatGPT call");
     expect(html).not.toMatch(/OPENAI_API_KEY|API key|ChatGPT was not called|you will rank|guarantee a ranking|will be recommended/i);
     spy.mockRestore();
   });
