@@ -62,3 +62,6 @@ select.vdm-input{appearance:none;background-image:linear-gradient(45deg,transpar
 .vdm-mode.is-off{opacity:.65;cursor:not-allowed;}
 .vdm-handoff{margin:0;font-size:14px;line-height:1.5;color:var(--vdm-white);background:rgba(191,128,255,.12);border:1px solid var(--vdm-hl);border-radius:12px;padding:10px 12px;}
 @media (min-width:640px){.vdm-modes{grid-template-columns:1fr 1fr;}}
+
+.vdm-reg{margin:0;font-size:13px;line-height:1.5;color:var(--vdm-white);background:rgba(255,255,255,.06);border:1px solid var(--vdm-hl);border-radius:12px;padding:10px 12px;}
+.vdm-reg[hidden]{display:none;}

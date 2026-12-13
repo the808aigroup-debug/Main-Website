@@ -3,10 +3,10 @@
 import { track, listenForBooking } from "./tracking.js";
 import { sanitizeBusinessName, MAX_BUSINESS_NAME } from "./sanitize.mjs";
 
-var FALLBACK_INDUSTRIES = [
-  { slug: "auto-detailing", label: "Auto Detailing" }, { slug: "real-estate", label: "Real Estate" },
-  { slug: "hvac-plumbing", label: "HVAC & Plumbing" }, { slug: "construction", label: "Construction" },
-  { slug: "general-business", label: "General Business" }];
+var FALLBACK_INDUSTRIES = [{"slug": "auto-detailing", "label": "Auto Detailing", "regulated": false}, {"slug": "automotive-repair", "label": "Automotive Repair", "regulated": false}, {"slug": "real-estate", "label": "Real Estate", "regulated": false}, {"slug": "property-management", "label": "Property Management", "regulated": false}, {"slug": "hvac", "label": "HVAC", "regulated": false}, {"slug": "plumbing", "label": "Plumbing", "regulated": false}, {"slug": "construction", "label": "Construction", "regulated": false}, {"slug": "roofing", "label": "Roofing", "regulated": false}, {"slug": "electrical", "label": "Electrical", "regulated": false}, {"slug": "landscaping", "label": "Landscaping", "regulated": false}, {"slug": "pool-services", "label": "Pool Services", "regulated": false}, {"slug": "dental", "label": "Dental", "regulated": true}, {"slug": "medical", "label": "Medical", "regulated": true}, {"slug": "med-spas", "label": "Med Spas", "regulated": true}, {"slug": "salons-spas", "label": "Salons & Spas", "regulated": false}, {"slug": "restaurants", "label": "Restaurants", "regulated": false}, {"slug": "hotels", "label": "Hotels", "regulated": false}, {"slug": "tourism", "label": "Tourism", "regulated": false}, {"slug": "professional-services", "label": "Professional Services", "regulated": true}, {"slug": "general-business", "label": "Other Businesses", "regulated": false}];
+var FALLBACK_ALIASES = {"hvac-plumbing":"hvac"};
+var ALIASES = FALLBACK_ALIASES;
+var REG_NOTE = "Administrative and scheduling demo only. The AI receptionist does not give medical, legal or other professional advice, and for urgent concerns it tells callers to call 911 or their provider.";
 var STATUS = { idle: "Idle", mic: "Requesting Mic", connecting: "Connecting", speaking: "Live \u2014 AI Speaking",
   listening: "Live \u2014 Listening", ended: "Ended", cap: "Guardrail Cap Reached", error: "Couldn\u2019t start", limited: "Demo limit reached" };
 
@@ -33,6 +33,7 @@ export function mountVoiceDemo(root) {
     '  <label class="vdm-label" for="vdm-name">Business name <span class="vdm-opt">(optional)</span></label>' +
     '  <input id="vdm-name" class="vdm-input" type="text" autocomplete="organization" maxlength="' + MAX_BUSINESS_NAME + '" placeholder="e.g. Kai Shine Detailing (leave blank for a sample business)">' +
     '  <p class="vdm-preview" id="vdm-name-preview" aria-live="polite"></p>' +
+    '  <p class="vdm-reg" id="vdm-reg" hidden role="note"></p>' +
     '  <label class="vdm-consent"><input type="checkbox" id="vdm-consent"> <span>I understand I\u2019ll be talking to an <b>AI receptionist</b> (not a person), I allow microphone access, and this demo conversation may be recorded for quality. Demo uses fictional business info \u2014 please don\u2019t share sensitive personal information.</span></label>' +
     '  <button type="button" class="vdm-btn vdm-btn-primary" id="vdm-start" disabled>Start My AI Receptionist Demo</button>' +
     ' </div>' +
@@ -62,7 +63,8 @@ export function mountVoiceDemo(root) {
   if (debug) window.addEventListener("vdm:track", function (e) { var li = el("li", null); li.textContent = e.detail.name + " " + JSON.stringify(e.detail.props); $("vdm-events").appendChild(li); });
   listenForBooking(function () { return { industry: st.industry }; });
 
-  function fill(list) { list.forEach(function (i) { var o = el("option", { value: i.slug }); o.textContent = i.label; sel.appendChild(o); }); }
+  function fill(list) { list.forEach(function (i) { var o = el("option", { value: i.slug }); o.textContent = i.label; if (i.regulated) o.setAttribute("data-reg", "1"); sel.appendChild(o); }); }
+  function regNote() { var o = sel.selectedOptions && sel.selectedOptions[0], p = $("vdm-reg"); if (o && o.getAttribute("data-reg")) { p.textContent = REG_NOTE; p.hidden = false; } else { p.textContent = ""; p.hidden = true; } }
   function modeVal() { var m = root.querySelector('input[name="vdm-mode"]:checked'); return m ? m.value : "quick"; }
   function setLiveAvailable(ok) {
     var r = $("vdm-mode-live"); r.disabled = !ok;
@@ -70,19 +72,20 @@ export function mountVoiceDemo(root) {
   }
   function prefill() {
     var q = new URLSearchParams(location.search), ind = q.get("industry"), bn = q.get("bn");
+    if (ind && Object.prototype.hasOwnProperty.call(ALIASES, ind)) ind = ALIASES[ind];
     if (ind && [].some.call(sel.options, function (o) { return o.value === ind; })) {
-      sel.value = ind; st.industry = ind; st.label = sel.options[sel.selectedIndex].textContent;
+      sel.value = ind; st.industry = ind; st.label = sel.options[sel.selectedIndex].textContent; regNote();
       track("demo_industry_selected", { industry: ind, source: q.get("src") === "report-card" ? "report_card_handoff" : "url" });
     }
     if (bn) { var r = sanitizeBusinessName(bn); if (r.value) { nameIn.value = r.value; nameIn.dispatchEvent(new Event("input")); } }
     if (q.get("src") === "report-card" && (ind || bn)) { $("vdm-handoff").hidden = false; }
     ready();
   }
-  fetch(api, { method: "GET" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { fill(j.industries); setLiveAvailable(!!j.live_available); prefill(); }).catch(function () { fill(FALLBACK_INDUSTRIES); setLiveAvailable(false); prefill(); });
+  fetch(api, { method: "GET" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { if (j.aliases) ALIASES = j.aliases; fill(j.industries); setLiveAvailable(!!j.live_available); prefill(); }).catch(function () { fill(FALLBACK_INDUSTRIES); setLiveAvailable(false); prefill(); });
 
   function ready() { startBtn.disabled = !(sel.value && consent.checked); }
   sel.addEventListener("change", function () {
-    ready(); if (!sel.value) return;
+    ready(); regNote(); if (!sel.value) return;
     st.industry = sel.value; st.label = sel.options[sel.selectedIndex].textContent;
     track("demo_industry_selected", { industry: sel.value });
   });

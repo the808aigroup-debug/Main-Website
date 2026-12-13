@@ -27,7 +27,13 @@ async function incr(key, ttlSec) {
 }
 
 export function publicIndustries() {
-  return CONFIG.industries.filter(function (i) { return i.enabled; }).map(function (i) { return { slug: i.slug, label: i.label }; });
+  return CONFIG.industries.filter(function (i) { return i.enabled; }).map(function (i) { return { slug: i.slug, label: i.label, regulated: !!i.regulated }; });
+}
+
+export function resolveSlug(s) {
+  if (typeof s !== "string") return "";
+  var a = CONFIG.aliases || {};
+  return Object.prototype.hasOwnProperty.call(a, s) ? a[s] : s;
 }
 
 export function buildDynamicVariables(ind, businessName) {
@@ -41,6 +47,12 @@ export function buildDynamicVariables(ind, businessName) {
     industry_booking_scenario: ind.industry_booking_scenario,
     industry_qualification_questions: ind.industry_qualification_questions,
     fictional_business_details: ind.fictional_details,
+    primary_demo: ind.primary_demo || "",
+    industry_guardrails: ind.industry_guardrails || "",
+    industry_urgent_script: ind.industry_urgent_script || "",
+    primary_demo: ind.primary_demo || "",
+    industry_guardrails: ind.industry_guardrails || "",
+    industry_urgent_script: ind.industry_urgent_script || "",
     demo_mode: CONFIG.demo_mode
   };
 }
@@ -72,13 +84,13 @@ async function readBody(req) {
 }
 
 export default async function handler(req, res) {
-  if (req.method === "GET") return send(res, 200, { industries: publicIndustries(), max_duration_seconds: MAX_SECONDS, live_available: env("DEMO_LIVE_ENABLED", "false") === "true" && !!env("ELEVENLABS_API_KEY") && !!env("ELEVENLABS_DEMO_AGENT_ID") });
+  if (req.method === "GET") return send(res, 200, { industries: publicIndustries(), aliases: CONFIG.aliases || {}, max_duration_seconds: MAX_SECONDS, live_available: env("DEMO_LIVE_ENABLED", "false") === "true" && !!env("ELEVENLABS_API_KEY") && !!env("ELEVENLABS_DEMO_AGENT_ID") });
   if (req.method !== "POST") return send(res, 405, { error: "method_not_allowed" }, { Allow: "GET, POST" });
   if (!originAllowed(req)) return send(res, 403, { error: "origin_not_allowed" });
   var body = await readBody(req);
   if (!body) return send(res, 400, { error: "invalid_json" });
 
-  var ind = CONFIG.industries.find(function (i) { return i.enabled && i.slug === body.industry; });
+  var ind = CONFIG.industries.find(function (i) { return i.enabled && i.slug === resolveSlug(body.industry); });
   if (!ind) return send(res, 400, { error: "invalid_industry" });
   if (body.consent !== true) return send(res, 400, { error: "consent_required" });
   var bn = sanitizeBusinessName(body.business_name);
