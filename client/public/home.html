@@ -17,6 +17,7 @@
       defer
       src="https://manus-analytics.com/umami"
       data-website-id="9c9419f1-1a02-4d96-80a9-33a6193dc549"></script>
+<link rel="stylesheet" href="/voice-demo/voice-demo.css">
 </head>
 <body>
 <header class="m-header" id="home">
@@ -136,22 +137,17 @@
  </div>
 </section>
 
-<!-- 6. Voice AI demo -->
+<!-- 6. Voice AI demo (Dynamic Voice AI Demo module, /voice-demo/) -->
 <section class="m-band m-band-feature" id="voice-demo" aria-label="Voice AI demonstration">
  <div class="m-wrap">
   <div class="m-grid m-g2">
    <div>
-    <p class="m-eyebrow">Hear it for yourself</p>
-    <h2 class="m-h" style="font-size:clamp(38px,5vw,64px)">Talk to our <span class="m-hl">AI receptionist.</span></h2>
-    <p class="m-p" style="margin-top:20px">Start a live conversation in your browser, or call the demo line and hear how it handles a real call.</p>
+    <p class="m-eyebrow">Hear it for your industry</p>
+    <h2 class="m-h" style="font-size:clamp(38px,5vw,64px)">Talk to <span class="m-hl">your</span> AI receptionist.</h2>
+    <p class="m-p" style="margin-top:20px">Pick your industry, add your business name, and hear how an AI receptionist answers, qualifies and books your callers, live in your browser.</p>
+    <p class="m-note" style="margin-top:18px">3-minute demo with fictional business info. Nothing is booked, transferred, texted or emailed.</p>
    </div>
-   <div class="m-demo">
-    <p class="m-eyebrow" style="margin:0">Live in your browser</p>
-    <a class="m-btn m-btn-primary" href="/ai-receptionist#mikey-hero" data-top style="width:100%;margin-top:14px">Experience Our Voice AI</a>
-    <p class="m-eyebrow" style="margin:30px 0 0">AI demo line</p>
-    <a class="m-line" href="tel:+18084906238">(808) 490-6238</a>
-    <p class="m-note">Calls are answered by AI. Please don't share sensitive personal information.</p>
-   </div>
+   <div data-808-voice-demo data-api="/api/voice-demo/session" data-booking-url="https://api.leadconnectorhq.com/widget/booking/XGsxCvjIumZRsgBGU6eW" data-sdk="/voice-widget-sdk.js"></div>
   </div>
  </div>
 </section>
@@ -231,5 +227,6 @@
  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('is-open');b.setAttribute('aria-expanded','false');b.textContent='☰';});});}
 })();
 </script>
+<script type="module" src="/voice-demo/voice-demo.js"><\/script>
 </body>
 </html>
