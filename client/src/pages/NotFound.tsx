@@ -21,9 +21,9 @@ export default function NotFound() {
             </div>
           </div>
 
-          <h1 className="text-4xl text-[#0A1F2D] mb-2" style={{ fontFamily: "Anton, Impact, sans-serif", fontWeight: 400 }}>404</h1>
+          <h1 className="text-4xl text-[#100B19] mb-2" style={{ fontFamily: "Anton, Impact, sans-serif", fontWeight: 400 }}>404</h1>
 
-          <h2 className="text-xl text-[#123455] mb-4" style={{ fontFamily: "Anton, Impact, sans-serif", fontWeight: 400 }}>
+          <h2 className="text-xl text-[#28163D] mb-4" style={{ fontFamily: "Anton, Impact, sans-serif", fontWeight: 400 }}>
             Page Not Found
           </h2>
 
@@ -36,7 +36,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
               onClick={handleGoHome}
-              className="bg-[#0A1F2D] hover:bg-[#123455] text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
+              className="bg-[#100B19] hover:bg-[#28163D] text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
             >
               <Home className="w-4 h-4 mr-2" />
               Go Home

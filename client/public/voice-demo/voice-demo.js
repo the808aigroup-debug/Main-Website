@@ -21,8 +21,13 @@ export function mountVoiceDemo(root) {
   root.classList.add("vdm");
   root.innerHTML =
     '<div class="vdm-card">' +
-    ' <div class="vdm-badge" id="vdm-badge" role="note"><b>Preview mode</b> Live ElevenLabs voice connects automatically once the master demo agent ID, the server-side key and active ElevenLabs billing are enabled. Until then this runs an interactive dry-run walkthrough.</div>' +
+    ' <div class="vdm-badge" id="vdm-badge" role="note"><b>Preview build</b> Quick Preview is a free scripted walkthrough. Live AI Test Drive switches on once the demo agent, server key and ElevenLabs billing are approved.</div>' +
     ' <div class="vdm-setup" id="vdm-setup">' +
+    '  <p class="vdm-handoff" id="vdm-handoff" hidden>We filled in your industry and business name from your AI Business Report Card. Change anything you like.</p>' +
+    '  <fieldset class="vdm-modes"><legend class="vdm-label">Choose your demo</legend>' +
+    '   <label class="vdm-mode"><input type="radio" name="vdm-mode" value="quick" checked> <span><b>Quick Preview</b><em>Free scripted walkthrough · no mic needed</em></span></label>' +
+    '   <label class="vdm-mode" id="vdm-live-opt"><input type="radio" name="vdm-mode" value="live" id="vdm-mode-live"> <span><b>Live AI Test Drive</b><em id="vdm-live-note">Talk to the AI receptionist with your voice</em></span></label>' +
+    '  </fieldset>' +
     '  <label class="vdm-label" for="vdm-industry">Your industry</label>' +
     '  <select id="vdm-industry" class="vdm-input" required><option value="">Select your industry</option></select>' +
     '  <label class="vdm-label" for="vdm-name">Business name <span class="vdm-opt">(optional)</span></label>' +
@@ -58,7 +63,22 @@ export function mountVoiceDemo(root) {
   listenForBooking(function () { return { industry: st.industry }; });
 
   function fill(list) { list.forEach(function (i) { var o = el("option", { value: i.slug }); o.textContent = i.label; sel.appendChild(o); }); }
-  fetch(api, { method: "GET" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { fill(j.industries); }).catch(function () { fill(FALLBACK_INDUSTRIES); });
+  function modeVal() { var m = root.querySelector('input[name="vdm-mode"]:checked'); return m ? m.value : "quick"; }
+  function setLiveAvailable(ok) {
+    var r = $("vdm-mode-live"); r.disabled = !ok;
+    if (!ok) { $("vdm-live-note").textContent = "Coming soon — live voice isn’t switched on yet"; root.querySelector('input[name="vdm-mode"][value="quick"]').checked = true; $("vdm-live-opt").classList.add("is-off"); }
+  }
+  function prefill() {
+    var q = new URLSearchParams(location.search), ind = q.get("industry"), bn = q.get("bn");
+    if (ind && [].some.call(sel.options, function (o) { return o.value === ind; })) {
+      sel.value = ind; st.industry = ind; st.label = sel.options[sel.selectedIndex].textContent;
+      track("demo_industry_selected", { industry: ind, source: q.get("src") === "report-card" ? "report_card_handoff" : "url" });
+    }
+    if (bn) { var r = sanitizeBusinessName(bn); if (r.value) { nameIn.value = r.value; nameIn.dispatchEvent(new Event("input")); } }
+    if (q.get("src") === "report-card" && (ind || bn)) { $("vdm-handoff").hidden = false; }
+    ready();
+  }
+  fetch(api, { method: "GET" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { fill(j.industries); setLiveAvailable(!!j.live_available); prefill(); }).catch(function () { fill(FALLBACK_INDUSTRIES); setLiveAvailable(false); prefill(); });
 
   function ready() { startBtn.disabled = !(sel.value && consent.checked); }
   sel.addEventListener("change", function () {
@@ -107,14 +127,13 @@ export function mountVoiceDemo(root) {
   async function start() {
     startBtn.disabled = true;
     $("vdm-setup").hidden = true; $("vdm-post").hidden = true; $("vdm-live").hidden = false; $("vdm-end").hidden = false; $("vdm-log").innerHTML = "";
-    setStatus("mic"); draw();
-    try { st.mic = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    catch (e) { st.mic = null; }
+    var wantLive = modeVal() === "live";
+    if (wantLive) { setStatus("mic"); draw(); try { st.mic = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { st.mic = null; } }
     if (st.mic) { try { st.ctx = new (window.AudioContext || window.webkitAudioContext)(); st.an = st.ctx.createAnalyser(); st.an.fftSize = 256; st.ctx.createMediaStreamSource(st.mic).connect(st.an); } catch (e) {} }
     setStatus("connecting");
     var res, j;
     try {
-      res = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ industry: sel.value, business_name: nameIn.value, consent: consent.checked === true }) });
+      res = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ industry: sel.value, business_name: nameIn.value, consent: consent.checked === true, mode: wantLive ? "live" : "quick" }) });
       j = await res.json();
     } catch (e) { j = { error: "network" }; }
     if (!res || !res.ok) { cleanupAudio(); setStatus(res && res.status === 429 ? "limited" : "error"); $("vdm-who").textContent = (j && j.message) || "Please try again, or book a strategy call below."; showPost(0, "error"); return; }
@@ -122,7 +141,7 @@ export function mountVoiceDemo(root) {
     var q = new URLSearchParams(location.search).get("vdm_test_cap");
     st.cap = Math.min(j.max_duration_seconds || 180, 180);
     if (j.mode === "dry_run" && q && Number(q) > 0 && Number(q) < 180) st.cap = Number(q);
-    $("vdm-who").textContent = j.dynamic_variables.industry + " demo \u00B7 answering as \u201C" + j.business_name_used + "\u201D" + (j.mode === "dry_run" ? " \u00B7 dry-run" : "");
+    $("vdm-who").textContent = j.dynamic_variables.industry + " demo \u00B7 answering as \u201C" + j.business_name_used + "\u201D" + (j.mode === "dry_run" ? " \u00B7 Quick Preview (scripted)" : " \u00B7 Live AI Test Drive");
     if (j.mode === "live" && j.signed_url && st.mic) { await startLive(j); }
     else { if (j.mode === "live" && !st.mic) { setStatus("error"); $("vdm-who").textContent = "Microphone is blocked. Allow it in your browser settings to talk to the AI."; cleanupAudio(); showPost(0, "mic_blocked"); return; } startDry(j); }
   }

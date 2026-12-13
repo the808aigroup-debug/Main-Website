@@ -365,28 +365,28 @@ const articles: Record<string, ArticleContent> = {
 
 // Shared article styles
 const articleStyles = `
-  .blog-article { font-family: 'Inter', system-ui, sans-serif; background: #0A1F2D; color: #F7F5F0; min-height: 100vh; }
+  .blog-article { font-family: 'Inter', system-ui, sans-serif; background: #100B19; color: #F7F5F0; min-height: 100vh; }
   .blog-article h2 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 1.6rem; color: #F7F5F0; margin: 2.5rem 0 1rem; line-height: 1.3; }
-  .blog-article h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 1.25rem; color: #16B3A6; margin: 2rem 0 0.75rem; }
+  .blog-article h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 1.25rem; color: #8000FF; margin: 2rem 0 0.75rem; }
   .blog-article p { color: rgba(245,240,232,0.85); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.25rem; }
-  .blog-article .article-lead { font-size: 1.15rem; color: rgba(245,240,232,0.95); line-height: 1.85; border-left: 3px solid #16B3A6; padding-left: 1.25rem; margin-bottom: 2rem; }
+  .blog-article .article-lead { font-size: 1.15rem; color: rgba(245,240,232,0.95); line-height: 1.85; border-left: 3px solid #8000FF; padding-left: 1.25rem; margin-bottom: 2rem; }
   .blog-article ol, .blog-article ul { color: rgba(245,240,232,0.85); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem; padding-left: 1.5rem; }
   .blog-article li { margin-bottom: 0.75rem; }
   .blog-article strong { color: #F7F5F0; }
   .blog-article table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
-  .blog-article th { background: rgba(22, 179, 166,0.15); color: #16B3A6; padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid rgba(22, 179, 166,0.3); }
+  .blog-article th { background: rgba(22, 179, 166,0.15); color: #8000FF; padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid rgba(22, 179, 166,0.3); }
   .blog-article td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(245,240,232,0.08); font-size: 0.95rem; }
   .blog-article tr:hover td { background: rgba(18, 52, 85,0.2); }
   .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
   .stat-card { background: rgba(18, 52, 85,0.3); border: 1px solid rgba(22, 179, 166,0.15); border-radius: 8px; padding: 1.5rem; text-align: center; }
-  .stat-number { font-family: 'Anton', Impact, sans-serif; font-size: 2.5rem; font-weight: 400; color: #16B3A6; line-height: 1; margin-bottom: 0.5rem; }
+  .stat-number { font-family: 'Anton', Impact, sans-serif; font-size: 2.5rem; font-weight: 400; color: #8000FF; line-height: 1; margin-bottom: 0.5rem; }
   .stat-label { color: rgba(245,240,232,0.7); font-size: 0.85rem; line-height: 1.5; }
   .comparison-table { overflow-x: auto; margin: 1.5rem 0; }
   .article-cta { background: rgba(18, 52, 85,0.3); border: 1px solid rgba(22, 179, 166,0.2); border-radius: 8px; padding: 2.5rem; text-align: center; margin: 3rem 0 1rem; }
   .article-cta h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 1.4rem; color: #F7F5F0; margin: 0 0 0.75rem; }
   .article-cta p { color: rgba(245,240,232,0.7); max-width: 500px; margin: 0 auto 1.5rem; }
-  .article-cta .btn-gold { display: inline-block; background: #16B3A6; color: #0A1F2D; padding: 0.75rem 2rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
-  .article-cta .btn-gold:hover { background: #7FE3D8; transform: translateY(-1px); }
+  .article-cta .btn-gold { display: inline-block; background: #8000FF; color: #100B19; padding: 0.75rem 2rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
+  .article-cta .btn-gold:hover { background: #C19BEF; transform: translateY(-1px); }
 `;
 
 export default function BlogArticle() {
@@ -441,8 +441,8 @@ export default function BlogArticle() {
       }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}>
           <div style={{
-            background: "#16B3A6",
-            color: "#0A1F2D",
+            background: "#8000FF",
+            color: "#100B19",
             fontFamily: "'Anton', Impact, sans-serif",
             fontWeight: 400,
             fontSize: "0.85rem",
@@ -451,14 +451,14 @@ export default function BlogArticle() {
           }}>808</div>
           <div>
             <div style={{ color: "#F7F5F0", fontFamily: "'Anton', Impact, sans-serif", fontWeight: 400, fontSize: "0.95rem", lineHeight: 1.1 }}>808 AI Group</div>
-            <div style={{ color: "#16B3A6", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
+            <div style={{ color: "#8000FF", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
           </div>
         </Link>
         <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-          <Link href="/blog" style={{ color: "#16B3A6", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>← Blog</Link>
+          <Link href="/blog" style={{ color: "#8000FF", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>← Blog</Link>
           <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" style={{
-            background: "#16B3A6",
-            color: "#0A1F2D",
+            background: "#8000FF",
+            color: "#100B19",
             padding: "0.45rem 1rem",
             borderRadius: "4px",
             fontSize: "0.7rem",
@@ -479,7 +479,7 @@ export default function BlogArticle() {
         <div style={{ display: "flex", gap: "1rem", alignItems: "center", marginBottom: "1.5rem" }}>
           <span style={{
             background: "rgba(22, 179, 166,0.15)",
-            color: "#16B3A6",
+            color: "#8000FF",
             padding: "0.25rem 0.75rem",
             borderRadius: "20px",
             fontSize: "0.7rem",

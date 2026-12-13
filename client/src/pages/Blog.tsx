@@ -90,7 +90,7 @@ export default function Blog() {
   return (
     <div style={{
       fontFamily: "'Inter', system-ui, sans-serif",
-      background: "#0A1F2D",
+      background: "#100B19",
       color: "#F7F5F0",
       minHeight: "100vh",
     }}>
@@ -109,8 +109,8 @@ export default function Blog() {
       }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}>
           <div style={{
-            background: "#16B3A6",
-            color: "#0A1F2D",
+            background: "#8000FF",
+            color: "#100B19",
             fontFamily: "'Anton', Impact, sans-serif",
             fontWeight: 400,
             fontSize: "0.85rem",
@@ -119,7 +119,7 @@ export default function Blog() {
           }}>808</div>
           <div>
             <div style={{ color: "#F7F5F0", fontFamily: "'Anton', Impact, sans-serif", fontWeight: 400, fontSize: "0.95rem", lineHeight: 1.1 }}>808 AI Group</div>
-            <div style={{ color: "#16B3A6", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
+            <div style={{ color: "#8000FF", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>Hawaii's AI Agency</div>
           </div>
         </Link>
         <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
@@ -127,8 +127,8 @@ export default function Blog() {
           <Link href="/hawaii-ai-faq" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>FAQ Hub</Link>
           <Link href="/ai-receptionist-challenge" style={{ color: "#F7F5F0", textDecoration: "none", fontSize: "0.8rem", letterSpacing: "0.05em" }}>Challenge</Link>
           <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" style={{
-            background: "#16B3A6",
-            color: "#0A1F2D",
+            background: "#8000FF",
+            color: "#100B19",
             padding: "0.45rem 1rem",
             borderRadius: "4px",
             fontSize: "0.7rem",
@@ -146,7 +146,7 @@ export default function Blog() {
         padding: "5rem 2rem 3rem",
         borderBottom: "1px solid rgba(22, 179, 166,0.1)",
       }}>
-        <div style={{ color: "#16B3A6", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "1.5rem" }}>
+        <div style={{ color: "#8000FF", fontSize: "0.7rem", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "1.5rem" }}>
           808 AI Group Blog
         </div>
         <h1 style={{
@@ -157,7 +157,7 @@ export default function Blog() {
           lineHeight: 1.15,
           marginBottom: "1rem",
         }}>
-          AI Insights for <em style={{ color: "#16B3A6", fontStyle: "normal" }}>Hawaii</em> Businesses
+          AI Insights for <em style={{ color: "#8000FF", fontStyle: "normal" }}>Hawaii</em> Businesses
         </h1>
         <p style={{ color: "rgba(245,240,232,0.7)", maxWidth: "600px", margin: "0 auto", fontSize: "1.05rem", lineHeight: 1.7 }}>
           Research, guides, and expert analysis on implementing AI for local Hawaii businesses. Written by the team that's deployed AI for 50+ companies across the islands.
@@ -189,7 +189,7 @@ export default function Blog() {
                 <div style={{ display: "flex", gap: "1rem", alignItems: "center", marginBottom: "1rem" }}>
                   <span style={{
                     background: "rgba(22, 179, 166,0.15)",
-                    color: "#16B3A6",
+                    color: "#8000FF",
                     padding: "0.25rem 0.75rem",
                     borderRadius: "20px",
                     fontSize: "0.7rem",
@@ -214,7 +214,7 @@ export default function Blog() {
                   lineHeight: 1.7,
                   margin: 0,
                 }}>{article.excerpt}</p>
-                <div style={{ marginTop: "1.25rem", color: "#16B3A6", fontSize: "0.85rem", fontWeight: 600 }}>
+                <div style={{ marginTop: "1.25rem", color: "#8000FF", fontSize: "0.85rem", fontWeight: 600 }}>
                   Read Article →
                 </div>
               </article>
@@ -235,14 +235,14 @@ export default function Blog() {
           fontSize: "1.8rem",
           color: "#F7F5F0",
           marginBottom: "1rem",
-        }}>Ready to Implement AI in <em style={{ color: "#16B3A6" }}>Your</em> Business?</h2>
+        }}>Ready to Implement AI in <em style={{ color: "#8000FF" }}>Your</em> Business?</h2>
         <p style={{ color: "rgba(245,240,232,0.7)", marginBottom: "2rem", maxWidth: "500px", margin: "0 auto 2rem" }}>
           Book a free strategy call and we'll show you exactly which AI systems will have the biggest impact on your Hawaii business.
         </p>
         <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
           <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" rel="noopener noreferrer" style={{
-            background: "#16B3A6",
-            color: "#0A1F2D",
+            background: "#8000FF",
+            color: "#100B19",
             padding: "0.75rem 2rem",
             borderRadius: "4px",
             fontWeight: 700,
@@ -252,8 +252,8 @@ export default function Blog() {
             textTransform: "uppercase",
           }}>Book a Free Strategy Call</a>
           <Link href="/ai-receptionist-challenge" style={{
-            border: "1px solid #16B3A6",
-            color: "#16B3A6",
+            border: "1px solid #8000FF",
+            color: "#8000FF",
             padding: "0.75rem 2rem",
             borderRadius: "4px",
             fontWeight: 700,

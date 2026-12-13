@@ -72,7 +72,7 @@ async function readBody(req) {
 }
 
 export default async function handler(req, res) {
-  if (req.method === "GET") return send(res, 200, { industries: publicIndustries(), max_duration_seconds: MAX_SECONDS });
+  if (req.method === "GET") return send(res, 200, { industries: publicIndustries(), max_duration_seconds: MAX_SECONDS, live_available: env("DEMO_LIVE_ENABLED", "false") === "true" && !!env("ELEVENLABS_API_KEY") && !!env("ELEVENLABS_DEMO_AGENT_ID") });
   if (req.method !== "POST") return send(res, 405, { error: "method_not_allowed" }, { Allow: "GET, POST" });
   if (!originAllowed(req)) return send(res, 403, { error: "origin_not_allowed" });
   var body = await readBody(req);
@@ -92,6 +92,11 @@ export default async function handler(req, res) {
   var h = await incr("vdm:ip:h:" + ip + ":" + new Date().toISOString().slice(0, 13), 3600);
   var d = await incr("vdm:ip:d:" + ip + ":" + today(), 86400);
   if (h.n > perIpHour || d.n > perIpDay) return send(res, 429, { error: "rate_limited", message: "You've reached the demo limit for now. Book a strategy call to hear a full custom demo." }, { "Retry-After": "3600" });
+  var wantLive = body.mode === "live";
+  var vars0 = buildDynamicVariables(ind, bn.value);
+  if (!wantLive) {
+    return send(res, 200, { mode: "dry_run", reason: "quick_preview", industry: ind.slug, business_name_used: vars0.business_name, business_name_rejected: bn.rejected, business_name_reason: bn.reason, dynamic_variables: vars0, max_duration_seconds: MAX_SECONDS, demo_script: ind.demo_script.map(function (l) { return { role: l.role, text: l.text.split("{{business_name}}").join(vars0.business_name) }; }), rate_limit_store: h.store });
+  }
   var g = await incr("vdm:global:d:" + today(), 86400);
   if (g.n > globalCap) return send(res, 429, { error: "daily_cap_reached", message: "Today's live demo capacity is used up. Book a strategy call and we'll run a custom demo for you." });
 
