@@ -1,0 +1,101 @@
+/* 808 AI Group — Black & Purple design system (Dec 13, 2026 redesign preview) */
+:root{--m-midnight:#100B19;--m-royal:#28163D;--m-electric:#8000FF;--m-violet:#40235D;--m-lav:#C19BEF;--m-blav:#BF80FF;--m-white:#FFFFFF;--m-plat:#D1CDD8;--m-border:#493260;
+--m-head:'Anton',Impact,sans-serif;--m-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--m-midnight);color:var(--m-white);font-family:var(--m-body);font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.m-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 32px}
+.m-h{font-family:var(--m-head);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0}
+.m-hl{color:var(--m-blav)}
+.m-eyebrow{font-family:var(--m-body);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--m-lav);margin:0 0 18px}
+.m-sub{font-weight:700;font-size:20px;line-height:1.35;margin:0 0 10px}
+.m-p{color:var(--m-plat);font-size:17px;line-height:1.7;margin:0}
+.m-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:6px;font-family:var(--m-body);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s;text-align:center}
+.m-btn-primary{background:var(--m-electric);color:#fff}
+.m-btn-primary:hover{background:#6a00d6}
+.m-btn-ghost{background:transparent;color:#fff;border-color:var(--m-border)}
+.m-btn-ghost:hover{background:var(--m-violet);border-color:var(--m-lav)}
+.m-btn:focus-visible{outline:2px solid var(--m-blav);outline-offset:3px}
+/* header */
+.m-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(16,11,25,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(73,50,96,.6)}
+.m-header .m-wrap{display:flex;align-items:center;justify-content:space-between;height:76px;max-width:1320px}
+.m-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.m-logo-mark{font-family:var(--m-head);font-size:30px;color:#fff;line-height:1}
+.m-logo-text{display:flex;flex-direction:column;line-height:1.1}
+.m-logo-text b{font-weight:700;font-size:15px;letter-spacing:.02em}
+.m-logo-text span{font-size:10px;letter-spacing:.2em;color:var(--m-lav);font-weight:600}
+.m-nav{display:flex;align-items:center;gap:28px}
+.m-nav a.m-link{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--m-plat);text-decoration:none}
+.m-nav a.m-link:hover{color:#fff}
+.m-nav .m-btn{min-height:44px;padding:0 20px;font-size:12px}
+.m-burger{display:none;background:none;border:1px solid var(--m-border);border-radius:6px;width:48px;height:48px;color:#fff;font-size:22px;cursor:pointer}
+.m-mobile{display:none}
+/* hero */
+.m-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--m-midnight) url('/brand/hero-cliffs-purple.webp') center/cover no-repeat;padding:120px 0 80px}
+.m-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,25,.55) 0%,rgba(16,11,25,.62) 55%,#100B19 100%)}
+.m-hero .m-wrap{position:relative;max-width:1200px}
+.m-tag{font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--m-lav);text-transform:uppercase;margin:0 0 22px}
+.m-hero h1{font-size:clamp(46px,7.4vw,104px);max-width:13ch}
+.m-hero .m-p{font-size:19px;max-width:620px;margin:26px 0 36px;color:#ECE8F2}
+.m-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.m-trust{margin-top:34px;font-size:13px;color:var(--m-plat);letter-spacing:.04em}
+/* bands */
+.m-band{padding:112px 0;width:100%}
+.m-band-alt{background:var(--m-royal)}
+.m-band-feature{background:var(--m-violet)}
+.m-band-head{max-width:760px;margin:0 0 56px}
+.m-band-head h2{font-size:clamp(36px,5vw,64px)}
+.m-band-head .m-p{margin-top:20px}
+.m-grid{display:grid;gap:24px}
+.m-g3{grid-template-columns:repeat(3,1fr)}
+.m-g4{grid-template-columns:repeat(4,1fr)}
+.m-g2{grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+.m-card{background:var(--m-royal);border:1px solid var(--m-border);border-radius:10px;padding:32px}
+.m-band-alt .m-card{background:var(--m-midnight)}
+.m-card .m-num{font-family:var(--m-head);font-size:40px;color:var(--m-blav);line-height:1;margin-bottom:18px}
+.m-icon{width:44px;height:44px;border-radius:8px;border:1px solid var(--m-border);display:flex;align-items:center;justify-content:center;color:var(--m-lav);margin-bottom:22px}
+.m-icon svg{width:22px;height:22px}
+.m-card .m-p{font-size:16px}
+.m-card a.m-more{display:inline-block;margin-top:20px;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--m-lav);text-decoration:none}
+.m-card a.m-more:hover{color:#fff}
+.m-card-featured{border-color:var(--m-electric);position:relative}
+.m-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--m-electric);color:#fff;padding:6px 10px;border-radius:4px;margin-bottom:18px}
+.m-list{list-style:none;padding:0;margin:24px 0 32px}
+.m-list li{position:relative;padding:10px 0 10px 30px;border-bottom:1px solid rgba(73,50,96,.7);color:#ECE8F2;font-size:16px}
+.m-list li:before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:2px;background:var(--m-blav)}
+.m-report{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;background:var(--m-royal);border:1px solid var(--m-border);border-radius:12px;padding:56px}
+.m-report h2{font-size:clamp(34px,4.4vw,56px)}
+.m-photo{border-radius:12px;overflow:hidden;border:1px solid var(--m-border);aspect-ratio:4/3;background:#28163D url('/brand/hero-cliffs-purple.webp') center/cover}
+.m-demo{background:var(--m-midnight);border:1px solid var(--m-border);border-radius:12px;padding:40px}
+.m-demo .m-line{font-family:var(--m-head);font-size:clamp(34px,4vw,48px);color:#fff;text-decoration:none;display:block;margin:10px 0 6px}
+.m-note{font-size:13px;color:var(--m-plat);margin-top:14px;line-height:1.6}
+.m-eco{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--m-border);border:1px solid var(--m-border);border-radius:10px;overflow:hidden;margin-top:48px}
+.m-eco div{background:var(--m-midnight);padding:22px}
+.m-eco b{display:block;font-size:14px;margin-bottom:6px}
+.m-eco span{font-size:13px;color:var(--m-plat)}
+.m-eco .is-us{background:var(--m-royal)}
+.m-eco .is-us b{color:var(--m-blav)}
+.m-final{position:relative;padding:140px 0;text-align:center;background:var(--m-midnight) url('/brand/hero-cliffs-purple.webp') center/cover}
+.m-final:before{content:"";position:absolute;inset:0;background:rgba(16,11,25,.8)}
+.m-final .m-wrap{position:relative}
+.m-final h2{font-size:clamp(40px,6vw,80px);max-width:16ch;margin:0 auto}
+.m-final .m-p{max-width:620px;margin:22px auto 36px}
+.m-final .m-ctas{justify-content:center}
+.m-footer{background:#0B0712;border-top:1px solid var(--m-border);padding:72px 0 36px}
+.m-footer .m-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.m-footer h4{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--m-lav);margin:0 0 16px}
+.m-footer a{display:block;color:var(--m-plat);text-decoration:none;font-size:14px;padding:6px 0}
+.m-footer a:hover{color:#fff}
+.m-footer .m-tagline{font-family:var(--m-head);font-size:28px;letter-spacing:.02em;margin:18px 0 10px}
+.m-legal{border-top:1px solid var(--m-border);margin-top:48px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;color:var(--m-plat)}
+.m-legal a{display:inline;padding:0;font-size:13px}
+.m-flag{border:1px dashed var(--m-lav);border-radius:10px;padding:28px;color:var(--m-plat);font-size:15px;line-height:1.6}
+@media (max-width:1080px){.m-nav a.m-link{display:none}.m-nav .m-btn-ghost{display:none}.m-g4{grid-template-columns:1fr 1fr}.m-eco{grid-template-columns:1fr 1fr}.m-footer .m-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.m-g3{grid-template-columns:1fr}.m-g2,.m-report{grid-template-columns:1fr;gap:36px}.m-report{padding:36px}}
+@media (max-width:640px){.m-wrap{padding:0 20px}.m-nav .m-btn{display:none}.m-burger{display:inline-flex;align-items:center;justify-content:center}
+.m-mobile.is-open{display:block;position:fixed;top:76px;left:0;right:0;bottom:0;background:var(--m-midnight);padding:24px 20px;z-index:49;overflow:auto}
+.m-mobile a.m-link{display:block;padding:16px 0;border-bottom:1px solid var(--m-border);font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-size:15px}
+.m-mobile .m-btn{width:100%;margin-top:14px}
+.m-hero{padding:110px 0 64px;align-items:flex-end}.m-hero .m-p{font-size:17px}.m-ctas .m-btn{width:100%}
+.m-band{padding:80px 0}.m-g4,.m-eco,.m-footer .m-cols{grid-template-columns:1fr}.m-card{padding:26px}.m-report{padding:26px}.m-demo{padding:26px}.m-final{padding:96px 0}}

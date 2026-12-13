@@ -54,6 +54,11 @@ export default async function handler(req, res) {
     if (oh !== req.headers.host) return res.status(403).json({ ok: false, error: "forbidden" });
   }
 
+  // Redesign preview safety: only production may write to GoHighLevel.
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+    return res.status(200).json({ ok: true, dryRun: true });
+  }
+
   const b = typeof req.body === "string" ? safeParse(req.body) : req.body || {};
 
   // Honeypot: bots fill this in. Pretend success, do nothing.

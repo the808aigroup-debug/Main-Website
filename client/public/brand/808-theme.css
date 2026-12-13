@@ -1,0 +1,34 @@
+/* 808 AI Group — Black & Purple design layer for legacy static pages (redesign preview, Dec 13 2026).
+   Loaded after each page's own <style>, so it remaps the existing CSS variables instead of rewriting every page. */
+:root{
+ --dark-primary:#100B19!important;--dark-green:#28163D!important;--dark-green-nav:rgba(16,11,25,.94)!important;
+ --aqua:#BF80FF!important;--aqua-2:#C19BEF!important;--gold:#BF80FF!important;--gold-hover:#C19BEF!important;--gold-on-light:#BF80FF!important;
+ --cream:#28163D!important;--dark-text:#FFFFFF!important;--white-06:rgba(193,155,239,.12)!important;
+ --font-serif:'Anton',Impact,sans-serif!important;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif!important}
+html,body{background:#100B19!important;color:#fff}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+h1,h2{font-family:'Anton',Impact,sans-serif!important;font-weight:400!important}
+h3,h4{font-family:'Inter',sans-serif!important;font-weight:700!important}
+p,li{color:#D1CDD8}
+/* GEO / service pages (site-header layout) */
+.site-header{background:rgba(16,11,25,.94)!important;border-bottom:1px solid #493260!important}
+.hero{background:linear-gradient(180deg,rgba(16,11,25,.58),rgba(16,11,25,.72) 60%,#100B19),url('/brand/hero-cliffs-purple.webp') center/cover no-repeat!important}
+section:not(.hero){background:#100B19!important;background-image:none!important}
+section:not(.hero):nth-of-type(even){background:#28163D!important}
+.final-cta,.quote-section{background:#40235D!important}
+.btn-gold,.btn,a.btn,button[type=submit]{background:#8000FF!important;color:#fff!important;border-color:#8000FF!important;font-family:'Inter',sans-serif!important;font-weight:600!important;min-height:48px}
+.btn-gold:hover,.btn:hover,button[type=submit]:hover{background:#6a00d6!important}
+.btn-outline,.btn-outline-gold{background:transparent!important;color:#fff!important;border:1px solid #493260!important;min-height:48px}
+.btn-outline:hover,.btn-outline-gold:hover{background:#40235D!important;border-color:#C19BEF!important}
+footer{background:#0B0712!important;border-top:1px solid #493260!important}
+hr{border-color:#493260!important}
+/* Light legacy pages (privacy, terms, SMS terms, free AI answer snapshot): header.bar layout */
+body:has(header.bar){--black:#FFFFFF;--white:#100B19;--soft:#28163D;--line:#493260;--grey:#D1CDD8}
+body:has(header.bar) header.bar{background:#100B19!important;border-bottom:1px solid #493260!important}
+body:has(header.bar) a{color:#C19BEF}
+body:has(header.bar) input,body:has(header.bar) select,body:has(header.bar) textarea{background:#28163D!important;color:#fff!important;border:1px solid #493260!important;min-height:44px}
+body:has(header.bar) input::placeholder,body:has(header.bar) textarea::placeholder{color:#9d93ab}
+body:has(header.bar) label{color:#D1CDD8}
+input:focus,select:focus,textarea:focus{outline:2px solid #BF80FF!important;outline-offset:1px}
+.hero h1,.hero h2,.hero .hero-title{color:#FFFFFF!important}
+.hero p{color:#ECE8F2!important}
