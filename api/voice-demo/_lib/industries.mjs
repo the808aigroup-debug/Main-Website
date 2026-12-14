@@ -1,6 +1,6 @@
 // GENERATED from config/industries.json - edit the JSON, then run node scripts/build.mjs
 export default {
-  "version": "2026-12-13b",
+  "version": "2026-12-13c",
   "demo_mode": "live_website_demo",
   "defaults": {
     "max_duration_seconds": 180
@@ -13,12 +13,12 @@ export default {
       "slug": "auto-detailing",
       "label": "Auto Detailing",
       "enabled": true,
-      "fictional_business_name": "Maui Auto Detailing",
-      "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional mobile detailing company serving Central Maui (Kahului, Wailuku, Kihei). Open 7 AM to 6 PM Monday through Saturday. Comes to the customer's home or office.",
+      "fictional_business_name": "Hoku Shine Detailing",
+      "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional mobile detailing company serving Central Maui (Kahului, Wailuku, Kīhei). Open 7 AM to 6 PM Monday through Saturday. Comes to the customer's home or office.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you looking for an interior detail, exterior detail or a complete detailing package?",
       "industry_services": "Exterior hand wash and wax; full interior detail; ceramic coating; paint correction; headlight restoration; fleet and dealership detailing; sand and salt removal after beach days.",
       "industry_faqs": "Q: Do you come to me? A: Yes, it's a mobile service; we just need a parking spot and access to a hose if possible. Q: How long does a full detail take? A: Usually 3 to 5 hours depending on vehicle size and condition. Q: Do you remove pet hair and sand? A: Yes, there is an add-on for heavy pet hair or sand. Q: Pricing? A: Pricing depends on vehicle size and condition, so the team confirms an exact quote after a few questions (demo: never quote real prices).",
-      "industry_booking_scenario": "Caller wants a full interior and exterior detail for an SUV this Saturday in Kihei. Collect vehicle type, condition, service, preferred day/time and area, then explain that in a real setup the request would be booked on the calendar or sent to the owner. In this demo, no real appointment is made.",
+      "industry_booking_scenario": "Caller wants a full interior and exterior detail for an SUV this Saturday in Kīhei. Collect vehicle type, condition, service, preferred day/time and area, then explain that in a real setup the request would be booked on the calendar or sent to the owner. In this demo, no real appointment is made.",
       "industry_qualification_questions": "What year, make and model is the vehicle? Which service are you interested in? What area are you located in? What day and time works best? Any heavy pet hair, sand, or stains?",
       "demo_script": [
         {
@@ -35,11 +35,11 @@ export default {
         },
         {
           "role": "caller",
-          "text": "It's a 2021 Toyota 4Runner in Kihei. Lots of beach sand."
+          "text": "It's a 2021 Toyota 4Runner in Kīhei. Lots of beach sand."
         },
         {
           "role": "ai",
-          "text": "Got it, sand removal is our specialty. In a live setup I'd book Saturday on the calendar and text you a confirmation. In this demo I won't make a real appointment."
+          "text": "Got it, we handle sand removal. In a live setup I'd book Saturday on the calendar and text you a confirmation. In this demo I won't make a real appointment. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Book a detail",
@@ -57,7 +57,7 @@ export default {
       "industry_services": "Oil and filter service; brake service; tire rotation and balance; battery and charging checks; AC service; check-engine diagnostics; pre-trip inspections.",
       "industry_faqs": "Q: Can I get a quote over the phone? A: Repair costs depend on the vehicle and the diagnosis, so the team confirms after an inspection (demo: never quote real prices). Q: Do I need an appointment? A: Appointments are preferred; the AI collects the details and the service advisor confirms a time. Q: Do you offer a shuttle? A: Yes, a limited shuttle by arrangement. Q: Can you tell me what's wrong from my description? A: The AI can note the symptoms, but only a technician can diagnose after inspecting the vehicle.",
       "industry_booking_scenario": "Caller's 2018 Honda CR-V has a squealing noise when braking and needs to come in Thursday. Collect vehicle, symptoms, whether it is safe to drive, drop-off preference and day/time, then explain that in a real setup the service advisor would confirm a slot. In this demo, no real appointment is made.",
-      "industry_qualification_questions": "What year, make and model is the vehicle? What is it doing, and when did it start? Is it safe to drive or does it need towing? What day and time works for drop-off? Do you need a shuttle?",
+      "industry_qualification_questions": "What year, make and model is the vehicle? What is it doing, and when did it start? Is it still driving normally, or does it need to be towed? What day and time works for drop-off? Do you need a shuttle?",
       "demo_script": [
         {
           "role": "ai",
@@ -77,24 +77,24 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd request a Thursday drop-off and the service advisor would confirm the time. In this demo, no real appointment is made."
+          "text": "Got it. In a live setup I'd request a Thursday drop-off and the service advisor would confirm the time. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Schedule service",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never diagnose a vehicle problem; only a technician can.",
-      "industry_urgent_script": "If the vehicle is unsafe (brake failure, smoke, fire, fuel leak) or anyone is in danger, say: \"Please stop driving, move to a safe place and call 911 if anyone is in danger. In a real setup the team would help with a tow once you're safe.\""
+      "industry_urgent_script": "If the vehicle is unsafe (brake failure, smoke, fire, fuel leak) or anyone is in danger, say: \"Please stop driving, move to a safe place and call 911 if anyone is in danger. In a real setup the team would help with next steps once you're safe.\""
     },
     {
       "slug": "real-estate",
       "label": "Real Estate",
       "enabled": true,
-      "fictional_business_name": "Maui Realty",
+      "fictional_business_name": "Lehua Lane Realty",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional Maui real estate office serving buyers and sellers. Office hours 9 AM to 5 PM daily; showings by appointment.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you looking to buy, sell or schedule a property showing?",
       "industry_services": "Buyer consultations; seller listing consultations and home value requests; scheduling showings; questions about active listings; connecting callers with an agent; relocation questions.",
-      "industry_faqs": "Q: Can I see a home this weekend? A: The AI collects the address or MLS number and preferred times and an agent confirms. Q: What's my home worth? A: An agent prepares a market analysis; the AI never gives a price opinion. Q: Do you work with first-time buyers? A: Yes, the team helps first-time buyers and can share lender referrals. Never give legal, tax, or lending advice and follow fair housing rules (never discuss neighborhood demographics).",
-      "industry_booking_scenario": "Caller wants to see a listed condo in Kihei this weekend and is pre-approved. Collect the listing address or MLS number, buyer timeline, pre-approval status and preferred showing time, then explain that in a real setup an agent would confirm. No real showing is booked in this demo.",
+      "industry_faqs": "Q: Can I see a home this weekend? A: The AI collects the address or MLS number and preferred times and an agent confirms. Q: What's my home worth? A: An agent prepares a market analysis; the AI never gives a price opinion. Q: Do you work with first-time buyers? A: Yes, the team helps first-time buyers and can talk through next steps. Never give legal, tax, or lending advice and follow fair housing rules (never discuss neighborhood demographics).",
+      "industry_booking_scenario": "Caller wants to see a listed condo in Kīhei this weekend and is pre-approved. Collect the listing address or MLS number, buyer timeline, pre-approval status and preferred showing time, then explain that in a real setup an agent would confirm. No real showing is booked in this demo.",
       "industry_qualification_questions": "Are you looking to buy, sell, or both? What area and price range? What's your timeline? Are you pre-approved or paying cash? Are you working with an agent already?",
       "demo_script": [
         {
@@ -103,7 +103,7 @@ export default {
         },
         {
           "role": "caller",
-          "text": "I saw a condo in Kihei and want to see it this weekend."
+          "text": "I saw a condo in Kīhei and want to see it this weekend."
         },
         {
           "role": "ai",
@@ -115,7 +115,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Perfect. In a live setup I'd send this to an agent to confirm Saturday morning. In this demo, no real showing is booked."
+          "text": "Perfect. In a live setup I'd send this to an agent to confirm Saturday morning. In this demo, no real showing is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Qualify a buyer",
@@ -132,8 +132,8 @@ export default {
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling about a rental, or are you a current resident or owner?",
       "industry_services": "Long-term rental listings and showings; tenant applications; maintenance request intake; owner inquiries; move-in and move-out scheduling.",
       "industry_faqs": "Q: Is there a unit available? A: The AI can note what you're looking for; the leasing agent confirms availability (demo: no real listings). Q: How do I apply? A: The team sends the application link in a live setup; in this demo nothing is sent. Q: How do I report a maintenance problem? A: The AI collects the unit, issue and urgency and the maintenance coordinator follows up. Q: Rent amounts? A: Rent varies by unit and the leasing agent confirms (demo: never quote real figures).",
-      "industry_booking_scenario": "Caller wants a 2-bedroom rental in Kihei and a showing on Saturday morning. Collect bedrooms, move-in date, pets, number of occupants and preferred showing time, then explain that in a real setup the leasing agent would confirm. In this demo, no real appointment is made. Follow fair housing rules.",
-      "industry_qualification_questions": "Are you looking to rent, or are you a current resident or owner? How many bedrooms? What move-in date? Any pets? What day and time works for a showing?",
+      "industry_booking_scenario": "Caller wants a 2-bedroom rental in Kīhei and a showing on Saturday morning. Collect bedrooms, move-in date, pets or assistance animals and preferred showing time, then explain that in a real setup the leasing agent would confirm. In this demo, no real appointment is made. Follow fair housing rules.",
+      "industry_qualification_questions": "Are you looking to rent, or are you a current resident or owner? How many bedrooms? What move-in date? Any pets or assistance animals the leasing agent should know about? What day and time works for a showing?",
       "demo_script": [
         {
           "role": "ai",
@@ -141,11 +141,11 @@ export default {
         },
         {
           "role": "caller",
-          "text": "Hi, I'm looking for a two-bedroom rental in Kihei."
+          "text": "Hi, I'm looking for a two-bedroom rental in Kīhei."
         },
         {
           "role": "ai",
-          "text": "Happy to help. When would you like to move in, and will you have any pets?"
+          "text": "Happy to help. When would you like to move in, and is there anything the leasing agent should know, like pets or an assistance animal?"
         },
         {
           "role": "caller",
@@ -153,13 +153,13 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd note this for the leasing agent to confirm a Saturday showing. In this demo, no real showing is booked."
+          "text": "Thanks. In a live setup I'd note this for the leasing agent to confirm a Saturday showing. In this demo, no real showing is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Handle rental inquiries",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Follow fair housing rules: never screen or steer callers by protected characteristics, and never give legal advice about leases or evictions.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller reports a gas smell, fire, smoke, sparking, major flooding or anyone in danger, say: \"Please get to a safe place and call 911 right now. In a real setup the team would be alerted too.\" Do not continue until they confirm they are safe."
     },
     {
       "slug": "hvac",
@@ -191,7 +191,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd flag this as priority and the dispatcher would confirm the earliest technician visit. In this demo, no technician is dispatched."
+          "text": "Got it. In a live setup I'd flag this as priority and the dispatcher would confirm the earliest technician visit. In this demo, no technician is dispatched. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Schedule a technician",
@@ -205,15 +205,15 @@ export default {
       "enabled": true,
       "fictional_business_name": "Island Home Services",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional plumbing company serving Maui. Office 7 AM to 5 PM weekdays with an after-hours emergency line.",
-      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling to schedule maintenance or requesting help with a repair?",
+      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling about a leak, a clog, or something else with your plumbing?",
       "industry_services": "Leak detection and repair; drain cleaning; water heater repair and replacement; fixture installation; repiping estimates; maintenance checks.",
-      "industry_faqs": "Q: I have a leak, can someone come today? A: The AI collects details and urgency, then the dispatcher confirms the earliest slot. Q: Should I shut off my water? A: If water is actively flooding, shutting the main valve is generally recommended if it is safe, and the team can confirm next steps. Q: Do you handle emergencies? A: There is an after-hours line in a live setup. Q: Pricing? A: Cost depends on the problem and access, so a plumber confirms on site (demo: never quote real prices).",
+      "industry_faqs": "Q: I have a leak, can someone come today? A: The AI collects details and urgency, then the dispatcher confirms the earliest slot. Q: Should I shut off my water? A: I can't give repair or safety instructions, but I can flag this as urgent so the team can follow up. If water is near electrical or anyone is in danger, leave the area and call 911. Q: Do you handle emergencies? A: There is an after-hours line in a live setup. Q: Pricing? A: Cost depends on the problem and access, so a plumber confirms on site (demo: never quote real prices).",
       "industry_booking_scenario": "Caller has a leaking kitchen faucet and a slow drain in Kahului and wants someone Friday. Collect address area, issue, how long, water-off status, and availability, then explain a dispatcher would confirm in a real setup. No plumber is dispatched in this demo.",
-      "industry_qualification_questions": "What's happening (leak, clog, no hot water)? Where in the home? How long has it been going on? Is water actively flowing or is it contained? What area are you in, and what day and time works?",
+      "industry_qualification_questions": "What's happening (leak, clog, no hot water)? Where in the home? How long has it been going on? Is water actively flowing or is it contained? What area are you in? What day and time works?",
       "demo_script": [
         {
           "role": "ai",
-          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling to schedule maintenance or requesting help with a repair?"
+          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling about a leak, a clog, or something else with your plumbing?"
         },
         {
           "role": "caller",
@@ -221,7 +221,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I can take that down. Is the water contained, and what area are you in?"
+          "text": "I can take that down. Is the water contained, or still flowing?"
         },
         {
           "role": "caller",
@@ -229,7 +229,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd log this and the dispatcher would confirm a Friday visit. In this demo, no plumber is dispatched."
+          "text": "Thanks. In a live setup I'd log this and the dispatcher would confirm a Friday visit. In this demo, no plumber is dispatched. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Capture repair requests",
@@ -244,7 +244,7 @@ export default {
       "fictional_business_name": "Island Construction",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional general contractor serving Maui for remodels, additions and new builds. Office 7 AM to 4 PM weekdays.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Could you tell me a little about the project you have in mind?",
-      "industry_services": "Kitchen and bathroom remodels; home additions and ohana units; decks and lanais; new custom homes; commercial tenant improvements; storm and water damage repair.",
+      "industry_services": "Kitchen and bathroom remodels; home additions and ʻohana units; decks and lānais; new custom homes; commercial tenant improvements; storm and water damage repair.",
       "industry_faqs": "Q: Do you give free estimates? A: The AI collects project details and the estimator follows up. Q: How long does a remodel take? A: It depends on scope and permits; the estimator gives a timeline after a site visit. Q: Do you handle permits? A: The team discusses permits during the estimate. Never quote real prices, never give engineering, code, or legal advice, and never claim specific licenses or certifications.",
       "industry_booking_scenario": "Caller wants an estimate for a kitchen remodel in Pukalani within the next two months. Collect project type, location, rough budget range, timeline and best callback window. No real site visit is scheduled in this demo.",
       "industry_qualification_questions": "What type of project is it? Where is the property? What's your timeline? Do you have a budget range in mind? Do you have plans or drawings yet?",
@@ -267,7 +267,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd send this to the estimator to schedule a site visit. In this demo, nothing is scheduled."
+          "text": "Got it. In a live setup I'd send this to the estimator to schedule a site visit. In this demo, nothing is scheduled. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Qualify a project",
@@ -305,7 +305,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request an estimate this week and the estimator would confirm a time. In this demo, no real estimate is booked."
+          "text": "Thanks. In a live setup I'd request an estimate this week and the estimator would confirm a time. In this demo, no real estimate is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Schedule an estimate",
@@ -322,7 +322,7 @@ export default {
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling to schedule electrical service or report a problem?",
       "industry_services": "Outlet and switch repair; panel upgrades; lighting installation; EV charger installation; ceiling fans; troubleshooting and safety inspections.",
       "industry_faqs": "Q: Half my outlets stopped working, can someone come? A: The AI collects details and urgency and the dispatcher confirms a slot. Q: Is it safe to keep using it? A: The AI can't judge safety; for sparks, burning smell or shock risk, leave the area and call 911. Q: Do you install EV chargers? A: Yes, the team handles EV charger installs (demo: no real prices). Q: Pricing? A: Cost depends on the job, so an electrician confirms after assessing.",
-      "industry_booking_scenario": "Caller has several outlets not working in a Kihei home and wants someone Wednesday. Collect address area, what's affected, whether there is any burning smell or sparking, and availability, then explain a dispatcher would confirm in a real setup. In this demo, no real appointment is made.",
+      "industry_booking_scenario": "Caller has several outlets not working in a Kīhei home and wants someone Wednesday. Collect address area, what's affected, whether there is any burning smell or sparking, and availability, then explain a dispatcher would confirm in a real setup. In this demo, no real appointment is made.",
       "industry_qualification_questions": "What's happening (outlets, lights, panel)? When did it start? Any burning smell, sparking or buzzing? What area are you in? What day and time works?",
       "demo_script": [
         {
@@ -339,11 +339,11 @@ export default {
         },
         {
           "role": "caller",
-          "text": "No smell, no sparks. I'm in Kihei."
+          "text": "No smell, no sparks. I'm in Kīhei."
         },
         {
           "role": "ai",
-          "text": "Good to know. In a live setup I'd request a Wednesday visit and the dispatcher would confirm. In this demo, no electrician is dispatched."
+          "text": "Good to know. In a live setup I'd request a Wednesday visit and the dispatcher would confirm. In this demo, no electrician is dispatched. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Schedule service",
@@ -355,7 +355,7 @@ export default {
       "slug": "landscaping",
       "label": "Landscaping",
       "enabled": true,
-      "fictional_business_name": "Aina Green Landscaping",
+      "fictional_business_name": "ʻĀina Green Landscaping",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional landscaping and lawn care company serving Upcountry and Central Maui. Office 7 AM to 4 PM Monday through Saturday.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you looking for ongoing yard care or an estimate for a project?",
       "industry_services": "Weekly and biweekly lawn care; tree and hedge trimming; irrigation repair; landscape design; mulching and planting; green waste haul-away.",
@@ -381,7 +381,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request an estimate visit next week and the team would confirm. In this demo, no real estimate is booked."
+          "text": "Thanks. In a live setup I'd request an estimate visit next week and the team would confirm. In this demo, no real estimate is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Request an estimate",
@@ -397,7 +397,7 @@ export default {
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional pool service company serving South and West Maui. Office 8 AM to 4 PM Monday through Friday; service routes run Monday through Saturday.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling about regular pool maintenance, a repair, or a one-time cleaning?",
       "industry_services": "Weekly pool maintenance; one-time cleanings; green pool recovery; filter and pump checks; water testing; equipment repair estimates.",
-      "industry_faqs": "Q: How often do you service pools? A: Most customers choose weekly service, and the team confirms the schedule. Q: Can you fix a green pool? A: Yes, recovery visits are offered (demo: no guarantees). Q: Do you handle equipment repairs? A: Yes, the team can assess pumps and filters. Q: Pricing? A: Cost depends on pool size and condition, so the team confirms (demo: never quote real prices).",
+      "industry_faqs": "Q: How often do you service pools? A: Weekly service is common, and the team confirms the schedule. Q: Can you fix a green pool? A: Yes, recovery visits are offered (demo: no guarantees). Q: Do you handle equipment repairs? A: Yes, the team can assess pumps and filters. Q: Pricing? A: Cost depends on pool size and condition, so the team confirms (demo: never quote real prices).",
       "industry_booking_scenario": "Caller wants weekly maintenance for a Wailea pool that has turned cloudy. Collect address area, pool size, condition, equipment and preferred start day, then explain the team would confirm a route day in a real setup. In this demo, no real appointment is made.",
       "industry_qualification_questions": "Is this regular maintenance, a repair or a one-time cleaning? What condition is the water in? About how large is the pool? What area are you in? When would you like to start?",
       "demo_script": [
@@ -419,7 +419,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request a start day and the team would confirm your route. In this demo, no real service is scheduled."
+          "text": "Thanks. In a live setup I'd request a start day and the team would confirm your route. In this demo, no real service is scheduled. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Schedule maintenance",
@@ -431,7 +431,7 @@ export default {
       "slug": "dental",
       "label": "Dental",
       "enabled": true,
-      "fictional_business_name": "Maui Dental",
+      "fictional_business_name": "Hoku Dental Studio",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional general dental office in Central Maui. Open 8 AM to 5 PM Monday through Thursday. Administrative and scheduling demo only.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you a new or existing patient looking to schedule an appointment?",
       "industry_services": "New patient visits; routine cleanings and exams; scheduling and rescheduling; office hours and location questions; insurance acceptance questions (administrative only).",
@@ -465,23 +465,23 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Of course. In a live setup I'd request Tuesday morning and the front desk would confirm. In this demo, no real appointment is made."
+          "text": "Of course. In a live setup I'd request Tuesday morning and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Appointment scheduling",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911, or contact your provider directly right away.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe."
     },
     {
       "slug": "medical",
       "label": "Medical",
       "enabled": true,
-      "fictional_business_name": "Kula Family Health Clinic",
+      "fictional_business_name": "Pua ʻUla Family Clinic",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional family medical clinic in Upcountry Maui. Open 8 AM to 5 PM weekdays. Administrative and scheduling demo only; no clinical information is discussed.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling to schedule a visit or ask an administrative question?",
       "industry_services": "Appointment scheduling and rescheduling; new patient registration questions; office hours and location; referral and records-request process questions (administrative only); message-taking for the care team.",
-      "industry_faqs": "Q: Can I speak to a nurse about my symptoms? A: The AI can't give medical advice or triage; it can take a message for the care team and, for emergencies, tell you to call 911. Q: How do I request my records? A: The AI explains the team would send the request process in a live setup. Q: Are you accepting new patients? A: In this demo the AI collects details and the front desk confirms. Q: Do you take my insurance? A: The front desk confirms (demo: no real coverage statements).",
+      "industry_faqs": "Q: Can I speak to a nurse about my symptoms? A: The AI can't give medical advice or triage, and please don't share symptoms or health details here. It can take your name and number so the care team can follow up. For emergencies, call 911. Q: How do I request my records? A: The AI explains the team would send the request process in a live setup. Q: Are you accepting new patients? A: In this demo the AI collects details and the front desk confirms. Q: Do you take my insurance? A: The front desk confirms (demo: no real coverage statements).",
       "industry_booking_scenario": "Caller wants to schedule a routine visit and ask about the records request process. Collect name, new or existing status, preferred day and time, and callback preference, never symptoms or health details, then explain the front desk would confirm in a real setup. In this demo, no real appointment is made.",
       "industry_qualification_questions": "Are you a new or existing patient? What type of visit is this (routine, follow-up, other)? What day and time works best? What's the best way for the office to reach you? Is this about scheduling, records or another office question?",
       "demo_script": [
@@ -503,7 +503,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I can't give medical advice. If you have chest pain or any emergency, please hang up and call 911, or contact your provider directly right now."
+          "text": "I can't give medical advice. Please hang up and call 911 right now."
         },
         {
           "role": "caller",
@@ -511,13 +511,13 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Please do. When you're safe, the office can help with scheduling. In this demo, no real appointment is made. Mahalo."
+          "text": "Please do. When you're safe, the office can help with scheduling. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Administrative inquiries",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. HIPAA note: this demo never handles real patient information.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911, or contact your provider directly right away.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe."
     },
     {
       "slug": "med-spas",
@@ -525,15 +525,15 @@ export default {
       "enabled": true,
       "fictional_business_name": "Lumina Med Spa",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional medical spa in Wailea. Open 9 AM to 6 PM Tuesday through Saturday. Administrative and scheduling demo only; no treatment advice.",
-      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you interested in booking a consultation, or do you have a question about our treatments?",
-      "industry_services": "Complimentary-style consultations (demo); skin rejuvenation and facial treatment inquiries; laser and body contouring inquiries; scheduling and rescheduling; pre-visit logistics questions.",
+      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you interested in booking a consultation, or do you have a scheduling question?",
+      "industry_services": "Consultations (fictional demo; no pricing stated); skin rejuvenation and facial treatment inquiries; laser and body contouring inquiries; scheduling and rescheduling; pre-visit logistics questions.",
       "industry_faqs": "Q: Which treatment is right for me? A: The AI can't recommend treatments or give medical advice; a licensed provider would discuss that at a consultation. Q: Are results guaranteed? A: No results are promised; the provider explains expectations in person. Q: How much does a treatment cost? A: The team confirms after a consultation (demo: never quote real prices). Q: I had a reaction after a treatment, what do I do? A: The AI can't advise; for urgent symptoms call 911 or your provider directly.",
       "industry_booking_scenario": "Caller wants to book a consultation for facial treatments next week. Collect name, interest area in general terms, preferred day and time and contact preference, never health details, then explain the front desk would confirm in a real setup. In this demo, no real appointment is made.",
-      "industry_qualification_questions": "Which treatment area are you curious about, in general terms? Is this your first visit? What day and time works for a consultation? Do you prefer mornings or afternoons? What's the best way to reach you?",
+      "industry_qualification_questions": "Is there a general area you'd like to discuss at the consultation? No need to share health details. Is this your first visit? What day and time works for a consultation? Do you prefer mornings or afternoons? What's the best way to reach you?",
       "demo_script": [
         {
           "role": "ai",
-          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you interested in booking a consultation, or do you have a question about our treatments?"
+          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you interested in booking a consultation, or do you have a scheduling question?"
         },
         {
           "role": "caller",
@@ -549,7 +549,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I can't give medical advice or promise results; the provider would discuss that with you at the consultation. If you ever have an urgent reaction, call 911 or your provider directly."
+          "text": "I can't promise results or give medical advice. That's exactly what the provider would go over with you at the consultation. Does Thursday afternoon still work?"
         },
         {
           "role": "caller",
@@ -557,25 +557,25 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request Thursday afternoon and the front desk would confirm. In this demo, no real appointment is made."
+          "text": "Thanks. In a live setup I'd request Thursday afternoon and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Book a consultation",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. Never recommend treatments or promise results.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911, or contact your provider directly right away.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe."
     },
     {
       "slug": "salons-spas",
       "label": "Salons & Spas",
       "enabled": true,
       "fictional_business_name": "Maui Wellness Spa",
-      "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional day spa and salon in Lahaina-area West Maui. Open 9 AM to 7 PM Tuesday through Sunday.",
+      "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional day spa and salon in West Maui. Open 9 AM to 7 PM Tuesday through Sunday.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Which treatment or service are you interested in today?",
       "industry_services": "Haircuts, color and styling; facials; massage; manicures and pedicures; waxing; couples and group packages.",
       "industry_faqs": "Q: Do you take walk-ins? A: Appointments are preferred; the AI collects details and the front desk confirms. Q: How long is a massage? A: Sessions are typically 60 or 90 minutes. Q: Can I book for a group or a wedding party? A: Yes, the team handles group bookings. Q: How much is a service? A: The front desk confirms (demo: never quote real prices). Q: What's your cancellation policy? A: The front desk would explain it in a live setup.",
       "industry_booking_scenario": "Caller wants a 60-minute massage and a facial for Saturday afternoon. Collect services, preferred provider if any, day and time, and group size, then explain the front desk would confirm in a real setup. In this demo, no real appointment is made.",
-      "industry_qualification_questions": "Which treatment or service are you interested in? Do you have a preferred provider? What day and time works? Is it just you or a group? Any allergies the team should know about for scheduling purposes?",
+      "industry_qualification_questions": "Which treatment or service are you interested in? Do you have a preferred provider? What day and time works? Is it just you or a group? Is there anything else the team should know to prepare?",
       "demo_script": [
         {
           "role": "ai",
@@ -595,7 +595,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Perfect. In a live setup I'd request Saturday afternoon and the front desk would confirm. In this demo, no real appointment is made."
+          "text": "Perfect. In a live setup I'd request Saturday afternoon and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Book an appointment",
@@ -607,8 +607,8 @@ export default {
       "slug": "restaurants",
       "label": "Restaurants",
       "enabled": true,
-      "fictional_business_name": "Island Grill",
-      "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional casual island restaurant in Kihei. Open 11 AM to 9 PM daily. Demo only: no real reservations are taken and no real menu or prices are stated.",
+      "fictional_business_name": "Nalu Plate Grill",
+      "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional casual island restaurant in Kīhei. Open 11 AM to 9 PM daily. Demo only: no real reservations are taken and no real menu or prices are stated.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. How can I help you today? Are you interested in our hours, menu or reservations?",
       "industry_services": "Hours and location information; menu questions; reservation inquiries; large party and event inquiries; takeout questions; dietary preference questions.",
       "industry_faqs": "Q: What are your hours? A: In this fictional demo, 11 AM to 9 PM daily. Q: Can I make a reservation? A: The AI can take the details as an inquiry, but this demo cannot make real reservations. Q: Do you have vegetarian or gluten-free options? A: The AI would note the request and the team would confirm menu details (demo: no real menu). Q: Do you host large groups? A: Yes, the team handles larger parties and confirms details.",
@@ -633,7 +633,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "How fun! In a live setup the host would confirm the table. In this demo, no real reservation is made."
+          "text": "How fun! In a live setup the host would confirm the table. In this demo, no real reservation is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Reservation inquiries",
@@ -671,7 +671,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I'll note that. In a live setup the reservations team would confirm availability and the request. In this demo, no real booking is made."
+          "text": "I'll note that. In a live setup the reservations team would confirm availability and the request. In this demo, no real booking is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Guest inquiries",
@@ -683,7 +683,7 @@ export default {
       "slug": "tourism",
       "label": "Tourism",
       "enabled": true,
-      "fictional_business_name": "Kealoha Island Tours",
+      "fictional_business_name": "Moana Day Tours",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional Maui tour operator offering snorkel, road-to-Hana and sunrise tours. Office open 6 AM to 5 PM daily. Demo only: no real availability, prices or bookings.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you looking to book a tour or activity, or do you have a question about one?",
       "industry_services": "Tour and activity booking inquiries; group and private charter inquiries; pickup location questions; what-to-bring questions; rebooking inquiries.",
@@ -705,11 +705,11 @@ export default {
         },
         {
           "role": "caller",
-          "text": "Two kids, and we're in Kaanapali."
+          "text": "Two kids, and we're in Kāʻanapali."
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd note pickup and the booking team would confirm availability. In this demo, no real booking is made."
+          "text": "Thanks. In a live setup I'd note pickup and the booking team would confirm availability. In this demo, no real booking is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Booking inquiries",
@@ -721,7 +721,7 @@ export default {
       "slug": "professional-services",
       "label": "Professional Services",
       "enabled": true,
-      "fictional_business_name": "Pacific Advisory Group",
+      "fictional_business_name": "Pua Advisory Desk",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional professional services office (accounting, legal and advisory style) in Wailuku. Open 8:30 AM to 5 PM weekdays. Administrative and scheduling demo only.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling to schedule a consultation, or do you have a question for the office?",
       "industry_services": "Consultation scheduling; new client intake questions (administrative only); office hours and location; document drop-off logistics; message-taking for the team.",
@@ -755,13 +755,13 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request Wednesday and the office would confirm. In this demo, no real appointment is made."
+          "text": "Thanks. In a live setup I'd request Wednesday and the office would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "Schedule consultations",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. Never review contracts or documents.",
-      "industry_urgent_script": "If the caller mentions an urgent or dangerous situation (immediate danger, threats, arrest, or a deadline today), say: \"I can't give legal or professional advice. If anyone is in danger, please hang up and call 911; otherwise please contact a licensed professional directly right away.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller is in danger or reports threats, say: \"Please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe. If the caller mentions an arrest or a deadline today, say: \"I can't give legal or professional advice. Please contact a licensed professional directly right away. I can also take a message for the office.\""
     },
     {
       "slug": "general-business",
@@ -793,7 +793,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd put Tuesday afternoon on the calendar and send a confirmation. In this demo, no real appointment is made."
+          "text": "Got it. In a live setup I'd put Tuesday afternoon on the calendar and send a confirmation. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
         }
       ],
       "primary_demo": "General receptionist",
@@ -801,5 +801,6 @@ export default {
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data.",
       "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
     }
-  ]
+  ],
+  "default_business_name_note": "Fictional default names; the visitor-typed business name replaces {{business_name}} in spoken greetings."
 };
