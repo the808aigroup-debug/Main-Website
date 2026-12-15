@@ -61,20 +61,36 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>
-  :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --cream:#F7F5F0; --line:#D5E2E8; --muted:#3E5260; }
+  :root { --navy:${navy}; --teal:${teal}; --ink:${ink}; --cream:#F7F5F0; --line:#D5E2E8; --muted:#3E5260; --container:1320px; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; overflow-x: hidden; background: var(--cream); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  html, body { margin: 0; overflow-x: hidden; background: var(--cream); color: var(--ink); font-family: Inter, system-ui, sans-serif; width: 100%; }
   a { color: inherit; }
-  header.bar { background: var(--navy); color: #fff; }
-  header.bar .in, main { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
-  header.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; flex-wrap: wrap; }
-  .brand { font-family: Anton, Impact, sans-serif; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: #fff; font-size: 22px; }
+  .container { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; }
+  header.site-header { background: rgba(10,31,45,.97); color: #fff; width: 100%; box-shadow: 0 2px 30px rgba(0,0,0,.3); backdrop-filter: blur(12px); }
+  header.site-header .in { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+  .logo-group { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: #fff; }
+  .logo-box { width: 38px; height: 38px; display: grid; place-items: center; background: var(--teal); color: var(--navy); font-family: Anton, Impact, sans-serif; font-size: .85rem; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo-text strong { font-family: Anton, Impact, sans-serif; font-size: 1rem; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+  .logo-text small { font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); }
+  .nav-links { display: none; align-items: center; gap: 1.5rem; }
+  @media (min-width: 768px) { .nav-links { display: flex; } }
+  .nav-link { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .nav-link:hover { color: var(--teal); }
+  .nav-chevron { width: 12px; height: 12px; }
+  .nav-buttons { display: none; align-items: center; gap: .75rem; }
+  @media (min-width: 768px) { .nav-buttons { display: flex; } }
+  .btn-gold { display: inline-flex; align-items: center; justify-content: center; background: var(--teal); color: var(--navy); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: .65rem 1.4rem; border: 0; cursor: pointer; }
+  .btn-ghost-gold { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--teal); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: .65rem 1.4rem; border: 1.5px solid var(--teal); }
   h1, h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; margin: 0; }
   h1 { font-size: clamp(32px, 6vw, 58px); }
   h2 { font-size: clamp(24px, 4vw, 36px); margin: 28px 0 8px; }
-  .hero { background: var(--navy); color: #fff; padding: 28px 0 36px; }
+  .hero { background: var(--navy); color: #fff; padding: 36px 0 48px; width: 100%; }
+  .hero .in { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; }
   .hero p { color: #E7EEF2; max-width: 640px; }
-  .banner { background: #fff; border-top: 4px solid var(--teal); border-bottom: 4px solid var(--teal); padding: 12px 16px; }
+  main { width: 100%; }
+  main .in { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; padding: 24px 0 8px; }
+  .banner { background: #fff; border-top: 4px solid var(--teal); border-bottom: 4px solid var(--teal); padding: 12px 16px; width: 100%; }
   .score { font-family: Anton, Impact, sans-serif; font-size: 72px; line-height: 1; }
   .grid { display: grid; gap: 12px; }
   .facts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
@@ -84,27 +100,44 @@ export function renderReportHtml(report: AuditReport, env: NodeJS.ProcessEnv = p
   .heat { display: grid; gap: 4px; width: min(100%, 320px); margin: 12px auto; }
   .cell { aspect-ratio: 1; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--navy); }
   ol { padding-left: 18px; }
-  footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 640px) { header.bar .in, main { width: min(960px, calc(100% - 24px)); } .score { font-size: 56px; } }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; width: 100%; }
+  @media (max-width: 640px) { .container, header.site-header .in, .hero .in, main .in { width: min(var(--container), calc(100% - 24px)); } .score { font-size: 56px; } }
 </style>
 </head>
 <body>
-<header class="bar"><div class="in">
-  <a class="brand" href="/">${esc(name)}</a>
-  <button type="button" class="btn-gold" data-ai-visibility-open style="background:var(--teal);color:var(--navy);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;cursor:pointer;">See your AI Visibility Report</button>
+<header class="site-header"><div class="in">
+  <a href="/" class="logo-group" aria-label="808 AI Group home">
+    <div class="logo-box">808</div>
+    <div class="logo-text"><strong>808 AI Group</strong><small>Hawaii's AI Agency</small></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="/#services">Services <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="nav-link" href="/#process">Process</a>
+    <a class="nav-link" href="/ai-receptionist-challenge">Challenge</a>
+    <a class="nav-link" href="/blog">Blog</a>
+    <a class="nav-link" href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW">Contact</a>
+  </div>
+  <div class="nav-buttons">
+    <button type="button" data-ai-visibility-open class="btn-gold">Free AI Visibility Report</button>
+    <a href="https://ai.the808aigroup.com/widget/booking/XGsxCvjIumZRsgBGU6eW" class="btn-ghost-gold">Book a Call</a>
+  </div>
 </div></header>
-<section class="hero"><div class="in" style="width:min(960px, calc(100% - 32px));margin:0 auto;">
+<section class="hero"><div class="in">
   <p class="eyebrow" style="color:var(--teal)">${report.variant === "B" ? "ChatGPT report" : "Google listing report"}${report.mode === "sample" ? " · Example" : ""}</p>
   <h1>${esc(report.business.name)}</h1>
   <p>${esc(report.business.formattedAddress || report.business.town || "")}</p>
 </div></section>
 <main>
+  <div class="in">
   ${report.mode === "sample" ? `<p class="banner">${esc(report.locationNote || "This is an example report. It is not a live lookup, and it does not promise a ranking.")}</p>` : ""}
   ${body}
   <footer>
     <p>${esc(name)} did not email or text this report. ${esc(report.score.disclaimer)}</p>
     ${brand.bookingUrl ? `<p><a href="${esc(brand.bookingUrl)}">Book a call</a></p>` : ""}
+    <p><button type="button" class="btn-gold" data-ai-visibility-open>Free AI Visibility Report</button></p>
+    <p><a href="/chatgpt-business">Want help fixing what this report shows? Book a free ChatGPT call →</a></p>
   </footer>
+  </div>
 </main>
 <script src="/ai-visibility-check.js" defer></script>
 </body>

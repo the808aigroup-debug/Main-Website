@@ -138,7 +138,13 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- A2P compliance pages -->
+  <!-- Offer + A2P pages -->
+  <url>
+    <loc>https://www.the808aigroup.com/chatgpt-business</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://www.the808aigroup.com/free-ai-answer-snapshot</loc>
     <lastmod>2026-11-29</lastmod>

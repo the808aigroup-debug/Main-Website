@@ -9,7 +9,7 @@
       "destination": "/api/report-page?id=:id"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|chatgpt-business(?:/|$)|free-ai-answer-snapshot(?:/|$)|privacy-policy(?:/|$)|terms(?:/|$)|sms-terms(?:/|$)|ai-visibility-check\\.js).*)",
       "destination": "/index.html"
     }
   ]
