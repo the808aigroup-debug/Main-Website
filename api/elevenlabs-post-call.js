@@ -6,6 +6,7 @@
 // Secrets live only in Vercel env vars: ELEVENLABS_WEBHOOK_SECRET and GHL_PRIVATE_TOKEN.
 
 import crypto from "node:crypto";
+import { isCaddieAgent, handleCaddieCall } from "./_caddie.js";
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
 const GHL_VERSION = "2021-07-28";
@@ -153,6 +154,8 @@ export default async function handler(req, res) {
   if (!evt || evt.type !== "post_call_transcription" || !evt.data) {
     return res.status(200).json({ ok: true, skipped: "event_type" });
   }
+  // Caddie (personal line): Slack summary only, never GoHighLevel. Mikey below is unchanged.
+  if (isCaddieAgent(evt.data.agent_id)) return res.status(200).json(await handleCaddieCall(evt.data));
   if (evt.data.agent_id !== MIKEY_AGENT_ID) return res.status(200).json({ ok: true, skipped: "other_agent" });
 
   const c = buildCall(evt.data);
