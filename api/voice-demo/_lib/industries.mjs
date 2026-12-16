@@ -1,12 +1,14 @@
 // GENERATED from config/industries.json - edit the JSON, then run node scripts/build.mjs
 export default {
-  "version": "2026-12-13c",
+  "version": "2026-12-16-v4.1",
   "demo_mode": "live_website_demo",
   "defaults": {
     "max_duration_seconds": 180
   },
   "aliases": {
-    "hvac-plumbing": "hvac"
+    "hvac-plumbing": "hvac",
+    "other": "any-business",
+    "any": "any-business"
   },
   "industries": [
     {
@@ -45,7 +47,18 @@ export default {
       "primary_demo": "Book a detail",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What's the car going through right now, like sand, pet hair or just due for a refresh?",
+        "timing": "When do you need it done by?",
+        "authority": "Is it your vehicle, or should we coordinate with someone else?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Promising a scratch or stain will come out completely",
+        "Quoting a price or package rate",
+        "Guaranteeing a time slot"
+      ]
     },
     {
       "slug": "automotive-repair",
@@ -83,7 +96,18 @@ export default {
       "primary_demo": "Schedule service",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never diagnose a vehicle problem; only a technician can.",
-      "industry_urgent_script": "If the vehicle is unsafe (brake failure, smoke, fire, fuel leak) or anyone is in danger, say: \"Please stop driving, move to a safe place and call 911 if anyone is in danger. In a real setup the team would help with next steps once you're safe.\""
+      "industry_urgent_script": "If the vehicle is unsafe (brake failure, smoke, fire, fuel leak) or anyone is in danger, say: \"Please stop driving, move to a safe place and call 911 if anyone is in danger. In a real setup the team would help with next steps once you're safe.\"",
+      "bant": {
+        "need": "What's the vehicle doing, and when did it start?",
+        "timing": "How soon do you need it back on the road?",
+        "authority": "Is the vehicle yours, or is someone else approving the repair?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Diagnosing the problem or saying it's safe to drive",
+        "Quoting repair or parts prices",
+        "Promising a finish time"
+      ]
     },
     {
       "slug": "real-estate",
@@ -121,7 +145,18 @@ export default {
       "primary_demo": "Qualify a buyer",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Follow fair housing rules: never discuss neighborhood demographics or steer callers, and never give price opinions, valuations or investment advice.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What's prompting the move?",
+        "timing": "When are you hoping to buy or sell?",
+        "authority": "Is anyone else involved in the decision, like a spouse or partner?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Neighborhood demographics, schools-as-steering or who lives where",
+        "Home values, price opinions or investment advice",
+        "Anything that steers by race, religion, family status or disability"
+      ]
     },
     {
       "slug": "property-management",
@@ -159,7 +194,18 @@ export default {
       "primary_demo": "Handle rental inquiries",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Follow fair housing rules: never screen or steer callers by protected characteristics, and never give legal advice about leases or evictions.",
-      "industry_urgent_script": "If the caller reports a gas smell, fire, smoke, sparking, major flooding or anyone in danger, say: \"Please get to a safe place and call 911 right now. In a real setup the team would be alerted too.\" Do not continue until they confirm they are safe."
+      "industry_urgent_script": "If the caller reports a gas smell, fire, smoke, sparking, major flooding or anyone in danger, say: \"Please get to a safe place and call 911 right now. In a real setup the team would be alerted too.\" Do not continue until they confirm they are safe.",
+      "bant": {
+        "need": "Are you looking to rent, or are you an owner looking for management?",
+        "timing": "When do you need to move in, or start management?",
+        "authority": "Will anyone else be on the lease or the decision?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Who lives in a building or neighborhood demographics",
+        "Approving or denying an application",
+        "Rent amounts, deposits or availability as fact"
+      ]
     },
     {
       "slug": "hvac",
@@ -197,7 +243,18 @@ export default {
       "primary_demo": "Schedule a technician",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never diagnose safety issues.",
-      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe.",
+      "bant": {
+        "need": "What's the system doing, and when did it start?",
+        "timing": "How soon do you need someone out, today or this week?",
+        "authority": "Are you the homeowner, or should we loop in the owner or landlord?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Diagnosing the unit or telling them to fix it themselves",
+        "Quoting service or replacement prices",
+        "Promising a same-day arrival"
+      ]
     },
     {
       "slug": "plumbing",
@@ -235,7 +292,18 @@ export default {
       "primary_demo": "Capture repair requests",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never diagnose or give do-it-yourself repair instructions.",
-      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe.",
+      "bant": {
+        "need": "What's going on, a leak, a clog or no hot water?",
+        "timing": "Is it urgent right now, or can it wait a day or two?",
+        "authority": "Are you the homeowner, or should we let the owner or landlord know?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "DIY repair instructions beyond shutting off the main valve",
+        "Quoting prices",
+        "Promising an arrival time"
+      ]
     },
     {
       "slug": "construction",
@@ -273,7 +341,18 @@ export default {
       "primary_demo": "Qualify a project",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never give engineering, permitting or licensing advice or promise timelines.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What's the project, and what's driving it?",
+        "timing": "When are you hoping to start?",
+        "authority": "Who else is part of the decision on this project?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Engineering, permit or structural advice",
+        "Quoting project costs or per-square-foot rates",
+        "Promising start or finish dates"
+      ]
     },
     {
       "slug": "roofing",
@@ -311,7 +390,18 @@ export default {
       "primary_demo": "Schedule an estimate",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never promise insurance outcomes or advise anyone to climb on a roof.",
-      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe.",
+      "bant": {
+        "need": "What's happening with the roof right now?",
+        "timing": "Is water coming in now, or is this for planning ahead?",
+        "authority": "Are you the property owner, or is someone else deciding on the roof?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Telling anyone to get on the roof",
+        "Insurance claim or coverage advice",
+        "Quoting prices"
+      ]
     },
     {
       "slug": "electrical",
@@ -349,7 +439,18 @@ export default {
       "primary_demo": "Schedule service",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never give do-it-yourself electrical instructions or judge whether something is safe.",
-      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe.",
+      "bant": {
+        "need": "What's happening, outlets, lights or the panel?",
+        "timing": "Is this urgent today, or something to schedule?",
+        "authority": "Are you the owner of the property?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Any DIY electrical instructions",
+        "Saying something is safe",
+        "Quoting prices"
+      ]
     },
     {
       "slug": "landscaping",
@@ -387,7 +488,18 @@ export default {
       "primary_demo": "Request an estimate",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What would you like done with the yard?",
+        "timing": "When would you like work to start?",
+        "authority": "Are you the owner, or is someone else deciding on the yard?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Pesticide or chemical advice",
+        "Quoting prices",
+        "Promising results like a lawn fully recovering"
+      ]
     },
     {
       "slug": "pool-services",
@@ -425,7 +537,18 @@ export default {
       "primary_demo": "Schedule maintenance",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never give chemical, safety or water-treatment instructions.",
-      "industry_urgent_script": "If anyone is in danger in or near the water, or the caller mentions a chemical spill or fumes, say: \"Please get everyone to safety and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If anyone is in danger in or near the water, or the caller mentions a chemical spill or fumes, say: \"Please get everyone to safety and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What's going on with the pool right now?",
+        "timing": "When do you need service?",
+        "authority": "Is it your pool, or are you calling for an owner or HOA?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Chemical dosing instructions",
+        "Saying the water is safe to swim in",
+        "Quoting prices"
+      ]
     },
     {
       "slug": "dental",
@@ -471,7 +594,18 @@ export default {
       "primary_demo": "Appointment scheduling",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
+      "bant": {
+        "need": "What's the reason for the visit, in general terms?",
+        "timing": "How soon would you like to come in?",
+        "authority": "Is the appointment for you, or for someone you're scheduling for?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Any diagnosis, treatment or medication advice",
+        "Asking for insurance numbers, health history or symptoms detail",
+        "Quoting fees or what insurance covers"
+      ]
     },
     {
       "slug": "medical",
@@ -517,7 +651,18 @@ export default {
       "primary_demo": "Administrative inquiries",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. HIPAA note: this demo never handles real patient information.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
+      "bant": {
+        "need": "What type of visit are you looking for, routine or follow-up?",
+        "timing": "How soon would you like to be seen?",
+        "authority": "Is the appointment for you, or for someone you're helping?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Any diagnosis, triage or medication advice",
+        "Collecting symptoms, health history or insurance details",
+        "Quoting fees or coverage"
+      ]
     },
     {
       "slug": "med-spas",
@@ -563,7 +708,18 @@ export default {
       "primary_demo": "Book a consultation",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. Never recommend treatments or promise results.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe."
+      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
+      "bant": {
+        "need": "What would you like to talk about at the consultation, in general terms?",
+        "timing": "When are you hoping to come in?",
+        "authority": "Is the consultation for you?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Medical claims, results promises or treatment suitability",
+        "Collecting health history or medications",
+        "Quoting treatment prices"
+      ]
     },
     {
       "slug": "salons-spas",
@@ -601,7 +757,18 @@ export default {
       "primary_demo": "Book an appointment",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "Which service are you looking for?",
+        "timing": "What day are you hoping for?",
+        "authority": "Are you booking for yourself or for a group?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Promising a specific stylist is available",
+        "Skin or hair medical advice",
+        "Quoting prices"
+      ]
     },
     {
       "slug": "restaurants",
@@ -609,7 +776,7 @@ export default {
       "enabled": true,
       "fictional_business_name": "Nalu Plate Grill",
       "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional casual island restaurant in Kīhei. Open 11 AM to 9 PM daily. Demo only: no real reservations are taken and no real menu or prices are stated.",
-      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. How can I help you today? Are you interested in our hours, menu or reservations?",
+      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling about our hours, the menu or a reservation?",
       "industry_services": "Hours and location information; menu questions; reservation inquiries; large party and event inquiries; takeout questions; dietary preference questions.",
       "industry_faqs": "Q: What are your hours? A: In this fictional demo, 11 AM to 9 PM daily. Q: Can I make a reservation? A: The AI can take the details as an inquiry, but this demo cannot make real reservations. Q: Do you have vegetarian or gluten-free options? A: The AI would note the request and the team would confirm menu details (demo: no real menu). Q: Do you host large groups? A: Yes, the team handles larger parties and confirms details.",
       "industry_booking_scenario": "Caller wants a table for six on Friday evening for a birthday. Collect party size, date and time, occasion, dietary notes and contact preference, then explain that in a real setup the host would confirm the reservation. In this demo, no real reservation is made.",
@@ -617,7 +784,7 @@ export default {
       "demo_script": [
         {
           "role": "ai",
-          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. How can I help you today? Are you interested in our hours, menu or reservations?"
+          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling about our hours, the menu or a reservation?"
         },
         {
           "role": "caller",
@@ -639,7 +806,18 @@ export default {
       "primary_demo": "Reservation inquiries",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never take real reservations, state real menu items or prices, or make allergy-safety promises.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What's the occasion?",
+        "timing": "What date and time are you thinking?",
+        "authority": "Are you the one organizing the group?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Confirming a real table or availability",
+        "Allergy safety guarantees",
+        "Quoting menu prices or minimums"
+      ]
     },
     {
       "slug": "hotels",
@@ -677,7 +855,18 @@ export default {
       "primary_demo": "Guest inquiries",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never state real availability or rates, and never take card numbers.",
-      "industry_urgent_script": "If a guest reports a fire, medical emergency, safety threat or anyone in danger, say: \"Please call 911 right now. In a real setup the front desk would be alerted as well.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If a guest reports a fire, medical emergency, safety threat or anyone in danger, say: \"Please call 911 right now. In a real setup the front desk would be alerted as well.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What brings you to the island, a trip or an event?",
+        "timing": "What dates are you looking at?",
+        "authority": "Are you booking for yourself or for a group?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Confirming real rooms, rates or availability",
+        "Taking card details",
+        "Promising upgrades or late checkout"
+      ]
     },
     {
       "slug": "tourism",
@@ -715,7 +904,18 @@ export default {
       "primary_demo": "Booking inquiries",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never state real availability, prices or safety guarantees for ocean or outdoor activities.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "Which activity caught your eye?",
+        "timing": "What date are you hoping for?",
+        "authority": "Are you booking for the whole group?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Confirming real spots or weather",
+        "Safety guarantees",
+        "Quoting prices"
+      ]
     },
     {
       "slug": "professional-services",
@@ -761,7 +961,18 @@ export default {
       "primary_demo": "Schedule consultations",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. Never review contracts or documents.",
-      "industry_urgent_script": "If the caller is in danger or reports threats, say: \"Please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe. If the caller mentions an arrest or a deadline today, say: \"I can't give legal or professional advice. Please contact a licensed professional directly right away. I can also take a message for the office.\""
+      "industry_urgent_script": "If the caller is in danger or reports threats, say: \"Please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe. If the caller mentions an arrest or a deadline today, say: \"I can't give legal or professional advice. Please contact a licensed professional directly right away. I can also take a message for the office.\"",
+      "bant": {
+        "need": "What general area can the office help with? No details needed.",
+        "timing": "How soon would you like a consultation?",
+        "authority": "Is this for you, or are you calling on behalf of someone or a business?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Any legal, tax or financial advice",
+        "Collecting case, account or ID details",
+        "Quoting fees or predicting outcomes"
+      ]
     },
     {
       "slug": "general-business",
@@ -799,7 +1010,68 @@ export default {
       "primary_demo": "General receptionist",
       "regulated": false,
       "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data.",
-      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe."
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What can we help you with today?",
+        "timing": "When are you hoping to get this taken care of?",
+        "authority": "Are you the one making the decision, or is someone else involved?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Facts not in the demo details",
+        "Quoting prices",
+        "Promising callback times"
+      ]
+    },
+    {
+      "slug": "any-business",
+      "label": "Any Other Business",
+      "enabled": true,
+      "fallback": true,
+      "fictional_business_name": "Aloha Main Street Services",
+      "fictional_details": "FICTIONAL DEMO BUSINESS. A local {{industry}} business on Maui. Hours 9 AM to 5 PM, Monday through Friday (fictional). Every detail beyond the industry name is something the team would confirm in a live setup.",
+      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. How can I help you today?",
+      "industry_services": "Use only general, commonly offered services for a {{industry}} business, phrased as 'things like' examples, and say the team confirms the exact list in a live setup. Always available: answering common questions, taking messages, capturing new customer inquiries, requesting appointments or estimates, sharing the fictional hours.",
+      "industry_faqs": "Q: What are your hours? A: 9 AM to 5 PM, Monday through Friday (fictional). Q: Can I talk to the owner? A: The AI takes a detailed message; in a live setup it can also transfer. Q: How much does it cost? A: The team confirms pricing after a few questions (demo: never quote prices). Q: Do you do [specific service]? A: If it's a normal part of this kind of business, say it's something the team can usually help with and they'll confirm; otherwise take the request as a message.",
+      "industry_booking_scenario": "Caller wants to request an appointment, estimate or consultation with a {{industry}} business. Collect what they need, when, their name and callback number, read it back, and explain a live setup would book it or pass it to the owner. No real appointment is made.",
+      "industry_qualification_questions": "What can we help you with? When are you hoping to get it done? Are you a new or existing customer? What's the best way for the team to follow up?",
+      "demo_script": [
+        {
+          "role": "ai",
+          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. How can I help you today?"
+        },
+        {
+          "role": "caller",
+          "text": "Hi, I'd like to set up an appointment next week."
+        },
+        {
+          "role": "ai",
+          "text": "Happy to help. What's the appointment for?"
+        },
+        {
+          "role": "caller",
+          "text": "Just a first consultation."
+        },
+        {
+          "role": "ai",
+          "text": "Got it. In a live setup I'd book that on the calendar and text you a confirmation. In this demo, no real appointment is made. If you'd like one of these for your business, tap Book My Strategy Call on the page. Mahalo."
+        }
+      ],
+      "primary_demo": "Answer and capture any request",
+      "regulated": false,
+      "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. If the industry sounds regulated (health, legal, financial, insurance, childcare, security), act as admin and scheduling only and never advise. Never take card numbers or sensitive personal data.",
+      "industry_urgent_script": "If the caller describes an emergency or immediate danger, say: \"If anyone is in danger, please hang up and call 911 right now.\" Do not continue the demo scenario until they confirm they are safe.",
+      "bant": {
+        "need": "What's going on that made you call today?",
+        "timing": "When are you hoping to get this taken care of?",
+        "authority": "Are you the one deciding on this, or is someone else involved?",
+        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
+      },
+      "never_say": [
+        "Specific facts not in the demo details (licenses, years in business, staff names)",
+        "Prices or ranges",
+        "Guarantees or results promises"
+      ]
     }
   ],
   "default_business_name_note": "Fictional default names; the visitor-typed business name replaces {{business_name}} in spoken greetings."

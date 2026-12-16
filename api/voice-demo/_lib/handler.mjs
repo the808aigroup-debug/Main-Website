@@ -36,22 +36,26 @@ export function resolveSlug(s) {
   return Object.prototype.hasOwnProperty.call(a, s) ? a[s] : s;
 }
 
-export function buildDynamicVariables(ind, businessName) {
+export function buildDynamicVariables(ind, businessName, otherIndustry) {
+  // v4 (2026-12-16): niche + business_name are the switch; per-niche content rides along so the one master agent adapts.
   var name = businessName || ind.fictional_business_name;
+  var label = (ind.fallback && otherIndustry) ? otherIndustry : ind.label;
+  function fill(t) { return String(t || "").split("{{business_name}}").join(name).split("{{industry}}").join(label); }
+  var b = ind.bant || {};
   return {
-    industry: ind.label,
+    niche: ind.slug,
+    industry: label,
     business_name: name,
-    industry_greeting: ind.greeting.split("{{business_name}}").join(name),
-    industry_services: ind.industry_services,
-    industry_faqs: ind.industry_faqs,
-    industry_booking_scenario: ind.industry_booking_scenario,
-    industry_qualification_questions: ind.industry_qualification_questions,
-    fictional_business_details: ind.fictional_details,
+    industry_greeting: fill(ind.greeting),
+    industry_services: fill(ind.industry_services),
+    industry_faqs: fill(ind.industry_faqs),
+    industry_booking_scenario: fill(ind.industry_booking_scenario),
+    industry_qualification_questions: fill(ind.industry_qualification_questions),
+    industry_bant_questions: "Need: " + (b.need || "") + " | Timing: " + (b.timing || "") + " | Decision-maker: " + (b.authority || "") + " | Budget: " + (b.budget_soft || ""),
+    industry_never_say: (ind.never_say || []).join("; "),
+    fictional_business_details: fill(ind.fictional_details),
     primary_demo: ind.primary_demo || "",
-    industry_guardrails: ind.industry_guardrails || "",
-    industry_urgent_script: ind.industry_urgent_script || "",
-    primary_demo: ind.primary_demo || "",
-    industry_guardrails: ind.industry_guardrails || "",
+    industry_guardrails: fill(ind.industry_guardrails),
     industry_urgent_script: ind.industry_urgent_script || "",
     demo_mode: CONFIG.demo_mode
   };
@@ -91,6 +95,13 @@ export default async function handler(req, res) {
   if (!body) return send(res, 400, { error: "invalid_json" });
 
   var ind = CONFIG.industries.find(function (i) { return i.enabled && i.slug === resolveSlug(body.industry); });
+  // v4 fallback: any industry not in the library (or "other") uses the any-business entry with the visitor's industry text (sanitized).
+  var other = "";
+  if (!ind || ind.fallback) {
+    var oi = sanitizeBusinessName(typeof body.industry_other === "string" ? body.industry_other : "");
+    other = oi.rejected ? "" : (oi.value || "");
+    ind = CONFIG.industries.find(function (i) { return i.enabled && i.fallback; });
+  }
   if (!ind) return send(res, 400, { error: "invalid_industry" });
   if (body.consent !== true) return send(res, 400, { error: "consent_required" });
   var bn = sanitizeBusinessName(body.business_name);
@@ -105,14 +116,14 @@ export default async function handler(req, res) {
   var d = await incr("vdm:ip:d:" + ip + ":" + today(), 86400);
   if (h.n > perIpHour || d.n > perIpDay) return send(res, 429, { error: "rate_limited", message: "You've reached the demo limit for now. Book a strategy call to hear a full custom demo." }, { "Retry-After": "3600" });
   var wantLive = body.mode === "live";
-  var vars0 = buildDynamicVariables(ind, bn.value);
+  var vars0 = buildDynamicVariables(ind, bn.value, other);
   if (!wantLive) {
     return send(res, 200, { mode: "dry_run", reason: "quick_preview", industry: ind.slug, business_name_used: vars0.business_name, business_name_rejected: bn.rejected, business_name_reason: bn.reason, dynamic_variables: vars0, max_duration_seconds: MAX_SECONDS, demo_script: ind.demo_script.map(function (l) { return { role: l.role, text: l.text.split("{{business_name}}").join(vars0.business_name) }; }), rate_limit_store: h.store });
   }
   var g = await incr("vdm:global:d:" + today(), 86400);
   if (g.n > globalCap) return send(res, 429, { error: "daily_cap_reached", message: "Today's live demo capacity is used up. Book a strategy call and we'll run a custom demo for you." });
 
-  var vars = buildDynamicVariables(ind, bn.value);
+  var vars = buildDynamicVariables(ind, bn.value, other);
   var out = { industry: ind.slug, business_name_used: vars.business_name, business_name_rejected: bn.rejected, business_name_reason: bn.reason,
     dynamic_variables: vars, max_duration_seconds: MAX_SECONDS, demo_script: ind.demo_script.map(function (l) { return { role: l.role, text: l.text.split("{{business_name}}").join(vars.business_name) }; }),
     rate_limit_store: g.store };

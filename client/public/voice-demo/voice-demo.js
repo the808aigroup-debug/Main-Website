@@ -30,6 +30,8 @@ export function mountVoiceDemo(root) {
     '  </fieldset>' +
     '  <label class="vdm-label" for="vdm-industry">Your industry</label>' +
     '  <select id="vdm-industry" class="vdm-input" required><option value="">Select your industry</option></select>' +
+    '  <div id="vdm-other-wrap" hidden><label class="vdm-label" for="vdm-other">What kind of business? <span class="vdm-opt">(optional)</span></label>' +
+    '  <input id="vdm-other" class="vdm-input" type="text" maxlength="' + MAX_BUSINESS_NAME + '" placeholder="e.g. Pet Grooming, Bakery, Yoga Studio"></div>' +
     '  <label class="vdm-label" for="vdm-name">Business name <span class="vdm-opt">(optional)</span></label>' +
     '  <input id="vdm-name" class="vdm-input" type="text" autocomplete="organization" maxlength="' + MAX_BUSINESS_NAME + '" placeholder="e.g. Kai Shine Detailing (leave blank for a sample business)">' +
     '  <p class="vdm-preview" id="vdm-name-preview" aria-live="polite"></p>' +
@@ -57,7 +59,7 @@ export function mountVoiceDemo(root) {
     '<div class="vdm-modal" id="vdm-modal" hidden role="dialog" aria-modal="true" aria-label="Book a strategy call"><div class="vdm-modal-in"><button type="button" class="vdm-x" id="vdm-x" aria-label="Close booking">\u00D7</button><iframe id="vdm-frame" title="Book a strategy call" loading="lazy"></iframe><a class="vdm-newtab" href="' + bookingUrl + '" target="_blank" rel="noopener">Open booking in a new tab</a></div></div>';
 
   var $ = function (id) { return root.querySelector("#" + id); };
-  var sel = $("vdm-industry"), nameIn = $("vdm-name"), consent = $("vdm-consent"), startBtn = $("vdm-start");
+  var sel = $("vdm-industry"), nameIn = $("vdm-name"), otherIn = $("vdm-other"), consent = $("vdm-consent"), startBtn = $("vdm-start");
   var st = { phase: "idle", industry: "", session: null, conv: null, mic: null, ctx: null, an: null, t0: 0, cap: 180, raf: 0, tick: 0, script: [], timers: [], mode: "", label: "" };
 
   if (debug) window.addEventListener("vdm:track", function (e) { var li = el("li", null); li.textContent = e.detail.name + " " + JSON.stringify(e.detail.props); $("vdm-events").appendChild(li); });
@@ -85,6 +87,7 @@ export function mountVoiceDemo(root) {
 
   function ready() { startBtn.disabled = !(sel.value && consent.checked); }
   sel.addEventListener("change", function () {
+    $("vdm-other-wrap").hidden = sel.value !== "any-business";
     ready(); regNote(); if (!sel.value) return;
     st.industry = sel.value; st.label = sel.options[sel.selectedIndex].textContent;
     track("demo_industry_selected", { industry: sel.value });
@@ -136,7 +139,7 @@ export function mountVoiceDemo(root) {
     setStatus("connecting");
     var res, j;
     try {
-      res = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ industry: sel.value, business_name: nameIn.value, consent: consent.checked === true, mode: wantLive ? "live" : "quick" }) });
+      res = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ industry: sel.value, business_name: nameIn.value, industry_other: (sel.value === "any-business" && otherIn) ? otherIn.value : "", consent: consent.checked === true, mode: wantLive ? "live" : "quick" }) });
       j = await res.json();
     } catch (e) { j = { error: "network" }; }
     if (!res || !res.ok) { cleanupAudio(); setStatus(res && res.status === 429 ? "limited" : "error"); $("vdm-who").textContent = (j && j.message) || "Please try again, or book a strategy call below."; showPost(0, "error"); return; }
