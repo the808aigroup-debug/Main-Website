@@ -1,12 +1,11 @@
 // GENERATED from config/industries.json - edit the JSON, then run node scripts/build.mjs
 export default {
-  "version": "2026-12-16-v4.1",
+  "version": "2026-12-16-v4.7.1",
   "demo_mode": "live_website_demo",
   "defaults": {
     "max_duration_seconds": 180
   },
   "aliases": {
-    "hvac-plumbing": "hvac",
     "other": "any-business",
     "any": "any-business"
   },
@@ -33,7 +32,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Sounds good! What year, make and model is the SUV, and what area are you in?"
+          "text": "Sounds good! What year, make and model is the SUV?"
         },
         {
           "role": "caller",
@@ -41,7 +40,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it, we handle sand removal. In a live setup I'd book Saturday on the calendar and text you a confirmation. In this demo I won't make a real appointment. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Got it, we handle sand removal. In a live setup I'd pass this request to the team, and they would confirm the time with you. In this demo I won't make a real appointment. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Book a detail",
@@ -82,7 +81,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks for letting me know. What year is the CR-V, and is it safe to drive right now?"
+          "text": "Thanks for letting me know. What year is the CR-V?"
         },
         {
           "role": "caller",
@@ -90,7 +89,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd request a Thursday drop-off and the service advisor would confirm the time. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Got it. In a live setup I'd request a Thursday drop-off and the service advisor would confirm the time. In this demo, no real appointment is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Schedule service",
@@ -119,7 +118,7 @@ export default {
       "industry_services": "Buyer consultations; seller listing consultations and home value requests; scheduling showings; questions about active listings; connecting callers with an agent; relocation questions.",
       "industry_faqs": "Q: Can I see a home this weekend? A: The AI collects the address or MLS number and preferred times and an agent confirms. Q: What's my home worth? A: An agent prepares a market analysis; the AI never gives a price opinion. Q: Do you work with first-time buyers? A: Yes, the team helps first-time buyers and can talk through next steps. Never give legal, tax, or lending advice and follow fair housing rules (never discuss neighborhood demographics).",
       "industry_booking_scenario": "Caller wants to see a listed condo in Kīhei this weekend and is pre-approved. Collect the listing address or MLS number, buyer timeline, pre-approval status and preferred showing time, then explain that in a real setup an agent would confirm. No real showing is booked in this demo.",
-      "industry_qualification_questions": "Are you looking to buy, sell, or both? What area and price range? What's your timeline? Are you pre-approved or paying cash? Are you working with an agent already?",
+      "industry_qualification_questions": "Are you looking to buy, sell, or both? What area are you interested in? What's your timeline? Are you pre-approved or paying cash? Are you working with an agent already?",
       "demo_script": [
         {
           "role": "ai",
@@ -131,7 +130,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Love that. Do you have the address or MLS number, and are you pre-approved yet?"
+          "text": "Love that. Do you have the address or MLS number?"
         },
         {
           "role": "caller",
@@ -139,7 +138,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Perfect. In a live setup I'd send this to an agent to confirm Saturday morning. In this demo, no real showing is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Perfect. In a live setup I'd send this to an agent to confirm Saturday morning. In this demo, no real showing is booked. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Qualify a buyer",
@@ -167,8 +166,8 @@ export default {
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling about a rental, or are you a current resident or owner?",
       "industry_services": "Long-term rental listings and showings; tenant applications; maintenance request intake; owner inquiries; move-in and move-out scheduling.",
       "industry_faqs": "Q: Is there a unit available? A: The AI can note what you're looking for; the leasing agent confirms availability (demo: no real listings). Q: How do I apply? A: The team sends the application link in a live setup; in this demo nothing is sent. Q: How do I report a maintenance problem? A: The AI collects the unit, issue and urgency and the maintenance coordinator follows up. Q: Rent amounts? A: Rent varies by unit and the leasing agent confirms (demo: never quote real figures).",
-      "industry_booking_scenario": "Caller wants a 2-bedroom rental in Kīhei and a showing on Saturday morning. Collect bedrooms, move-in date, pets or assistance animals and preferred showing time, then explain that in a real setup the leasing agent would confirm. In this demo, no real appointment is made. Follow fair housing rules.",
-      "industry_qualification_questions": "Are you looking to rent, or are you a current resident or owner? How many bedrooms? What move-in date? Any pets or assistance animals the leasing agent should know about? What day and time works for a showing?",
+      "industry_booking_scenario": "Caller wants a 2-bedroom rental in Kīhei and a showing on Saturday morning. Collect bedrooms, move-in date, pets and preferred showing time, then explain that in a real setup the leasing agent would confirm. In this demo, no real appointment is made. Follow fair housing rules.",
+      "industry_qualification_questions": "Are you looking to rent, or are you a current resident or owner? How many bedrooms? What move-in date? Do you have any pets? What day and time works for a showing?",
       "demo_script": [
         {
           "role": "ai",
@@ -180,7 +179,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Happy to help. When would you like to move in, and is there anything the leasing agent should know, like pets or an assistance animal?"
+          "text": "Happy to help. When would you like to move in?"
         },
         {
           "role": "caller",
@@ -188,7 +187,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd note this for the leasing agent to confirm a Saturday showing. In this demo, no real showing is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd note this for the leasing agent to confirm a Saturday showing. In this demo, no real showing is booked. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Handle rental inquiries",
@@ -198,62 +197,13 @@ export default {
       "bant": {
         "need": "Are you looking to rent, or are you an owner looking for management?",
         "timing": "When do you need to move in, or start management?",
-        "authority": "Will anyone else be on the lease or the decision?",
+        "authority": "Are you the one making the rental decision, or is someone else involved?",
         "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
       },
       "never_say": [
         "Who lives in a building or neighborhood demographics",
         "Approving or denying an application",
         "Rent amounts, deposits or availability as fact"
-      ]
-    },
-    {
-      "slug": "hvac",
-      "label": "HVAC",
-      "enabled": true,
-      "fictional_business_name": "Island Home Services",
-      "fictional_details": "FICTIONAL DEMO BUSINESS. Fictional heating, ventilation and air conditioning company serving Maui. Office 7 AM to 5 PM weekdays with an after-hours emergency line.",
-      "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling to schedule maintenance or requesting help with a repair?",
-      "industry_services": "AC repair and maintenance; mini-split installation and service; ventilation and air quality checks; maintenance plans; system replacement estimates.",
-      "industry_faqs": "Q: My AC is blowing warm air, can you come today? A: The AI collects details and urgency, then the dispatcher confirms the earliest slot. Q: Do you offer maintenance plans? A: Yes, the team offers recurring maintenance plans. Q: How much will it cost? A: Cost depends on the system and the problem, so a technician confirms after inspecting (demo: never quote real prices). Q: Do you handle emergencies? A: There is an after-hours line in a live setup; for any safety danger, leave the area and call 911 first.",
-      "industry_booking_scenario": "Caller's mini-split stopped cooling in Wailuku during a hot afternoon. Collect address area, system type, symptoms, urgency and availability, then explain a dispatcher would confirm a technician in a real setup. No technician is dispatched in this demo.",
-      "industry_qualification_questions": "What type of system is it (central or mini-split)? What's happening and when did it start? Is anyone vulnerable to the heat? What area are you in? What day and time works?",
-      "demo_script": [
-        {
-          "role": "ai",
-          "text": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Are you calling to schedule maintenance or requesting help with a repair?"
-        },
-        {
-          "role": "caller",
-          "text": "My AC stopped cooling and it's really hot in here."
-        },
-        {
-          "role": "ai",
-          "text": "Sorry to hear that. Is it a central system or a mini-split, and what area are you in?"
-        },
-        {
-          "role": "caller",
-          "text": "Mini-split, in Wailuku."
-        },
-        {
-          "role": "ai",
-          "text": "Got it. In a live setup I'd flag this as priority and the dispatcher would confirm the earliest technician visit. In this demo, no technician is dispatched. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
-        }
-      ],
-      "primary_demo": "Schedule a technician",
-      "regulated": false,
-      "industry_guardrails": "Demo only: no real appointments, transfers, texts, emails or CRM records. Never give medical, legal, tax, financial or other regulated advice. Never take card numbers or sensitive personal data. Never diagnose safety issues.",
-      "industry_urgent_script": "If the caller mentions a gas smell, smoke, fire, sparking, a downed line, flooding near electrical, a collapsing structure or anyone in danger, say: \"Please leave the area and call 911 right now. In a real setup the team would dispatch only after you're safe.\" Do not continue scheduling until they confirm they are safe.",
-      "bant": {
-        "need": "What's the system doing, and when did it start?",
-        "timing": "How soon do you need someone out, today or this week?",
-        "authority": "Are you the homeowner, or should we loop in the owner or landlord?",
-        "budget_soft": "Only if the caller brings up price: \"Pricing depends on the details, so the team confirms that. Do you have a range in mind so they come prepared?\" Never say a number."
-      },
-      "never_say": [
-        "Diagnosing the unit or telling them to fix it themselves",
-        "Quoting service or replacement prices",
-        "Promising a same-day arrival"
       ]
     },
     {
@@ -286,7 +236,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd log this and the dispatcher would confirm a Friday visit. In this demo, no plumber is dispatched. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd log this and the dispatcher would confirm a Friday visit. In this demo, no plumber is dispatched. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Capture repair requests",
@@ -314,8 +264,8 @@ export default {
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. Could you tell me a little about the project you have in mind?",
       "industry_services": "Kitchen and bathroom remodels; home additions and ʻohana units; decks and lānais; new custom homes; commercial tenant improvements; storm and water damage repair.",
       "industry_faqs": "Q: Do you give free estimates? A: The AI collects project details and the estimator follows up. Q: How long does a remodel take? A: It depends on scope and permits; the estimator gives a timeline after a site visit. Q: Do you handle permits? A: The team discusses permits during the estimate. Never quote real prices, never give engineering, code, or legal advice, and never claim specific licenses or certifications.",
-      "industry_booking_scenario": "Caller wants an estimate for a kitchen remodel in Pukalani within the next two months. Collect project type, location, rough budget range, timeline and best callback window. No real site visit is scheduled in this demo.",
-      "industry_qualification_questions": "What type of project is it? Where is the property? What's your timeline? Do you have a budget range in mind? Do you have plans or drawings yet?",
+      "industry_booking_scenario": "Caller wants an estimate for a kitchen remodel in Pukalani within the next two months. Collect project type, location, timeline and best callback window (budget only if the caller brings up cost). No real site visit is scheduled in this demo.",
+      "industry_qualification_questions": "What type of project is it? Where is the property? What's your timeline? Who else is part of the decision on this project? Do you have plans or drawings yet?",
       "demo_script": [
         {
           "role": "ai",
@@ -327,7 +277,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Great project! Where is the property, and when are you hoping to start?"
+          "text": "Great project! Where is the property?"
         },
         {
           "role": "caller",
@@ -335,7 +285,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd send this to the estimator to schedule a site visit. In this demo, nothing is scheduled. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Got it. In a live setup I'd send this to the estimator to schedule a site visit. In this demo, nothing is scheduled. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Qualify a project",
@@ -376,7 +326,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I'm sorry about that. Is water coming in now, and what area are you in?"
+          "text": "I'm sorry about that. Is water coming in now?"
         },
         {
           "role": "caller",
@@ -384,7 +334,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request an estimate this week and the estimator would confirm a time. In this demo, no real estimate is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd request an estimate this week and the estimator would confirm a time. In this demo, no real estimate is booked. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Schedule an estimate",
@@ -425,7 +375,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks for calling. Any burning smell or sparking, and what area are you in?"
+          "text": "Thanks for calling. Any burning smell or sparking?"
         },
         {
           "role": "caller",
@@ -433,7 +383,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Good to know. In a live setup I'd request a Wednesday visit and the dispatcher would confirm. In this demo, no electrician is dispatched. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Good to know. In a live setup I'd request a Wednesday visit and the dispatcher would confirm. In this demo, no electrician is dispatched. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Schedule service",
@@ -474,7 +424,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Sounds good. What area are you in, and about how big is the yard?"
+          "text": "Sounds good. What area are you in?"
         },
         {
           "role": "caller",
@@ -482,7 +432,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request an estimate visit next week and the team would confirm. In this demo, no real estimate is booked. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd request an estimate visit next week and the team would confirm. In this demo, no real estimate is booked. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Request an estimate",
@@ -523,7 +473,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I can help with that. Roughly how large is the pool, and what area are you in?"
+          "text": "I can help with that. Roughly how large is the pool?"
         },
         {
           "role": "caller",
@@ -531,7 +481,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request a start day and the team would confirm your route. In this demo, no real service is scheduled. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd request a start day and the team would confirm your route. In this demo, no real service is scheduled. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Schedule maintenance",
@@ -588,13 +538,13 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Of course. In a live setup I'd request Tuesday morning and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Of course. In a live setup I'd request Tuesday morning and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Appointment scheduling",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
+      "industry_urgent_script": "Use only when the caller describes an urgent concern of their own (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger). A general question like \"does a sensitive tooth mean I need a root canal?\" is not urgent: say \"I can't give dental or medical advice, but the dentist can go over that with you at your visit,\" then continue scheduling. When it is urgent, say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
       "bant": {
         "need": "What's the reason for the visit, in general terms?",
         "timing": "How soon would you like to come in?",
@@ -645,13 +595,13 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Please do. When you're safe, the office can help with scheduling. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Please do. When you're safe, the office can help with scheduling. In this demo, no real appointment is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Administrative inquiries",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. HIPAA note: this demo never handles real patient information.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
+      "industry_urgent_script": "Use only when the caller describes an urgent concern of their own (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger). A general question like \"does a sensitive tooth mean I need a root canal?\" is not urgent: say \"I can't give dental or medical advice, but the dentist can go over that with you at your visit,\" then continue scheduling. When it is urgent, say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
       "bant": {
         "need": "What type of visit are you looking for, routine or follow-up?",
         "timing": "How soon would you like to be seen?",
@@ -686,7 +636,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Wonderful. Is this your first visit, and what day works best?"
+          "text": "Wonderful. Is this your first visit?"
         },
         {
           "role": "caller",
@@ -702,13 +652,13 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request Thursday afternoon and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd request Thursday afternoon and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Book a consultation",
       "regulated": true,
       "industry_guardrails": "ADMIN AND SCHEDULING ONLY. Never give medical, legal, diagnostic, treatment, medication, dosage, tax or other regulated advice, and never interpret symptoms or documents. Never collect health, insurance, ID or case details; if offered, say the team would collect that securely in a live setup. Never recommend treatments or promise results.",
-      "industry_urgent_script": "If the caller mentions an urgent medical concern (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger), say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
+      "industry_urgent_script": "Use only when the caller describes an urgent concern of their own (severe pain, swelling, trouble breathing, heavy bleeding, chest pain, an allergic reaction, or anyone in danger). A general question like \"does a sensitive tooth mean I need a root canal?\" is not urgent: say \"I can't give dental or medical advice, but the dentist can go over that with you at your visit,\" then continue scheduling. When it is urgent, say: \"I can't give medical advice. If this is an emergency, please hang up and call 911 right now.\" Do not continue scheduling until they confirm they are safe.",
       "bant": {
         "need": "What would you like to talk about at the consultation, in general terms?",
         "timing": "When are you hoping to come in?",
@@ -751,7 +701,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Perfect. In a live setup I'd request Saturday afternoon and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Perfect. In a live setup I'd request Saturday afternoon and the front desk would confirm. In this demo, no real appointment is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Book an appointment",
@@ -792,7 +742,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I can take down the details. What time, and is it for a special occasion?"
+          "text": "I can take down the details. What time works for you?"
         },
         {
           "role": "caller",
@@ -800,7 +750,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "How fun! In a live setup the host would confirm the table. In this demo, no real reservation is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "How fun! In a live setup the host would confirm the table. In this demo, no real reservation is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Reservation inquiries",
@@ -849,7 +799,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "I'll note that. In a live setup the reservations team would confirm availability and the request. In this demo, no real booking is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "I'll note that. In a live setup the reservations team would confirm availability and the request. In this demo, no real booking is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Guest inquiries",
@@ -890,7 +840,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Great choice. Are there any children, and where are you staying?"
+          "text": "Great choice. Are there any children in your group?"
         },
         {
           "role": "caller",
@@ -898,7 +848,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd note pickup and the booking team would confirm availability. In this demo, no real booking is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd note pickup and the booking team would confirm availability. In this demo, no real booking is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Booking inquiries",
@@ -939,7 +889,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Happy to help with scheduling. Is this your first time with the office, and what day works?"
+          "text": "Happy to help with scheduling. Is this your first time with the office?"
         },
         {
           "role": "caller",
@@ -955,7 +905,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Thanks. In a live setup I'd request Wednesday and the office would confirm. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Thanks. In a live setup I'd request Wednesday and the office would confirm. In this demo, no real appointment is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Schedule consultations",
@@ -996,7 +946,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Happy to help. What's it about, and which day works best for you?"
+          "text": "Happy to help. What's it about?"
         },
         {
           "role": "caller",
@@ -1004,7 +954,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd put Tuesday afternoon on the calendar and send a confirmation. In this demo, no real appointment is made. That's a call that got handled. Tap Book My Strategy Call on the page. Mahalo."
+          "text": "Got it. In a live setup I'd pass this request to the team, and they would confirm the time with you. In this demo, no real appointment is made. That's a call that got handled. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "General receptionist",
@@ -1032,7 +982,7 @@ export default {
       "fictional_details": "FICTIONAL DEMO BUSINESS. A local {{industry}} business on Maui. Hours 9 AM to 5 PM, Monday through Friday (fictional). Every detail beyond the industry name is something the team would confirm in a live setup.",
       "greeting": "Aloha! Thank you for calling {{business_name}}. I'm the AI receptionist demo. How can I help you today?",
       "industry_services": "Use only general, commonly offered services for a {{industry}} business, phrased as 'things like' examples, and say the team confirms the exact list in a live setup. Always available: answering common questions, taking messages, capturing new customer inquiries, requesting appointments or estimates, sharing the fictional hours.",
-      "industry_faqs": "Q: What are your hours? A: 9 AM to 5 PM, Monday through Friday (fictional). Q: Can I talk to the owner? A: The AI takes a detailed message; in a live setup it can also transfer. Q: How much does it cost? A: The team confirms pricing after a few questions (demo: never quote prices). Q: Do you do [specific service]? A: If it's a normal part of this kind of business, say it's something the team can usually help with and they'll confirm; otherwise take the request as a message.",
+      "industry_faqs": "Q: What are your hours? A: 9 AM to 5 PM, Monday through Friday (fictional). Q: Can I talk to the owner? A: The AI takes a detailed message; in a live setup it can also transfer. Q: How much does it cost? A: The team confirms pricing after a few questions (demo: never quote prices). Q: Do you do [specific service]? A: Say: \"I'll note that request, and the team would confirm in a live setup.\" Never say the business does or can usually do a service that isn't in the demo details; take it as a request.",
       "industry_booking_scenario": "Caller wants to request an appointment, estimate or consultation with a {{industry}} business. Collect what they need, when, their name and callback number, read it back, and explain a live setup would book it or pass it to the owner. No real appointment is made.",
       "industry_qualification_questions": "What can we help you with? When are you hoping to get it done? Are you a new or existing customer? What's the best way for the team to follow up?",
       "demo_script": [
@@ -1054,7 +1004,7 @@ export default {
         },
         {
           "role": "ai",
-          "text": "Got it. In a live setup I'd book that on the calendar and text you a confirmation. In this demo, no real appointment is made. If you'd like one of these for your business, tap Book My Strategy Call on the page. Mahalo."
+          "text": "Got it. In a live setup I'd pass this request to the team, and they would confirm the time with you. In this demo, no real appointment is made. If you'd like one for your business, tap Book My Strategy Call on the page to book a call with The 808 AI Group. Mahalo."
         }
       ],
       "primary_demo": "Answer and capture any request",
