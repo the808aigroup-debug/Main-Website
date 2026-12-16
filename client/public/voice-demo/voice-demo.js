@@ -21,7 +21,7 @@ export function mountVoiceDemo(root) {
   root.classList.add("vdm");
   root.innerHTML =
     '<div class="vdm-card">' +
-    ' <div class="vdm-badge" id="vdm-badge" role="note"><b>Preview build</b> Quick Preview is a free scripted walkthrough. Live AI Test Drive switches on once the demo agent, server key and ElevenLabs billing are approved.</div>' +
+    ' <div class="vdm-badge" id="vdm-badge" role="note"><b>Preview build</b> Quick Preview is a free scripted walkthrough. Live AI Test Drive is on for testing.</div>' +
     ' <div class="vdm-setup" id="vdm-setup">' +
     '  <p class="vdm-handoff" id="vdm-handoff" hidden>We filled in your industry and business name from your AI Business Report Card. Change anything you like.</p>' +
     '  <fieldset class="vdm-modes"><legend class="vdm-label">Choose your demo</legend>' +

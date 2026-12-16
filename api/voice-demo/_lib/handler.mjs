@@ -36,6 +36,10 @@ export function resolveSlug(s) {
   return Object.prototype.hasOwnProperty.call(a, s) ? a[s] : s;
 }
 
+// v4.7.2: excluded industry text (HVAC). Word boundaries keep "AC" from matching words like "accounting" or "academy".
+var EXCLUDED_INDUSTRY = /\bh\.?\s?v\.?\s?a\.?\s?c\b|\bair[\s-]*condition\w*|\bheating\b|\ba\s*\/\s*c\b|\bac\b|\bhvac\w*/i;
+export function isExcludedIndustry(t) { return typeof t === "string" && EXCLUDED_INDUSTRY.test(t.normalize("NFKC")); }
+
 export function buildDynamicVariables(ind, businessName, otherIndustry) {
   // v4 (2026-12-16): niche + business_name are the switch; per-niche content rides along so the one master agent adapts.
   var name = businessName || ind.fictional_business_name;
@@ -100,6 +104,9 @@ export default async function handler(req, res) {
   if (!ind || ind.fallback) {
     var oi = sanitizeBusinessName(typeof body.industry_other === "string" ? body.industry_other : "");
     other = oi.rejected ? "" : (oi.value || "");
+    // v4.7.2 (2026-12-16): 808 does not work with HVAC. Other-industry text naming HVAC / AC / heating / air conditioning is blanked,
+    // so the fallback uses its generic label instead.
+    if (other && isExcludedIndustry(other)) other = "";
     ind = CONFIG.industries.find(function (i) { return i.enabled && i.fallback; });
   }
   if (!ind) return send(res, 400, { error: "invalid_industry" });
