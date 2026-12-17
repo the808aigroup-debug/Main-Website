@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
+import { postVisibility, publicConfig, reportPage } from "./server/ai-visibility/http";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -123,7 +124,58 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+function vitePluginAiVisibility(): Plugin {
+  return {
+    name: "ai-visibility",
+    configureServer(server: ViteDevServer) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = req.url || "";
+        const pathOnly = url.split("?")[0];
+        if (pathOnly === "/api/ai-visibility-config" && req.method === "GET") {
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify(publicConfig()));
+          return;
+        }
+        if (pathOnly === "/api/ai-visibility" && req.method === "POST") {
+          const body = await readJson(req);
+          const host = req.headers.host || "localhost";
+          const result = await postVisibility(body, { origin: `http://${host}`, rateLimitKey: "local" });
+          res.statusCode = result.status;
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify(result.json));
+          return;
+        }
+        const report = pathOnly.match(/^\/report\/([^/]+)\/?$/);
+        if (report && req.method === "GET") {
+          const page = await reportPage(decodeURIComponent(report[1]));
+          res.statusCode = page.status;
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.end(page.html);
+          return;
+        }
+        next();
+      });
+    },
+  };
+}
+
+function readJson(req: import("node:http").IncomingMessage): Promise<unknown> {
+  return new Promise((resolve) => {
+    const chunks: Buffer[] = [];
+    req.on("data", (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+    req.on("end", () => {
+      const raw = Buffer.concat(chunks).toString("utf8");
+      if (!raw) return resolve({});
+      try {
+        resolve(JSON.parse(raw));
+      } catch {
+        resolve({});
+      }
+    });
+  });
+}
+
+const plugins = [vitePluginAiVisibility(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
   plugins,

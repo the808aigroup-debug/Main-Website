@@ -48,3 +48,16 @@ Primary: 530 Kailana St, Wailuku, Hawaii 96793
 - Phone: +1-808-490-6238
 - Email: contact@808aigroup.com
 - Web: https://www.the808aigroup.com
+
+## AI Visibility Check
+
+Free check with two versions. The visitor chooses.
+
+- Version A, Google: a checklist of the public Google Business Profile fields. It is not a Google score and it does not promise a ranking.
+- Version B, ChatGPT: one ChatGPT reply about the business, with the date it was asked. Answers vary. It does not promise a recommendation or a ranking.
+
+Saved reports are normal pages at /report/<id>, with the text in the HTML and in schema.org Article JSON-LD.
+
+Sample layouts that do not call Google or ChatGPT: /report/sample and /report/sample-chatgpt.
+
+The site does not email or text the report.
