@@ -18,7 +18,7 @@ const SOURCE = "the808aigroup.com AI receptionist (Mikey)";
 const MAX_SKEW_SECS = 30 * 60;
 const MAX_TRANSCRIPT_CHARS = 25000;
 
-export const config = { api: { bodyParser: false } };
+export const config = { api: { bodyParser: false }, maxDuration: 60 };
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").slice(0, max) : "");
 
