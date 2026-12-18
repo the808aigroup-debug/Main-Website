@@ -1,0 +1,180 @@
+{
+ "agent_id": "agent_1301ma3qbzgyeehvcy1jxsx1j676",
+ "conversation_id": "conv_6001ma3rresdenbsmh13t4bczp5y",
+ "transcript": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What kind of business do you run — like plumbing, dental, salon, restaurant, or something else? Tell me your...",
+   "time_in_call_secs": 0
+  },
+  {
+   "role": "user",
+   "message": "Uh, we're a restaurant.",
+   "time_in_call_secs": 12
+  },
+  {
+   "role": "agent",
+   "message": "Got it, a restaurant. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would.",
+   "time_in_call_secs": 15
+  },
+  {
+   "role": "user",
+   "message": "Hello. Yeah. Is this, uh, Amigos?",
+   "time_in_call_secs": 24
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling our office, this is the AI receptionist. How can I help you?",
+   "time_in_call_secs": 28
+  },
+  {
+   "role": "user",
+   "message": "Yeah. So I'm looking to place a takeout order for three birria, birria tacos and two quesadillas.",
+   "time_in_call_secs": 34
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling our office, this is the AI receptionist. Got it, I'll note that takeout order for the team. Can I get your name?",
+   "time_in_call_secs": 42
+  },
+  {
+   "role": "user",
+   "message": "Yeah, it's gonna be Devin.",
+   "time_in_call_secs": 51
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Devin. What's the best callback number for the team?",
+   "time_in_call_secs": 52
+  },
+  {
+   "role": "user",
+   "message": "It's going to be 808-868-7501.",
+   "time_in_call_secs": 55
+  },
+  {
+   "role": "agent",
+   "message": "Got it. So that's the takeout order for three birria tacos and two quesadillas, and I'll have the team call Devin back at eight zero eight eight six eight seven five zero one. And that's how your AI receptionist would handle that call, start to finish. What's the name of your business?",
+   "time_in_call_secs": 61
+  },
+  {
+   "role": "user",
+   "message": "It's Amigos Tacos.",
+   "time_in_call_secs": 80
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Amigos Tacos. Which island are you on?",
+   "time_in_call_secs": 82
+  },
+  {
+   "role": "user",
+   "message": "Uh, we're located on Maui.",
+   "time_in_call_secs": 87
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Maui. Roughly how many calls a week do you think go unanswered or to voicemail?",
+   "time_in_call_secs": 89
+  },
+  {
+   "role": "user",
+   "message": "Probably like maybe 10 or 15 a week.",
+   "time_in_call_secs": 96
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about ten to fifteen a week. Would you like Devin's team to set up a custom AI receptionist for your business?",
+   "time_in_call_secs": 100
+  },
+  {
+   "role": "user",
+   "message": "Um, kind of curious about pricing. What would that be?",
+   "time_in_call_secs": 108
+  },
+  {
+   "role": "agent",
+   "message": "Great question. Pricing depends on what your business needs, so Devin's team goes over it on a quick setup call. Would you like them to reach out?",
+   "time_in_call_secs": 112
+  },
+  {
+   "role": "user",
+   "message": "Mm, no, thank you.",
+   "time_in_call_secs": 121
+  },
+  {
+   "role": "agent",
+   "message": "No problem at all, thanks for trying the demo. Mahalo for calling The 808 AI Group. Devin's team will follow up with the details. Have a great day!",
+   "time_in_call_secs": 123
+  },
+  {
+   "role": "user",
+   "message": "Sure.",
+   "time_in_call_secs": 133
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!",
+   "time_in_call_secs": 134
+  },
+  {
+   "role": "agent",
+   "message": null,
+   "time_in_call_secs": 134
+  },
+  {
+   "role": "agent",
+   "message": null,
+   "time_in_call_secs": 136
+  }
+ ],
+ "metadata": {
+  "start_time_unix_secs": 1797570444,
+  "call_duration_secs": 136,
+  "phone_call": {
+   "direction": "inbound",
+   "phone_number_id": "phnum_7701m9xsjzysfkyv3zjb704d30kr",
+   "agent_number": "+18087077638",
+   "external_number": "+18088687501",
+   "call_result": "answered",
+   "type": "twilio",
+   "stream_sid": "MZ8348ef0113d4448938e53b319150dd9b",
+   "call_sid": "CA86c2867c95506eac7b310b1c4dadece4"
+  }
+ },
+ "analysis": {
+  "transcript_summary": "The conversation begins with the agent demonstrating an AI receptionist for a restaurant business. The user, acting as a customer, places a simulated takeout order for three birria tacos and two quesadillas, providing their name (Devin) and callback number (808-868-7501). The agent successfully processes the order details. Following the demo, the user identifies their business as Amigos Tacos on Maui, estimating 10-15 missed calls weekly. The user inquires about pricing for a custom AI receptionist but declines a follow-up call for setup and pricing details.",
+  "data_collection_results": {
+   "caller_name": {
+    "value": "Devin"
+   },
+   "business_name": {
+    "value": "Amigos Tacos"
+   },
+   "industry": {
+    "value": "restaurant"
+   },
+   "island": {
+    "value": "Maui"
+   },
+   "callback_number": {
+    "value": "808-868-7501"
+   },
+   "missed_calls_estimate": {
+    "value": "10 or 15 a week"
+   },
+   "interest_level": {
+    "value": "low"
+   },
+   "next_step": {
+    "value": "no next step"
+   },
+   "call_summary": {
+    "value": "The caller runs Amigos Tacos, a restaurant on Maui, and estimates 10-15 missed calls weekly. They showed low interest in a custom AI receptionist after inquiring about pricing and declined a setup call."
+   },
+   "lead_brand": {
+    "value": "The 808 AI Group - phone ad demo"
+   }
+  }
+ }
+}

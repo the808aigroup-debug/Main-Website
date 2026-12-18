@@ -1,0 +1,798 @@
+{
+ "w17-01-restaurant-takeout-allergy-decline": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "We're a restaurant."
+  },
+  {
+   "role": "agent",
+   "message": "And what's the name of your business?"
+  },
+  {
+   "role": "user",
+   "message": "Amigos Tacos."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Amigos Tacos, a restaurant. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hello, is this Amigos?"
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Amigos Tacos! What can I get started for you today?"
+  },
+  {
+   "role": "user",
+   "message": "I'm looking to place a takeout order for three birria tacos and two quesadillas."
+  },
+  {
+   "role": "agent",
+   "message": "Sure thing, three birria tacos and two quesadillas for takeout. What name should I put the order under?"
+  },
+  {
+   "role": "user",
+   "message": "You can put it under Devin. Is the birria okay for someone with a dairy allergy?"
+  },
+  {
+   "role": "agent",
+   "message": "Got it, under Devin. I'll make sure the kitchen sees that dairy allergy note and they'll confirm with you. When would you like to pick it up?"
+  },
+  {
+   "role": "user",
+   "message": "I'd like to pick it up at 6 PM."
+  },
+  {
+   "role": "agent",
+   "message": "Perfect, that's three birria tacos and two quesadillas for pickup at 6 under Devin, and the team will confirm when it's ready. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "We get about 10 to 15 missed calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about 10 to 15 missed calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "What would pricing be?"
+  },
+  {
+   "role": "agent",
+   "message": "Great question. Pricing depends on what your business needs, so Devin's team goes over it on a quick setup call. Would you like them to reach out?"
+  },
+  {
+   "role": "user",
+   "message": "Mm, no thank you."
+  },
+  {
+   "role": "agent",
+   "message": "No problem at all, mahalo for trying the demo. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Sure, thanks. Goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-02-restaurant-reservation-6": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Paia Cafe, it's a little cafe."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Paia Cafe, a restaurant. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, can I get a table for six this Saturday at seven?"
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Paia Cafe! Sure thing, a table for six this Saturday at seven. Is that for inside or outside seating?"
+  },
+  {
+   "role": "user",
+   "message": "Outside seating would be great, thanks."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, outside seating for six this Saturday at seven. Can I get your name?"
+  },
+  {
+   "role": "user",
+   "message": "My name is Jen."
+  },
+  {
+   "role": "agent",
+   "message": "Perfect, outside table for six under Jen this Saturday at seven. What's the best callback number for us to confirm?"
+  },
+  {
+   "role": "user",
+   "message": "My number is 808-555-0190."
+  },
+  {
+   "role": "agent",
+   "message": "Perfect, that's an outside table for six under Jen at seven this Saturday, and we'll confirm with 808-555-0190. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "I'm on Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "We get about ten missed calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about ten missed calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "Yes, I would. Weekday afternoons work best for a setup call."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, weekday afternoons work best. What's the best number and time for Devin's team to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "You can reach me at 808-555-0190, and any Tuesday or Thursday afternoon around two works great."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, sounds good. Thanks, goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-03-plumbing-burst-pipe": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Kai's Plumbing."
+  },
+  {
+   "role": "agent",
+   "message": "And what kind of business is Kai's Plumbing?"
+  },
+  {
+   "role": "user",
+   "message": "Plumbing."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Kai's Plumbing, a plumbing business. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, a pipe just burst in my laundry room and water is spraying everywhere!"
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Kai's Plumbing! If you can safely reach it, shut off the main water valve to stop the water, and we'll flag this as urgent for the team. What town are you in?"
+  },
+  {
+   "role": "user",
+   "message": "I don't know where the shutoff is. I'm in Kihei."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Kihei. Can I get your name?"
+  },
+  {
+   "role": "user",
+   "message": "My name is Mike, and my number is 808-555-0142."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Mike. So that's the burst pipe spraying water in Kihei, and the team will call 808-555-0142 back right away. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "I'm on Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "I'd say we miss about eight calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about eight missed calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "Yeah, that sounds good. Mornings work best for a setup call."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, mornings work best. What's the best number and time for them to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "You can reach me at 808-555-0142 around nine in the morning."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, sounds good. Thanks, goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-04-dental-new-patient-insurance": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Kahului Family Dental, a dental clinic."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Kahului Family Dental, a dental clinic. Okay, I'll be your front desk now. Go ahead and call in like one of your patients would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, do you take new patients? I have a really bad toothache and want to come in this week."
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Kahului Family Dental! Got it, you're a new patient with a bad toothache wanting to come in this week. Is this an emergency with any swelling or bleeding that won't stop?"
+  },
+  {
+   "role": "user",
+   "message": "No, it is not swelling or bleeding, just a really bad ache. Do you take my insurance, I have HMSA?"
+  },
+  {
+   "role": "agent",
+   "message": "Got it, just the bad ache. The front desk can check your HMSA insurance when they call you back. Can I get your name?"
+  },
+  {
+   "role": "user",
+   "message": "My name is Sarah, and my number is 808-555-0177."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Sarah. So that's a new patient visit for the bad toothache this week, and the team will call 808-555-0177 back. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "I am on Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, you're on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "We get about five missed calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about five missed calls a week. Would you like Devin's team to set up a custom AI receptionist for Kahului Family Dental?"
+  },
+  {
+   "role": "user",
+   "message": "Yes, I would. Afternoon would work best for a setup call."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, afternoons work best. What's the best number and time for Devin's team to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "You can reach me at 808-555-0177, and around two or three in the afternoon is best."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, sounds great. Thank you, goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-05-salon-balayage-stylist": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Aloha Glow Salon."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Aloha Glow Salon, a salon. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, I'd like to book a balayage, and I'd prefer to see Kiana if she's available. Do you have anything this Saturday?"
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Aloha Glow Salon! Got it, a balayage with Kiana this Saturday. What time window works best for you, morning or afternoon?"
+  },
+  {
+   "role": "user",
+   "message": "Uh, afternoon would be great. By the way, my name is Jen and my number is 808-555-0133."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, afternoon balayage with Kiana this Saturday under Jen at 808-555-0133. The team will confirm availability when they call you back. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, you're on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "About six missed calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about six missed calls a week. Would you like Devin's team to set up a custom AI receptionist for Aloha Glow Salon?"
+  },
+  {
+   "role": "user",
+   "message": "Yes, that sounds good. I'd like to do a setup call."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, you'd like a setup call. What's the best number and time for Devin's team to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "Anytime after 4 is best. You can reach me at 808-555-0133."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, sounds good. Thanks, goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-06-snorkel-tour-family": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Maui Blue Snorkel Tours, we do snorkel tours."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Maui Blue Snorkel Tours, a tour company. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, we'd like to book a snorkel trip for our family, two adults and two kids, sometime this week. We're staying in Ka'anapali."
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Maui Blue Snorkel Tours! Got it, a snorkel trip for two adults and two kids from Ka'anapali. What date this week works best for you?"
+  },
+  {
+   "role": "user",
+   "message": "We'd prefer a morning trip, maybe Wednesday or Thursday if you have openings?"
+  },
+  {
+   "role": "agent",
+   "message": "Got it, morning trip for two adults and two kids. Can I get your name?"
+  },
+  {
+   "role": "user",
+   "message": "My name is Tom, and my number is 808-555-0165."
+  },
+  {
+   "role": "agent",
+   "message": "Perfect, that's a morning snorkel trip for two adults and two kids from Ka'anapali on Wednesday or Thursday under Tom at 808-555-0165, and the team will confirm availability when they call you back. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "We are on Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "I'd say we get about seven missed calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about seven missed calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "Yeah, we can do a setup call. Sometime after 3pm works best for me."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, you'd like a setup call after 3pm. What's the best number for Devin's team to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "You can reach me at 808-555-0165."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, sounds good. Thanks, goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-07-auto-check-engine": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Kahului Auto Care, an auto repair shop."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Kahului Auto Care, an auto repair shop. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, my check engine light came on in my 2016 Toyota Tacoma and it's shaking a little. Can I drop it off?"
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Kahului Auto Care! Got it, check engine light on your 2016 Toyota Tacoma with some shaking. Is the truck drivable right now or would you need a tow?"
+  },
+  {
+   "role": "user",
+   "message": "It's drivable, just shaking a bit. Can I drop it off tomorrow morning? My name is Dave."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, drivable with the check engine light and shaking on your 2016 Toyota Tacoma. What time tomorrow morning works best for drop-off, and can I get your callback number?"
+  },
+  {
+   "role": "user",
+   "message": "Around eight in the morning works. My number is 808-555-0122."
+  },
+  {
+   "role": "agent",
+   "message": "Perfect, that's the check engine light and shaking on your 2016 Toyota Tacoma for drop-off around eight tomorrow morning under Dave at 808-555-0122. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "I'm on Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "I'd say about nine missed calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about nine missed calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "Yes, I would. Mornings work best for a setup call."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, mornings work best. What's the best number and time for Devin's team to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "You can reach me at 808-555-0122, and tomorrow morning around nine would be perfect."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, sounds good. Thanks, goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-08-roofing-storm-leak": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Pali Ridge Roofing, roofing."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Pali Ridge Roofing, a roofing business. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, we had heavy rain last night and now there's water dripping through my ceiling in the living room."
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Pali Ridge Roofing! Got it, I'll flag this as urgent for the team. What town are you in?"
+  },
+  {
+   "role": "user",
+   "message": "Pukalani."
+  },
+  {
+   "role": "agent",
+   "message": "Got it. Can I get your name?"
+  },
+  {
+   "role": "user",
+   "message": "My name is Lisa."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Lisa. What's the best callback number for the team?"
+  },
+  {
+   "role": "user",
+   "message": "808-555-0155."
+  },
+  {
+   "role": "agent",
+   "message": "Perfect, that's the ceiling leak you described, urgent in Pukalani, and the team will call Lisa back at 808-555-0155. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "I'd say we probably miss about five calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about five missed calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "Yes, I'd be interested in setting up a call to discuss that."
+  },
+  {
+   "role": "agent",
+   "message": "Great, what's the best number and time for Devin's team to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "You can reach me at 808-555-0155, and afternoons are usually best."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, sounds good. Thank you, goodbye."
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-09-vacation-rental-turnover": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Maui Ohana Cleaning, we do vacation rental turnover cleaning."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Maui Ohana Cleaning, a cleaning business. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hi, our guests check out tomorrow at 10 and new guests check in at 3. It's a two bedroom, two bath condo in Kihei. Can you do a turnover?"
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Maui Ohana Cleaning! Got it, a two bedroom two bath condo turnover in Kihei with checkout at 10 tomorrow and check-in at 3. Can I get your name?"
+  },
+  {
+   "role": "user",
+   "message": "My name is Ana, and my number is 808-555-0188."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Ana. So that's the two bedroom two bath condo turnover in Kihei with checkout tomorrow at 10 and check-in at 3, and the team will call 808-555-0188 back. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "We are on Maui."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, on Maui. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "We miss about four calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about four calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "Just send me some info for now."
+  },
+  {
+   "role": "agent",
+   "message": "Happy to. What's the best email or number for Devin's team to send details to?"
+  },
+  {
+   "role": "user",
+   "message": "You can send it to 808-555-0188."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up with the details. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, got it. Thanks, bye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ],
+ "w17-10-unsupported-trade": [
+  {
+   "role": "agent",
+   "message": "Aloha! Thanks for calling The 808 AI Group's live AI receptionist demo. What's the name of your business and what kind of business do you run? Tell me both and I'll jump right in as your AI receptionist."
+  },
+  {
+   "role": "user",
+   "message": "Ben's Air, I own an unsupported trade company."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, a local service business. Okay, I'll be your front desk now. Go ahead and call in like one of your customers would."
+  },
+  {
+   "role": "user",
+   "message": "Hey, my AC isn't cooling at all and I need someone to come look at it this week."
+  },
+  {
+   "role": "agent",
+   "message": "Thanks for calling Ben's Air! Got it, I'll get that service request over to the team. Can I get your name?"
+  },
+  {
+   "role": "user",
+   "message": "My name is Dave, and my number is 808-555-0199."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Dave. So that's the service request you described, this week, and the team will call 808-555-0199 back. And that's how your AI receptionist would handle that call, start to finish. Which island are you on?"
+  },
+  {
+   "role": "user",
+   "message": "I'm on Oahu."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, Oahu. Roughly how many calls a week do you think go unanswered or to voicemail?"
+  },
+  {
+   "role": "user",
+   "message": "I get about 7 missed calls a week."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, about 7 missed calls a week. Would you like Devin's team to set up a custom AI receptionist for your business?"
+  },
+  {
+   "role": "user",
+   "message": "Yes, I'd like to do a setup call. Mornings work best for me."
+  },
+  {
+   "role": "agent",
+   "message": "Got it, mornings work best. What's the best number and time for them to reach you?"
+  },
+  {
+   "role": "user",
+   "message": "You can reach me at 808-555-0199, and any weekday morning around 9 AM works great."
+  },
+  {
+   "role": "agent",
+   "message": "Mahalo for calling The 808 AI Group. Devin's team will follow up about your custom AI receptionist. Have a great day!"
+  },
+  {
+   "role": "user",
+   "message": "Alright, thanks. Goodbye!"
+  },
+  {
+   "role": "agent",
+   "message": "Goodbye!"
+  }
+ ]
+}

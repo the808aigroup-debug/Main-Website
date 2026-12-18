@@ -55,7 +55,7 @@ test("phone demo call posts a structured Slack summary and never calls GoHighLev
     const res = mockRes();
     await handler(signedReq({ type: "post_call_transcription", data: demoData() }), res);
     assert.equal(res.statusCode, 200);
-    assert.deepEqual(res.body, { ok: true, agent: "phone_demo", slack: "sent" });
+    assert.equal(res.body.ok, true); assert.equal(res.body.agent, "phone_demo"); assert.equal(res.body.slack, "sent");
     assert.equal(calls.length, 1);
     assert.equal(calls[0].url, "https://slack.example.invalid/hook");
     const text = JSON.parse(calls[0].body).text;
