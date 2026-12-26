@@ -166,14 +166,16 @@ test("phone demo summary includes the scorecard and, without a bot token, a reco
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.slack, "sent");
     assert.equal(res.body.audio, "skipped");
-    assert.equal(m.calls.length, 1);
     assert.equal(m.calls[0].url, "https://slack.example.invalid/hook");
+    assert.equal(m.calls.filter((c) => c.url === "https://slack.example.invalid/hook").length, 1);
     const text = JSON.parse(m.calls[0].opts.body).text;
     assert.ok(text.includes("808 Agency Phone Demo"));
     assert.ok(text.includes("Amigos Tacos"));
     assert.match(text, /Scorecard: \d+\/100 · ⚠️ Needs Review/);
     assert.ok(text.includes("Recording not attached (Slack bot token not configured)"));
-    assert.ok(!m.calls.some((c) => c.url.includes("leadconnectorhq")));
+    // GoHighLevel logging, when a token is present, happens only after the Slack summary.
+    const ghlAt = m.calls.findIndex((c) => c.url.includes("leadconnectorhq"));
+    if (ghlAt !== -1) assert.ok(ghlAt > 0, "Slack posts before GoHighLevel");
   } finally { m.restore(); }
 });
 

@@ -44,9 +44,71 @@ test("phone demo agent id is recognized and is not treated as Caddie", () => {
   assert.equal(isCaddieAgent(PHONE_DEMO_AGENT_ID), false);
 });
 
-test("phone demo call posts a structured Slack summary and never calls GoHighLevel", async () => {
+test("phone demo call posts a structured Slack summary, then logs the caller in GoHighLevel", async () => {
   process.env.ELEVENLABS_WEBHOOK_SECRET = SECRET;
   process.env.GHL_PRIVATE_TOKEN = "unused";
+  process.env.SLACK_AI_RECEPTIONIST_WEBHOOK_URL = "https://slack.example.invalid/hook";
+  const calls = [];
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const u = String(url);
+    calls.push({ url: u, method: (opts && opts.method) || "GET", body: opts && opts.body });
+    if (u.includes("/contacts/search/duplicate")) return { ok: true, status: 200, json: async () => ({ contact: { id: "contact_existing" } }) };
+    if (u.includes("/notes") && ((opts && opts.method) || "GET") === "GET") return { ok: true, status: 200, json: async () => ({ notes: [] }) };
+    return { ok: true, status: 200, json: async () => ({}) };
+  };
+  try {
+    const res = mockRes();
+    await handler(signedReq({ type: "post_call_transcription", data: demoData() }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.ok, true); assert.equal(res.body.agent, "phone_demo"); assert.equal(res.body.slack, "sent");
+    assert.equal(res.body.ghl, "logged");
+    assert.equal(calls[0].url, "https://slack.example.invalid/hook");
+    const text = JSON.parse(calls[0].body).text;
+    for (const s of ["808 Agency Phone Demo", "Kai's Plumbing", "plumbing", "Maui", "808-555-0142", "about 8", "setup call requested"]) assert.ok(text.includes(s), s);
+    const slackAt = calls.findIndex((c) => c.url.includes("slack.example.invalid"));
+    const ghlAt = calls.findIndex((c) => c.url.includes("leadconnectorhq"));
+    assert.ok(slackAt === 0 && ghlAt > slackAt, "Slack posts before GoHighLevel");
+    assert.ok(calls.some((c) => c.url.includes("/contacts/search/duplicate") && c.url.includes("fuWhnQxnkjsbQF5Sx2Ip") && c.url.includes("18085550142")));
+    const tag = calls.find((c) => c.url.endsWith("/contacts/contact_existing/tags"));
+    assert.deepEqual(JSON.parse(tag.body).tags, ["voice-ai-tested"]);
+    const note = calls.find((c) => c.url.endsWith("/contacts/contact_existing/notes") && c.method === "POST");
+    const noteBody = JSON.parse(note.body).body;
+    for (const s of ["Caller phone: 808-555-0142", "Duration: 2m 22s", "HST", "Wants a setup call.", "conv_demo1"]) assert.ok(noteBody.includes(s), s);
+    assert.ok(!calls.some((c) => c.url.includes("/contacts/upsert")));
+  } finally { globalThis.fetch = orig; delete process.env.GHL_PRIVATE_TOKEN; }
+});
+
+test("phone demo creates the GoHighLevel contact when the phone is not found", async () => {
+  process.env.ELEVENLABS_WEBHOOK_SECRET = SECRET;
+  process.env.GHL_PRIVATE_TOKEN = "unused";
+  process.env.SLACK_AI_RECEPTIONIST_WEBHOOK_URL = "https://slack.example.invalid/hook";
+  const calls = [];
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const u = String(url);
+    calls.push({ url: u, method: (opts && opts.method) || "GET", body: opts && opts.body });
+    if (u.includes("/contacts/search/duplicate")) return { ok: true, status: 200, json: async () => ({}) };
+    if (u.includes("/contacts/upsert")) return { ok: true, status: 200, json: async () => ({ new: true, contact: { id: "contact_new" } }) };
+    if (u.includes("/notes") && ((opts && opts.method) || "GET") === "GET") return { ok: true, status: 200, json: async () => ({ notes: [] }) };
+    return { ok: true, status: 200, json: async () => ({}) };
+  };
+  try {
+    const res = mockRes();
+    await handler(signedReq({ type: "post_call_transcription", data: demoData() }), res);
+    assert.equal(res.body.slack, "sent");
+    assert.equal(res.body.ghl, "created");
+    const up = calls.find((c) => c.url.includes("/contacts/upsert"));
+    assert.deepEqual(JSON.parse(up.body), { locationId: "fuWhnQxnkjsbQF5Sx2Ip", phone: "+18085550142" });
+    assert.ok(calls.some((c) => c.url.endsWith("/contacts/contact_new/tags")));
+  } finally { globalThis.fetch = orig; delete process.env.GHL_PRIVATE_TOKEN; }
+});
+
+test("missing GHL token still posts Slack and does not call GoHighLevel", async () => {
+  process.env.ELEVENLABS_WEBHOOK_SECRET = SECRET;
+  delete process.env.GHL_PRIVATE_TOKEN;
+  delete process.env.GHL_PIT_TOKEN;
+  delete process.env.GHL_API_KEY;
   process.env.SLACK_AI_RECEPTIONIST_WEBHOOK_URL = "https://slack.example.invalid/hook";
   const calls = [];
   const orig = globalThis.fetch;
@@ -55,13 +117,34 @@ test("phone demo call posts a structured Slack summary and never calls GoHighLev
     const res = mockRes();
     await handler(signedReq({ type: "post_call_transcription", data: demoData() }), res);
     assert.equal(res.statusCode, 200);
-    assert.equal(res.body.ok, true); assert.equal(res.body.agent, "phone_demo"); assert.equal(res.body.slack, "sent");
+    assert.equal(res.body.slack, "sent");
+    assert.equal(res.body.ghl, "skipped_token_missing");
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, "https://slack.example.invalid/hook");
-    const text = JSON.parse(calls[0].body).text;
-    for (const s of ["808 Agency Phone Demo", "Kai's Plumbing", "plumbing", "Maui", "808-555-0142", "about 8", "setup call requested"]) assert.ok(text.includes(s), s);
     assert.ok(!calls.some((c) => c.url.includes("leadconnectorhq")));
   } finally { globalThis.fetch = orig; }
+});
+
+test("GoHighLevel error does not block the Slack post", async () => {
+  process.env.ELEVENLABS_WEBHOOK_SECRET = SECRET;
+  process.env.GHL_PRIVATE_TOKEN = "unused";
+  process.env.SLACK_AI_RECEPTIONIST_WEBHOOK_URL = "https://slack.example.invalid/hook";
+  const calls = [];
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const u = String(url);
+    calls.push({ url: u });
+    if (u.includes("leadconnectorhq")) return { ok: false, status: 500, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({}) };
+  };
+  try {
+    const res = mockRes();
+    await handler(signedReq({ type: "post_call_transcription", data: demoData() }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.ok, true);
+    assert.equal(res.body.slack, "sent");
+    assert.equal(res.body.ghl, "failed");
+    assert.equal(calls[0].url, "https://slack.example.invalid/hook");
+  } finally { globalThis.fetch = orig; delete process.env.GHL_PRIVATE_TOKEN; }
 });
 
 test("unsupported industry is shown generically in Slack", () => {

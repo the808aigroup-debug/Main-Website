@@ -1,6 +1,9 @@
 // 808 Agency Phone Demo — All Industries (Grok) -> Slack #ai-receptionist-summary.
-// Slack only. Demo callers are NOT written to GoHighLevel by this route, and nothing here
-// sends texts, emails or calls. Caddie and Mikey routing in elevenlabs-post-call.js is unchanged.
+// After the Slack scorecard (and MP3 recording, when SLACK_BOT_TOKEN is set), the caller is
+// also logged in the 808 GoHighLevel sub-account: look up or create by phone, add the tag
+// "voice-ai-tested", and attach a short call-summary note. GoHighLevel failures never block
+// or change the Slack post. Nothing here sends texts, emails or calls.
+// Caddie and Mikey routing in elevenlabs-post-call.js is unchanged.
 // Reuses the existing Slack sender (SLACK_AI_RECEPTIONIST_WEBHOOK_URL) from _caddie.js.
 // Adds a deterministic post-call scorecard to the summary, and (only when SLACK_BOT_TOKEN is set)
 // attaches the MP3 recording in the same channel. Both are non-fatal: the summary always posts.
@@ -93,6 +96,113 @@ export function buildPhoneDemoSlack(c, { test = false, scorecard = "", recording
 // Time budget for fetching + uploading the recording, kept well inside the function timeout.
 const AUDIO_BUDGET_MS = 22000;
 
+// --- GoHighLevel call log (808 sub-account only) ---
+// Runs only after Slack has been attempted. Any missing token, missing caller number,
+// or GHL error is reported in the JSON result and never thrown back to the webhook.
+const GHL_BASE = "https://services.leadconnectorhq.com";
+const GHL_VERSION = "2021-07-28";
+const GHL_LOCATION_ID = "fuWhnQxnkjsbQF5Sx2Ip"; // The 808 AI Group sub-account only
+const VOICE_AI_TESTED_TAG = "voice-ai-tested";
+const GHL_TIMEOUT_MS = 8000;
+
+function ghlToken() {
+  // Repo convention is GHL_PRIVATE_TOKEN. The other names are accepted only as fallbacks.
+  return String(process.env.GHL_PRIVATE_TOKEN || process.env.GHL_PIT_TOKEN || process.env.GHL_API_KEY || "").trim();
+}
+
+function toE164(raw) {
+  const s = String(raw || "").trim();
+  const digits = s.replace(/\D/g, "");
+  if (digits.length === 10) return "+1" + digits;
+  if (digits.length === 11 && digits.startsWith("1")) return "+" + digits;
+  if (s.startsWith("+") && digits.length >= 8 && digits.length <= 15) return "+" + digits;
+  return null;
+}
+
+async function ghl(method, path, token, body) {
+  const res = await fetch(GHL_BASE + path, {
+    method,
+    headers: { Authorization: "Bearer " + token, Version: GHL_VERSION, "Content-Type": "application/json", Accept: "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(GHL_TIMEOUT_MS),
+  });
+  let data = null;
+  try { data = await res.json(); } catch (_) {}
+  if (!res.ok) {
+    const err = new Error("GHL " + method + " " + path.split("?")[0].replace(/[0-9a-zA-Z]{20,}/g, ":id") + " failed with " + res.status);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+export function buildPhoneDemoGhlNote(c) {
+  const phone = c.callerNumber ? prettyPhone(c.callerNumber) : "not captured";
+  return [
+    "Voice AI demo call — (808) 707-7638",
+    "Caller phone: " + phone,
+    "Duration: " + (c.duration || "-"),
+    "Time: " + (c.started || "unknown time"),
+    c.conversationId ? "Conversation ID: " + c.conversationId : null,
+    "",
+    "Summary:",
+    redactUnsupported(c.summary) || "-",
+  ].filter((l) => l !== null).join("\n");
+}
+
+async function findContactIdByPhone(token, phone) {
+  const q = new URLSearchParams({ locationId: GHL_LOCATION_ID, number: phone });
+  try {
+    const found = await ghl("GET", "/contacts/search/duplicate?" + q.toString(), token);
+    const id = found && found.contact && found.contact.id;
+    return id || null;
+  } catch (_) {
+    // No match, or lookup unavailable: fall through to upsert, which finds or creates by phone.
+    return null;
+  }
+}
+
+// Always resolves. Returns a short status string for the webhook JSON.
+export async function logPhoneDemoCallToGhl(c) {
+  try {
+    const token = ghlToken();
+    if (!token) {
+      console.error("Phone demo GHL log skipped: GHL token is not set");
+      return "skipped_token_missing";
+    }
+    const phone = toE164(c && c.callerNumber);
+    if (!phone) {
+      console.log("Phone demo GHL log skipped: caller phone not captured");
+      return "skipped_no_phone";
+    }
+
+    let contactId = await findContactIdByPhone(token, phone);
+    let created = false;
+    if (!contactId) {
+      const up = await ghl("POST", "/contacts/upsert", token, { locationId: GHL_LOCATION_ID, phone });
+      contactId = up && up.contact && up.contact.id;
+      created = Boolean(up && up.new);
+      if (!contactId) throw new Error("GHL upsert returned no contact id");
+    }
+
+    await ghl("POST", "/contacts/" + contactId + "/tags", token, { tags: [VOICE_AI_TESTED_TAG] });
+
+    let already = false;
+    if (c.conversationId) {
+      try {
+        const existing = await ghl("GET", "/contacts/" + contactId + "/notes", token);
+        already = ((existing && existing.notes) || []).some((n) => String(n.body || "").includes(c.conversationId));
+      } catch (_) {}
+    }
+    if (!already) await ghl("POST", "/contacts/" + contactId + "/notes", token, { body: buildPhoneDemoGhlNote(c) });
+
+    return already ? "note_exists" : created ? "created" : "logged";
+  } catch (e) {
+    console.error("Phone demo GHL log failed: " + String(e && e.message ? e.message : "error"));
+    return "failed";
+  }
+}
+
 // Always resolves, so ElevenLabs does not retry or disable the webhook.
 export async function handlePhoneDemoCall(data) {
   let c;
@@ -129,5 +239,8 @@ export async function handlePhoneDemoCall(data) {
       else await postToSlack(note);
     }
   }
-  return { ok: true, agent: "phone_demo", slack, audio };
+
+  // Slack is already posted (or attempted). GHL logging cannot undo or block that.
+  const ghlStatus = await logPhoneDemoCallToGhl(c);
+  return { ok: true, agent: "phone_demo", slack, audio, ghl: ghlStatus };
 }

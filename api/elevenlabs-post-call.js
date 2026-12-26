@@ -157,7 +157,7 @@ export default async function handler(req, res) {
   }
   // Caddie (personal line): Slack summary only, never GoHighLevel. Mikey below is unchanged.
   if (isCaddieAgent(evt.data.agent_id)) return res.status(200).json(await handleCaddieCall(evt.data));
-  // 808 Agency Phone Demo (ad callers on 808-707-7638): Slack summary only, never GoHighLevel.
+  // 808 Agency Phone Demo (ad callers on 808-707-7638): Slack summary, then a non-blocking GoHighLevel call log.
   if (isPhoneDemoAgent(evt.data.agent_id)) return res.status(200).json(await handlePhoneDemoCall(evt.data));
   if (evt.data.agent_id !== MIKEY_AGENT_ID) return res.status(200).json({ ok: true, skipped: "other_agent" });
 
