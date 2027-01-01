@@ -1,0 +1,38 @@
+{
+  "message": {
+    "type": "end-of-call-report",
+    "endedReason": "customer-ended-call",
+    "timestamp": 1798833600000,
+    "startedAt": "2027-01-01T20:00:00.000Z",
+    "endedAt": "2027-01-01T20:02:22.000Z",
+    "cost": 0.12,
+    "summary": "Fallback summary that should not win when analysis.summary is present.",
+    "analysis": {
+      "summary": "Caller asked about an AI receptionist for a Maui restaurant and requested a callback."
+    },
+    "artifact": {
+      "transcript": "AI: Aloha.\nUser: I run a restaurant on Maui.",
+      "recordingUrl": "https://storage.vapi.ai/example-recording.wav",
+      "stereoRecordingUrl": "https://storage.vapi.ai/example-recording-stereo.wav",
+      "presignedMonoUrl": "https://storage.vapi.ai/example-recording-presigned.wav"
+    },
+    "call": {
+      "id": "call_sample_vapi_001",
+      "type": "inboundPhoneCall",
+      "status": "ended",
+      "assistantId": "10725f4d-b1c8-42ab-8d80-83123acbdce2",
+      "startedAt": "2027-01-01T20:00:00.000Z",
+      "endedAt": "2027-01-01T20:02:22.000Z"
+    },
+    "assistant": {
+      "id": "10725f4d-b1c8-42ab-8d80-83123acbdce2",
+      "name": "808 Live Phone Demo (Vapi)"
+    },
+    "customer": {
+      "number": "+18085550142"
+    },
+    "phoneNumber": {
+      "number": "+18087077638"
+    }
+  }
+}
